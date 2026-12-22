@@ -65,7 +65,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <div id="hinweise"></div>
 </section>
 <div id="rest" hidden>
-<section><h2>Musik</h2><p class="leise">Hör kurz mit Klick hinein. Liegt der Klick nicht auf der 1 oder 3, verschieb den Takt.</p><div id="lieder"></div></section>
+<section><h2>Musik</h2><p class="leise">Hör kurz mit Klick hinein: Der hohe Klick gehört auf die 1, der tiefe auf die 3 (beim 2/2-Takt auf die 2). Passt das nicht, verschieb den Takt.</p><div id="lieder"></div></section>
 <section><h2>Einstellungen</h2>
 <div class="gitter">
 <label><span>Bilddauer: etwa <b id="tz" class="zahl"></b> Sekunden</span><input type="range" id="tempo" min="1.5" max="8" step=".1" value="3.6"></label>
@@ -85,6 +85,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Den Text des Datums kannst du hier oder später in Shotcut ändern.</p><div class="liste" id="liste"></div></section>
 <div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="speichern">Projekt für Shotcut speichern</button><button id="video">iPad Video-Export</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
+<p class="leise" id="version">Version 7 vom 22.12.2026</p>
 </main>
 <!-- HEIC-Decoder: libheif-js 1.23.7 (LGPL-3.0), https://github.com/catdad-experiments/libheif-js -->
 <script type="text/plain" id="heiflib">var libheif=(()=>{var x7=Object.create;var CA=Object.defineProperty;var L7=Object.getOwnPropertyDescriptor;var O7=Object.getOwnPropertyNames;var b7=Object.getPrototypeOf,y7=Object.prototype.hasOwnProperty;var P7=(f=>typeof require!="undefined"?require:typeof Proxy!="undefined"?new Proxy(f,{get:(q,O)=>(typeof require!="undefined"?require:q)[O]}):f)(function(f){if(typeof require!="undefined")return require.apply(this,arguments);throw Error('Dynamic require of "'+f+'" is not supported')});var oj=(f,q)=>()=>(q||f((q={exports:{}}).exports,q),q.exports),S7=(f,q)=>{for(var O in q)CA(f,O,{get:q[O],enumerable:!0})},Zj=(f,q,O,M)=>{if(q&&typeof q=="object"||typeof q=="function")for(let e of O7(q))!y7.call(f,e)&&e!==O&&CA(f,e,{get:()=>q[e],enumerable:!(M=L7(q,e))||M.enumerable});return f};var C7=(f,q,O)=>(O=f!=null?x7(b7(f)):{},Zj(q||!f||!f.__esModule?CA(O,"default",{value:f,enumerable:!0}):O,f)),w7=f=>Zj(CA({},"__esModule",{value:!0}),f);var Qj=(()=>{for(var f=new Uint8Array(128),q=0;q<64;q++)f[q<26?q+65:q<52?q+71:q<62?q-4:q*4-205]=q;return O=>{for(var M=O.length,e=new Uint8Array((M-(O[M-1]=="=")-(O[M-2]=="="))*3/4|0),W=0,AA=0;W<M;){var sj=f[O.charCodeAt(W++)],mA=f[O.charCodeAt(W++)],jA=f[O.charCodeAt(W++)],aA=f[O.charCodeAt(W++)];e[AA++]=sj<<2|mA>>4,e[AA++]=mA<<4|jA>>2,e[AA++]=jA<<6|aA}return e}})();var j6=oj((oo,A6)=>{A6.exports={}});var e6=oj((no,t6)=>{t6.exports={}});var B6=oj((r6,nj)=>{var k6=(()=>{var f,q=typeof document!="undefined"?(f=document.currentScript)==null?void 0:f.src:void 0;return typeof __filename!="undefined"&&(q||(q=__filename)),function(O={}){var M,e=O,W,AA,sj=new Promise((A,j)=>{W=A,AA=j}),mA=typeof window=="object",jA=typeof importScripts=="function",aA=typeof process=="object"&&typeof process.versions=="object"&&typeof process.versions.node=="string",Gj=Object.assign({},e),dj=[],wA="./this.program",pj=(A,j)=>{throw j},K="";function _6(A){return e.locateFile?e.locateFile(A,K):K+A}var _A,DA,HA;if(aA){var JA=j6(),hj=e6();K=__dirname+"/",_A=(A,j)=>(A=RA(A)?new URL(A):hj.normalize(A),JA.readFileSync(A,j?void 0:"utf8")),HA=A=>{var j=_A(A,!0);return j.buffer||(j=new Uint8Array(j)),j},DA=(A,j,t,k=!0)=>{A=RA(A)?new URL(A):hj.normalize(A),JA.readFile(A,k?void 0:"utf8",(l,a)=>{l?t(l):j(k?a.buffer:a)})},!e.thisProgram&&process.argv.length>1&&(wA=process.argv[1].replace(/\\/g,"/")),dj=process.argv.slice(2),pj=(A,j)=>{throw process.exitCode=A,j}}else(mA||jA)&&(jA?K=self.location.href:typeof document!="undefined"&&document.currentScript&&(K=document.currentScript.src),q&&(K=q),K.startsWith("blob:")?K="":K=K.substr(0,K.replace(/[?#].*/,"").lastIndexOf("/")+1),_A=A=>{var j=new XMLHttpRequest;return j.open("GET",A,!1),j.send(null),j.responseText},jA&&(HA=A=>{var j=new XMLHttpRequest;return j.open("GET",A,!1),j.responseType="arraybuffer",j.send(null),new Uint8Array(j.response)}),DA=(A,j,t)=>{if(RA(A)){var k=new XMLHttpRequest;k.open("GET",A,!0),k.responseType="arraybuffer",k.onload=()=>{if(k.status==200||k.status==0&&k.response){j(k.response);return}t()},k.onerror=t,k.send(null);return}fetch(A,{credentials:"same-origin"}).then(l=>l.ok?l.arrayBuffer():Promise.reject(new Error(l.status+" : "+l.url))).then(j,t)});var KA=e.print||console.log.bind(console),iA=e.printErr||console.error.bind(console);Object.assign(e,Gj),Gj=null,e.arguments&&(dj=e.arguments),e.thisProgram&&(wA=e.thisProgram),e.quit&&(pj=e.quit);var MA;e.wasmBinary&&(MA=e.wasmBinary);var NA,cj=!1,i6,y,S,z,EA,$,N,$j,uj;function mj(){var A=NA.buffer;e.HEAP8=y=new Int8Array(A),e.HEAP16=z=new Int16Array(A),e.HEAPU8=S=new Uint8Array(A),e.HEAPU16=EA=new Uint16Array(A),e.HEAP32=$=new Int32Array(A),e.HEAPU32=N=new Uint32Array(A),e.HEAPF32=$j=new Float32Array(A),e.HEAPF64=uj=new Float64Array(A)}var Hj=[],Nj=[],qj=[],E6=!1;function o6(){if(e.preRun)for(typeof e.preRun=="function"&&(e.preRun=[e.preRun]);e.preRun.length;)G6(e.preRun.shift());zA(Hj)}function n6(){E6=!0,!e.noFSInit&&!B.init.initialized&&B.init(),B.ignorePermissions=!1,Z.init(),zA(Nj)}function s6(){if(e.postRun)for(typeof e.postRun=="function"&&(e.postRun=[e.postRun]);e.postRun.length;)p6(e.postRun.shift());zA(qj)}function G6(A){Hj.unshift(A)}function d6(A){Nj.unshift(A)}function p6(A){qj.unshift(A)}var tA=0,XA=null,oA=null;function M7(A){return A}function TA(A){var j;tA++,(j=e.monitorRunDependencies)==null||j.call(e,tA)}function qA(A){var j;if(tA--,(j=e.monitorRunDependencies)==null||j.call(e,tA),tA==0&&(XA!==null&&(clearInterval(XA),XA=null),oA)){var t=oA;oA=null,t()}}function nA(A){var j;(j=e.onAbort)==null||j.call(e,A),A="Aborted("+A+")",iA(A),cj=!0,i6=1,A+=". Build with -sASSERTIONS for more info.";var t=new WebAssembly.RuntimeError(A);throw AA(t),t}var h6="data:application/octet-stream;base64,",c6=A=>A.startsWith(h6),RA=A=>A.startsWith("file://");function $6(){var A="libheif.wasm";return c6(A)?A:_6(A)}var fA;function u6(A){if(A==fA&&MA)return new Uint8Array(MA);if(HA)return HA(A);throw'sync fetching of the wasm failed: you can preload it to Module["wasmBinary"] manually, or emcc.py will do that for you when generating HTML (but not JS)'}function m6(A,j){var t,k=u6(A);t=new WebAssembly.Module(k);var l=new WebAssembly.Instance(t,j);return[l,t]}function H6(){return{a:f7}}function N6(){var A=H6();function j(k,l){return r=k.exports,NA=r.Q,mj(),Sj=r.T,d6(r.R),qA("wasm-instantiate"),r}if(TA("wasm-instantiate"),e.instantiateWasm)try{return e.instantiateWasm(A,j)}catch(k){iA(`Module.instantiateWasm callback failed with error: ${k}`),AA(k)}fA||(fA=$6());var t=m6(fA,A);return j(t[0])}var H,P,zA=A=>{for(;A.length>0;)A.shift()(e)},X7=e.noExitRuntime||!0,fj=typeof TextDecoder!="undefined"?new TextDecoder("utf8"):void 0,rA=(A,j,t)=>{for(var k=j+t,l=j;A[l]&&!(l>=k);)++l;if(l-j>16&&A.buffer&&fj)return fj.decode(A.subarray(j,l));for(var a="";j<l;){var _=A[j++];if(!(_&128)){a+=String.fromCharCode(_);continue}var i=A[j++]&63;if((_&224)==192){a+=String.fromCharCode((_&31)<<6|i);continue}var E=A[j++]&63;if((_&240)==224?_=(_&15)<<12|i<<6|E:_=(_&7)<<18|i<<12|E<<6|A[j++]&63,_<65536)a+=String.fromCharCode(_);else{var n=_-65536;a+=String.fromCharCode(55296|n>>10,56320|n&1023)}}return a},eA=(A,j)=>A?rA(S,A,j):"",q6=(A,j,t,k)=>{nA(`Assertion failed: ${eA(A)}, at: `+[j?eA(j):"unknown filename",t,k?eA(k):"unknown function"])};class f6{constructor(j){this.excPtr=j,this.ptr=j-24}set_type(j){N[this.ptr+4>>2]=j}get_type(){return N[this.ptr+4>>2]}set_destructor(j){N[this.ptr+8>>2]=j}get_destructor(){return N[this.ptr+8>>2]}set_caught(j){j=j?1:0,y[this.ptr+12]=j}get_caught(){return y[this.ptr+12]!=0}set_rethrown(j){j=j?1:0,y[this.ptr+13]=j}get_rethrown(){return y[this.ptr+13]!=0}init(j,t){this.set_adjusted_ptr(0),this.set_type(j),this.set_destructor(t)}set_adjusted_ptr(j){N[this.ptr+16>>2]=j}get_adjusted_ptr(){return N[this.ptr+16>>2]}get_exception_ptr(){var j=I7(this.get_type());if(j)return N[this.excPtr>>2];var t=this.get_adjusted_ptr();return t!==0?t:this.excPtr}}var Fj=0,F6=0,I6=(A,j,t)=>{var k=new f6(A);throw k.init(j,t),Fj=A,F6++,Fj};function FA(){var A=$[+C.varargs>>2];return C.varargs+=4,A}var BA=FA,v={isAbs:A=>A.charAt(0)==="/",splitPath:A=>{var j=/^(\/?|)([\s\S]*?)((?:\.{1,2}|[^\/]+?|)(\.[^.\/]*|))(?:[\/]*)$/;return j.exec(A).slice(1)},normalizeArray:(A,j)=>{for(var t=0,k=A.length-1;k>=0;k--){var l=A[k];l==="."?A.splice(k,1):l===".."?(A.splice(k,1),t++):t&&(A.splice(k,1),t--)}if(j)for(;t;t--)A.unshift("..");return A},normalize:A=>{var j=v.isAbs(A),t=A.substr(-1)==="/";return A=v.normalizeArray(A.split("/").filter(k=>!!k),!j).join("/"),!A&&!j&&(A="."),A&&t&&(A+="/"),(j?"/":"")+A},dirname:A=>{var j=v.splitPath(A),t=j[0],k=j[1];return!t&&!k?".":(k&&(k=k.substr(0,k.length-1)),t+k)},basename:A=>{if(A==="/")return"/";A=v.normalize(A),A=A.replace(/\/$/,"");var j=A.lastIndexOf("/");return j===-1?A:A.substr(j+1)},join:(...A)=>v.normalize(A.join("/")),join2:(A,j)=>v.normalize(A+"/"+j)},v6=()=>{if(typeof crypto=="object"&&typeof crypto.getRandomValues=="function")return k=>crypto.getRandomValues(k);if(aA)try{var A=P7("crypto"),j=A.randomFillSync;if(j)return k=>A.randomFillSync(k);var t=A.randomBytes;return k=>(k.set(t(k.byteLength)),k)}catch{}nA("initRandomDevice")},Ij=A=>(Ij=v6())(A),V={resolve:(...A)=>{for(var j="",t=!1,k=A.length-1;k>=-1&&!t;k--){var l=k>=0?A[k]:B.cwd();if(typeof l!="string")throw new TypeError("Arguments to path.resolve must be strings");if(!l)return"";j=l+"/"+j,t=v.isAbs(l)}return j=v.normalizeArray(j.split("/").filter(a=>!!a),!t).join("/"),(t?"/":"")+j||"."},relative:(A,j)=>{A=V.resolve(A).substr(1),j=V.resolve(j).substr(1);function t(n){for(var s=0;s<n.length&&n[s]==="";s++);for(var h=n.length-1;h>=0&&n[h]==="";h--);return s>h?[]:n.slice(s,h-s+1)}for(var k=t(A.split("/")),l=t(j.split("/")),a=Math.min(k.length,l.length),_=a,i=0;i<a;i++)if(k[i]!==l[i]){_=i;break}for(var E=[],i=_;i<k.length;i++)E.push("..");return E=E.concat(l.slice(_)),E.join("/")}},VA=[],UA=A=>{for(var j=0,t=0;t<A.length;++t){var k=A.charCodeAt(t);k<=127?j++:k<=2047?j+=2:k>=55296&&k<=57343?(j+=4,++t):j+=3}return j},YA=(A,j,t,k)=>{if(!(k>0))return 0;for(var l=t,a=t+k-1,_=0;_<A.length;++_){var i=A.charCodeAt(_);if(i>=55296&&i<=57343){var E=A.charCodeAt(++_);i=65536+((i&1023)<<10)|E&1023}if(i<=127){if(t>=a)break;j[t++]=i}else if(i<=2047){if(t+1>=a)break;j[t++]=192|i>>6,j[t++]=128|i&63}else if(i<=65535){if(t+2>=a)break;j[t++]=224|i>>12,j[t++]=128|i>>6&63,j[t++]=128|i&63}else{if(t+3>=a)break;j[t++]=240|i>>18,j[t++]=128|i>>12&63,j[t++]=128|i>>6&63,j[t++]=128|i&63}}return j[t]=0,t-l};function IA(A,j,t){var k=t>0?t:UA(A)+1,l=new Array(k),a=YA(A,l,0,l.length);return j&&(l.length=a),l}var g6=()=>{if(!VA.length){var A=null;if(aA){var j=256,t=Buffer.alloc(j),k=0,l=process.stdin.fd;try{k=JA.readSync(l,t,0,j)}catch(a){if(a.toString().includes("EOF"))k=0;else throw a}k>0&&(A=t.slice(0,k).toString("utf-8"))}else typeof window!="undefined"&&typeof window.prompt=="function"&&(A=window.prompt("Input: "),A!==null&&(A+=`
@@ -166,6 +167,21 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const pause=()=>new Promise(r=>setTimeout(r));
 
+/* ---------- Sichere Kopien: iPadOS loescht ausgewaehlte Mediathek-Dateien wieder ---------- */
+let db=null;
+const dbAuf=()=>db||(db=new Promise((ok,nein)=>{const q=indexedDB.open('diashow',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>ok(q.result);q.onerror=()=>nein(q.error);q.onblocked=()=>nein(Error('blockiert'))}));
+const dbTu=async(art,f)=>{const d=await dbAuf();return new Promise((ok,nein)=>{const t=d.transaction('d',art),q=f(t.objectStore('d'));t.oncomplete=()=>ok(q.result);t.onabort=t.onerror=()=>nein(t.error||Error('Speicher voll'))})};
+const dbLeer=()=>dbTu('readwrite',o=>o.clear()).catch(()=>{});
+let dbNr=0;
+async function sichern(f){ // Daten wirklich kopieren, in Bloecken von 16 MB
+  const teile=[],T=16<<20;let platte=true;
+  for(let p=0;p<f.size;p+=T){const roh=await f.slice(p,p+T).arrayBuffer();let b=null;
+    if(platte)try{const k=Date.now()+'-'+dbNr++;await dbTu('readwrite',o=>o.put(new Blob([roh]),k));b=await dbTu('readonly',o=>o.get(k));if(!b||b.size!==roh.byteLength)b=null;else await b.slice(0,16).arrayBuffer()}catch(e){b=null}
+    if(!b){platte=false;b=new Blob([roh])}teile.push(b)}
+  return new File(teile,f.name,{type:f.type,lastModified:f.lastModified})}
+async function alleSichern(l,melde){const aus=[],weg=[];for(let i=0;i<l.length;i++){melde(i+1,l.length);await pause();try{aus.push(await sichern(l[i]))}catch(e){weg.push(l[i].name)}}return{aus,weg}}
+if(TOUCH)dbLeer();
+
 /* ---------- Metadaten ---------- */
 async function exif(f){
   const d=new DataView(await f.slice(0,262144).arrayBuffer());const r={};
@@ -207,7 +223,7 @@ async function mp4(f){
     else if(t==='mvhd'){const v=moov.getUint8(i);const s=v?Number(moov.getBigUint64(i+4)):moov.getUint32(i+4);if(s>2082844800)mv=new Date((s-2082844800)*1000)}
     a+=n}};
   geh(0,moov.byteLength,'');
-  if(echt)r.zeit=echt;else if(mv){r.zeit=lokal(mv);r.unsicher='Nur das Dateidatum des Videos gefunden, bitte prüfen'}
+  if(echt)r.zeit=echt;else if(mv)r.ord=lokal(mv);
   return r}
 const lokal=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,19);
 const deutsch=z=>z?z.slice(8,10)+'.'+z.slice(5,7)+'.'+z.slice(0,4):'';
@@ -215,7 +231,8 @@ const deutsch=z=>z?z.slice(8,10)+'.'+z.slice(5,7)+'.'+z.slice(0,4):'';
 async function kleinBild(f,max){ // Leinwand mit laengster Seite <= max, Drehung beruecksichtigt
   const url=URL.createObjectURL(f),im=new Image();im.src=url;
   try{await im.decode();const q=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*q));c.height=Math.max(1,Math.round(im.naturalHeight*q));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);c.close=()=>{c.width=c.height=1};return c}
-  catch(e){return null}finally{URL.revokeObjectURL(url);im.src=''}}
+  catch(e){try{const b=await createImageBitmap(f),q=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*q));c.height=Math.max(1,Math.round(b.height*q));c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();c.close=()=>{c.width=c.height=1};return c}catch(x){return null}}
+  finally{URL.revokeObjectURL(url);im.src=''}}
 async function liesBild(f){
   const e=await exif(f),bm=await kleinBild(f,640);
   if(!bm)return null;
@@ -223,13 +240,20 @@ async function liesBild(f){
   const mini=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));const o={art:'bild',b:bm.width,h:bm.height,mini:URL.createObjectURL(mini)};bm.close();
   return Object.assign(o,e)}
 async function liesVideo(f){
-  const e=await mp4(f),v=document.createElement('video');v.muted=true;v.preload='auto';v.src=URL.createObjectURL(f);
-  const warte=(n,ms)=>new Promise((r,j)=>{const t=setTimeout(()=>j(Error('Zeit')),ms);v.addEventListener(n,()=>{clearTimeout(t);r()},{once:true});v.addEventListener('error',()=>{clearTimeout(t);j(Error('Format'))},{once:true})});
-  try{await warte('loadeddata',15000)}catch(x){return null}
-  const o={art:'video',dauer:v.duration,b:v.videoWidth,h:v.videoHeight,url:v.src};
-  try{v.currentTime=v.duration/2;await warte('seeked',8000);const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*o.h/o.b);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-  o.mini=URL.createObjectURL(await new Promise(r=>c.toBlob(r,'image/jpeg',.8)))}catch(x){o.mini=''}
-  v.removeAttribute('src');v.load();return Object.assign(o,e)}
+  const e=await mp4(f).catch(()=>({})),MB=window.Mediabunny,o={art:'video',mini:''};let q=null;
+  const alsMini=c=>new Promise(r=>c.toBlob(b=>r(b?URL.createObjectURL(b):''),'image/jpeg',.8));
+  try{q=new MB.Input({source:new MB.BlobSource(f),formats:MB.ALL_FORMATS});const t=await q.getPrimaryVideoTrack();
+    if(t){o.dauer=await t.computeDuration();o.b=t.displayWidth;o.h=t.displayHeight;
+      if(await t.canDecode().catch(()=>false)){const p=await new MB.VideoSampleSink(t).getSample((await t.getFirstTimestamp())+o.dauer/2);if(p){const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*o.h/o.b);p.draw(c.getContext('2d'),0,0,c.width,c.height);p.close();o.mini=await alsMini(c)}}}
+  }catch(x){}finally{q?.dispose?.()}
+  if(!(o.dauer>0&&o.b>0&&o.mini)){const v=await holVideo(URL.createObjectURL(f)).catch(()=>null);
+    if(v){o.dauer=o.dauer||v.duration;o.b=v.videoWidth||o.b;o.h=v.videoHeight||o.h;try{await springe(v,o.dauer/2);const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*o.h/o.b);c.getContext('2d').drawImage(v,0,0,c.width,c.height);o.mini=await alsMini(c)}catch(x){}v.remove();URL.revokeObjectURL(v.src)}}
+  if(!(o.dauer>0&&isFinite(o.dauer)&&o.b>0))return null;
+  o.url=URL.createObjectURL(f);return Object.assign(o,e)}
+// Safari laedt Videodaten oft erst nach play(), deshalb kurz stumm anspielen
+function holVideo(url){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.style.cssText='position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none';document.body.append(v);
+  return new Promise((ok,nein)=>{const t0=performance.now(),t=setInterval(()=>{if(v.error){clearInterval(t);v.remove();nein(Error('Format'))}else if(v.readyState>=2&&v.videoWidth){clearInterval(t);v.pause();ok(v)}else if(performance.now()-t0>15000){clearInterval(t);v.remove();nein(Error('Zeit'))}},50);v.src=url;v.load();v.play().catch(()=>{})})}
+const springe=(v,z)=>new Promise(ok=>{const t=setTimeout(ok,3000);v.addEventListener('seeked',()=>{clearTimeout(t);ok()},{once:true});v.currentTime=z});
 
 /* ---------- HEIC und andere Formate in JPG umwandeln ---------- */
 const FREMD=/\.(heic|heif|hif|avif|webp|bmp|gif)$/i,ZIEL='umgewandelt';
@@ -331,7 +355,9 @@ async function analyse(puffer,melde){
   return{beats:b.map(i=>i/fps+mitte+.015),bpm:60*fps/per,takt,phase,sicher,huelle,ende:Math.min(puffer.duration,ende/fps+2*mitte)}}
 
 /* ---------- Zeitplan ---------- */
-const schritt=l=>l.takt===3?3:2; // erlaubt: 4/4 auf 1 und 3, 3/4 nur auf 1
+// Laenge des Takts und Abstand erlaubter Wechsel in erkannten Schlaegen: 4/4 auf 1 und 3, 3/4 und 2/2 nur auf 1.
+// Beim 2/2-Takt koennen die erkannten Schlaege Halbe (langsamer) oder Viertel (ueber 150 BPM) sein.
+const taktlang=l=>l.takt===3?3:l.takt===2?(l.bpm>150?4:2):4,schritt=l=>l.takt===3?3:l.takt===2?taktlang(l):2;
 function erlaubt(l){const s=schritt(l),r=[];for(let i=l.phase%s;i<l.beats.length;i+=s)r.push(l.beats[i]);return r}
 function rechne(bildSek){
   const cl=medien.filter(m=>m.an),aktiv=lieder.filter(l=>l.an);if(!cl.length||!aktiv.length)return null;
@@ -390,7 +416,7 @@ function projekt(){
   let mu='';plan.stuecke.forEach((s,i)=>{const L=Math.floor(s.l.dauer*FPS)-1,n=s.bis-s.von,a=s.ab,b=Math.min(a+n-1,L-1);
     pr+=`<producer id="musik${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',s.l.name)+P('mlt_service','avformat')+P('seekable',1)+P('video_index',-1)+P('shotcut:caption',s.l.name)+blende(a,b,i?4:0,0,'volume','Volume',-60,0)+(()=>{const m=b-a,o=Math.round(ausSek(i)*FPS),p=(q,v)=>`${tc(Math.round(m-o*(1-q)))}=${v}`;return filt('volume','fadeOutVolume',a,b,[['level',o>60?[p(0,0),p(.5,-6),p(.75,-12),p(.9,-20),p(1,-60)].join(';'):[p(0,0),p(1,-60)].join(';')],['shotcut:animOut',tc(o)]])})()+'</producer>\n';
     mu+=`<entry producer="musik${i}" in="${tc(a)}" out="${tc(b)}"/>\n`+(b-a+1<n?`<blank length="${tc(n-(b-a+1))}"/>\n`:'')});
-  let mk='',j=0;for(const s of plan.stuecke){const st=schritt(s.l),e=s.l.takt===3?3:4;for(let i=s.l.phase%st;i<s.l.beats.length;i+=st){const f=Math.round(s.l.beats[i]*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const eins=((i-s.l.phase)%e+e)%e===0;
+  let mk='',j=0;for(const s of plan.stuecke){const st=schritt(s.l),e=taktlang(s.l);for(let i=s.l.phase%st;i<s.l.beats.length;i+=st){const f=Math.round(s.l.beats[i]*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const eins=((i-s.l.phase)%e+e)%e===0;
     mk+=`<properties name="${j++}">\n`+P('text',eins?'1':'3')+P('start',tc(f))+P('end',tc(f))+P('color',eins?'#008080':'#A05A00')+'</properties>\n'}}
   const tr=(a,b,o)=>'<transition>\n'+P('a_track',a)+P('b_track',b)+o.map(x=>P(...x)).join('')+'</transition>\n',mix=b=>tr(0,b,[['mlt_service','mix'],['always_active',1],['sum',1]]);
   return`<?xml version="1.0" standalone="no"?>
@@ -425,7 +451,7 @@ function zeige(t){if(!plan)return;const f=t*FPS,c=plan.clips.find(c=>f<c.bis)||p
   $('#uhr').textContent=mmss(t)+' / '+mmss(plan.laenge/FPS);$('#datum').textContent=$('#dat').value!=='0'?c.m.text:'';$('#datum').style.textAlign=$('#dat').value;
   const vt=c.m.art==='video'?start(c.m,(c.bis-c.von)/FPS)+t-c.von/FPS:0;
   if(aktuell!==c){aktuell=c;hg.style.backgroundImage=$('#rand').value==='1'?`url(${c.m.mini})`:'none';im.hidden=c.m.art!=='bild';vi.hidden=c.m.art!=='video';vi.pause();
-    if(c.m.art==='bild')im.src=c.m.mini;else{if(vi.src!==c.m.url)vi.src=c.m.url;vi.currentTime=vt;if(laeuft)vi.play().catch(()=>{})}}
+    if(c.m.art==='bild')im.src=c.m.mini;else{if(vi.src!==c.m.url){vi.poster=c.m.mini;vi.src=c.m.url;vi.load()}vi.currentTime=vt;if(laeuft)vi.play().catch(()=>{})}}
   else if(c.m.art==='video'&&!laeuft)vi.currentTime=vt}
 function stopp(){quellen.forEach(q=>{try{q.stop()}catch(e){}});quellen=[];if(laeuft)cancelAnimationFrame(laeuft.raf);laeuft=null;$('#buehne video').pause();$('#spiel').textContent='Abspielen';document.querySelectorAll('.hoer').forEach(b=>b.textContent='Mit Klick anhören')}
 $('#spiel').onclick=async()=>{if(laeuft){stopp();return}stopp();const a=audio();await a.resume();let t0=+$('#pos').value*plan.laenge/FPS;if(t0>plan.laenge/FPS-.5)t0=0;const jetzt=a.currentTime+.08;
@@ -434,7 +460,7 @@ $('#spiel').onclick=async()=>{if(laeuft){stopp();return}stopp();const a=audio();
   laeuft={};aktuell=null;$('#spiel').textContent='Anhalten';const lauf=()=>{const t=Math.max(t0,t0+a.currentTime-jetzt);if(t>=plan.laenge/FPS){stopp();$('#pos').value=0;zeige(0);return}$('#pos').value=t/(plan.laenge/FPS);zeige(t);laeuft.raf=requestAnimationFrame(lauf)};lauf()};
 $('#pos').oninput=()=>{stopp();zeige(+$('#pos').value*plan.laenge/FPS)};
 async function hoeren(l,kn){const war=kn.textContent==='Anhalten';stopp();if(war)return;const a=audio();await a.resume();const ab=Math.min(l.dauer*.25,20),t0=a.currentTime+.1,q=a.createBufferSource(),g=a.createGain();g.gain.value=.7;q.buffer=l.puffer;q.connect(g).connect(a.destination);q.start(t0,ab,24);quellen.push(q);
-  const e=l.takt,st=schritt(l);l.beats.forEach((b,i)=>{if(b<ab||b>ab+24||((i-l.phase)%st+st)%st)return;const eins=((i-l.phase)%e+e)%e===0,o=a.createOscillator(),h=a.createGain(),t=t0+b-ab;o.frequency.value=eins?1500:1000;h.gain.setValueAtTime(.5,t);h.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(h).connect(a.destination);o.start(t);o.stop(t+.07);quellen.push(o)});
+  const e=taktlang(l),st=l.takt===2?e/2:schritt(l);l.beats.forEach((b,i)=>{if(b<ab||b>ab+24||((i-l.phase)%st+st)%st)return;const eins=((i-l.phase)%e+e)%e===0,o=a.createOscillator(),h=a.createGain(),t=t0+b-ab;o.frequency.value=eins?1500:1000;h.gain.setValueAtTime(.5,t);h.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(h).connect(a.destination);o.start(t);o.stop(t+.07);quellen.push(o)});
   kn.textContent='Anhalten';q.onended=()=>{if(quellen.includes(q))stopp()}}
 
 /* ---------- Fertiges Video ---------- */
@@ -477,7 +503,7 @@ async function videoBauen(lauf,melde){
     await vq.add(n/FPS,1/FPS,{keyFrame:erst});if(performance.now()-zuletzt>200){zuletzt=performance.now();melde(n/N);await pause();stop()}};
   try{await out.start();
     for(const c of plan.clips){stop();const n=c.bis-c.von,m=c.m;
-      if(m.art==='bild'){const k=await kleinBild(m.datei,W);if(!k)throw Error(m.name+' ließ sich nicht lesen');const[a,b,w,h]=rahmen(bx,k,k.width,k.height);bx.imageSmoothingQuality='high';bx.drawImage(k,a,b,w,h);malDatum(bx,m.text);k.close();
+      if(m.art==='bild'){let k=await kleinBild(m.datei,W);if(!k){k=await fetch(m.mini).then(q=>q.blob()).then(b=>kleinBild(b,W)).catch(()=>null);if(k)lauf.klein=(lauf.klein||[]).concat(m.name)}if(!k)throw Error(m.name+' ließ sich nicht lesen');const[a,b,w,h]=rahmen(bx,k,k.width,k.height);bx.imageSmoothingQuality='high';bx.drawImage(k,a,b,w,h);malDatum(bx,m.text);k.close();
         for(let i=0;i<n;i++){x.drawImage(bs,0,0);await bild(c.von+i,i===0)}}
       else{const s=start(m,n/FPS),e=new MB.Input({source:new MB.BlobSource(m.datei),formats:MB.ALL_FORMATS});let ort=null,i=0;
         const mal=async(q,b,h,setz)=>{if(!ort){ort=rahmen(bx,setz(null),b,h)}x.drawImage(bs,0,0);setz(ort);malDatum(x,m.text);await bild(c.von+i,i===0);i++};
@@ -486,8 +512,8 @@ async function videoBauen(lauf,melde){
             for await(const p of new MB.VideoSampleSink(t).samplesAtTimestamps(zeiten)){const q=p||alt;if(!q){x.fillStyle='#000';x.fillRect(0,0,W,H);await bild(c.von+i,i===0);i++;continue}
               if(p&&alt&&alt!==p)alt.close();alt=q;await mal(q,q.displayWidth,q.displayHeight,o=>{if(!o){const k=document.createElement('canvas');k.width=192;k.height=108;q.draw(k.getContext('2d'),0,0,192,108);return k}q.draw(x,...o)});if(lauf.stop)break}
             alt?.close();stop()}
-          else{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=m.url;await new Promise((ok,nein)=>{v.onloadeddata=ok;v.onerror=()=>nein(Error(m.name+' ließ sich nicht lesen'));v.load()});
-            for(let k=0;k<n;k++){await new Promise(ok=>{const z=setTimeout(ok,3000);v.onseeked=()=>{clearTimeout(z);ok()};v.currentTime=s+(k+.5)/FPS});await mal(v,v.videoWidth,v.videoHeight,o=>o?x.drawImage(v,...o):v)}v.removeAttribute('src');v.load()}
+          else{const v=await holVideo(m.url).catch(()=>{throw Error(m.name+' ließ sich nicht lesen')});
+            for(let k=0;k<n;k++){await springe(v,s+(k+.5)/FPS);await mal(v,v.videoWidth,v.videoHeight,o=>o?x.drawImage(v,...o):v)}v.removeAttribute('src');v.load();v.remove()}
           while(i<n){await bild(c.von+i,false);i++}
         }finally{e.dispose?.()}}}
     melde(1);await out.finalize()}
@@ -496,8 +522,8 @@ async function videoBauen(lauf,melde){
   const typ=aac?'video/mp4':'video/quicktime',f=new File([ziel.buffer],name,{type:typ});return{name,datei:f,url:URL.createObjectURL(f),groesse:f.size}}
 $('#video').onclick=async()=>{stopp();videoWeg();const lauf=baut={},aus=$('#fertig'),sperre=[...document.querySelectorAll('main button,main input,main select')].filter(e=>e.id!=='vstopp'&&!e.disabled);sperre.forEach(e=>e.disabled=true);$('#vlauf').hidden=false;aus.className='';aus.textContent='';let wach=null;try{wach=await navigator.wakeLock?.request('screen')}catch(e){}
   const t0=performance.now(),melde=p=>{$('#vbalken').value=p;const r=p>.04?(performance.now()-t0)/p*(1-p)/1000:0;$('#vtext').textContent=p>=1?'Schließe Datei ab':`${Math.round(p*100)} %`+(r?`, noch etwa ${r>90?Math.round(r/60)+' min':Math.max(1,Math.round(r))+' s'}`:'')};melde(0);
-  try{const v=await videoBauen(lauf,melde),mb=Math.round(v.groesse/1e6);if(v.datei){fertigVideo=v;$('#vfertig').hidden=false;$('#vlink').href=v.url;$('#vlink').download=v.name;$('#teilen').hidden=!navigator.canShare?.({files:[v.datei]});aus.textContent=`Dein Video ist fertig (${mb} MB).`+($('#teilen').hidden?'':' Tippe auf „Video sichern“ und wähle „Video sichern“ oder „In Dateien sichern“.')}
-    else aus.textContent=`„${v.name}“ liegt im Ordner (${mb} MB).`}
+  try{const v=await videoBauen(lauf,melde),kl=lauf.klein?` Nur in kleiner Qualität enthalten, weil das Original nicht mehr lesbar war: ${lauf.klein.join(', ')}.`:'',mb=Math.round(v.groesse/1e6);if(v.datei){fertigVideo=v;$('#vfertig').hidden=false;$('#vlink').href=v.url;$('#vlink').download=v.name;$('#teilen').hidden=!navigator.canShare?.({files:[v.datei]});aus.textContent=`Dein Video ist fertig (${mb} MB).`+kl+($('#teilen').hidden?'':' Tippe auf „Video sichern“ und wähle „Video sichern“ oder „In Dateien sichern“.')}
+    else aus.textContent=`„${v.name}“ liegt im Ordner (${mb} MB).`+kl}
   catch(e){aus.className=e.message==='ABBRUCH'?'':'warn';aus.textContent=e.message==='ABBRUCH'?'Export abgebrochen.':'Der Video-Export hat nicht geklappt: '+e.message+'.'}
   finally{baut=null;wach?.release?.().catch(()=>{});$('#vlauf').hidden=true;sperre.forEach(e=>e.disabled=false)}};
 $('#vstopp').onclick=()=>{if(baut)baut.stop=true};
@@ -506,16 +532,17 @@ $('#teilen').onclick=async()=>{try{await navigator.share({files:[fertigVideo.dat
 /* ---------- Oberflaeche ---------- */
 function liederZeigen(){const z=$('#lieder');z.innerHTML='';lieder.forEach((l,i)=>{const d=document.createElement('div');d.className='lied';
   d.innerHTML=`<div class="reihe"><label><input type="checkbox" ${l.an?'checked':''}> <b>${esc(l.name)}</b></label><span class="leise zahl">${mmss(l.dauer)}, ${Math.round(l.bpm)} BPM</span></div><canvas width="1200" height="108"></canvas>
-  <div class="reihe"><button class="hoer">Mit Klick anhören</button><label>Taktart <select><option value="4">4/4 (Wechsel auf 1 und 3)</option><option value="3">3/4 (Wechsel auf 1)</option></select></label><label>Tempo <select class="tempo"><option value="1">wie erkannt</option><option value="2">doppelt</option><option value="0.5">halb</option></select></label><button class="dreh">Takt um einen Schlag verschieben</button><button class="hoch" ${i?'':'disabled'}>Nach oben</button>${l.sicher<.8?'<span class="warn">Taktlage unsicher, bitte anhören</span>':''}</div>`;
-  d.querySelector('input').onchange=e=>{l.an=e.target.checked;stopp();planen()};d.querySelector('select').value=l.takt;d.querySelector('select').onchange=e=>{l.takt=+e.target.value;l.phase%=l.takt;stopp();liederZeigen();planen()};
+  <div class="reihe"><button class="hoer">Mit Klick anhören</button><label>Taktart <select><option value="4">4/4 (Wechsel auf 1 und 3)</option><option value="2">2/2, schneller 4/4 (Wechsel auf 1)</option><option value="3">3/4 (Wechsel auf 1)</option></select></label><label>Tempo <select class="tempo"><option value="1">wie erkannt</option><option value="2">doppelt</option><option value="0.5">halb</option></select></label><button class="dreh">Takt um einen Schlag verschieben</button><button class="hoch" ${i?'':'disabled'}>Nach oben</button>${l.sicher<.8?'<span>Taktlage unsicher, bitte anhören. Der Export geht trotzdem.</span><button class="passt">Takt passt</button>':''}</div>`;
+  d.querySelector('input').onchange=e=>{l.an=e.target.checked;stopp();planen()};d.querySelector('select').value=l.takt;d.querySelector('select').onchange=e=>{l.takt=+e.target.value;l.phase%=taktlang(l);stopp();liederZeigen();planen()};
   {const w=d.querySelector('.tempo');w.value=l.faktor||1;w.onchange=()=>{const o=l.urbeats||(l.urbeats=l.beats,l.urphase=l.phase,l.urbpm=l.bpm,l.beats),k=+w.value;l.faktor=k;l.bpm=l.urbpm*k;
-    l.beats=k===2?o.flatMap((b,i)=>i+1<o.length?[b,(b+o[i+1])/2]:[b]):k===.5?o.filter((_,i)=>i%2===l.urphase%2):o;l.phase=k===2?l.urphase*2%l.takt:k===.5?0:l.urphase;stopp();liederZeigen();planen()}}
-  d.querySelector('.dreh').onclick=()=>{l.phase=(l.phase+1)%l.takt;l.sicher=9;stopp();liederZeigen();planen()};d.querySelector('.hoch').onclick=()=>{lieder.splice(i-1,0,lieder.splice(i,1)[0]);stopp();liederZeigen();planen()};
+    l.beats=k===2?o.flatMap((b,i)=>i+1<o.length?[b,(b+o[i+1])/2]:[b]):k===.5?o.filter((_,i)=>i%2===l.urphase%2):o;l.phase=(k===2?l.urphase*2:k===.5?0:l.urphase)%taktlang(l);stopp();liederZeigen();planen()}}
+  d.querySelector('.dreh').onclick=()=>{l.phase=(l.phase+1)%taktlang(l);l.sicher=9;stopp();liederZeigen();planen()};d.querySelector('.hoch').onclick=()=>{lieder.splice(i-1,0,lieder.splice(i,1)[0]);stopp();liederZeigen();planen()};
+  const pa=d.querySelector('.passt');if(pa)pa.onclick=()=>{l.sicher=9;stopp();liederZeigen()};
   const kn=d.querySelector('.hoer');kn.onclick=()=>hoeren(l,kn);z.append(d);
   const c=d.querySelector('canvas'),x=c.getContext('2d'),st=getComputedStyle(document.documentElement);x.fillStyle=st.getPropertyValue('--leise');l.huelle.forEach((v,k)=>x.fillRect(k*2,54-v*48,1.3,v*96));
-  x.globalAlpha=.75;l.beats.forEach((b,k)=>{if(((k-l.phase)%l.takt+l.takt)%l.takt)return;x.fillStyle=st.getPropertyValue('--eins');x.fillRect(b/l.dauer*1200,0,1.5,12)})})}
+  x.globalAlpha=.75;l.beats.forEach((b,k)=>{if(((k-l.phase)%taktlang(l)+taktlang(l))%taktlang(l))return;x.fillStyle=st.getPropertyValue('--eins');x.fillRect(b/l.dauer*1200,0,1.5,12)})})}
 function listeZeigen(){const z=$('#liste');z.innerHTML='';medien.forEach(m=>{const d=document.createElement('div');d.className='ding'+(m.an?'':' aus');
-  d.innerHTML=`<input type="checkbox" aria-label="${esc(m.name)} verwenden" ${m.an?'checked':''}><button class="bild" aria-label="${esc(m.name)} in der Vorschau zeigen"></button><div class="name">${esc(m.name)}${m.unsicher?`<div class="warn">${esc(m.unsicher)}</div>`:''}</div>
+  d.innerHTML=`<input type="checkbox" aria-label="${esc(m.name)} verwenden" ${m.an?'checked':''}><button class="bild" aria-label="${esc(m.name)} in der Vorschau zeigen"></button><div class="name">${esc(m.name)}${m.unsicher?`<div class="leise">${esc(m.unsicher)}</div>`:''}</div>
   <input type="datetime-local" step="1" aria-label="Aufnahmezeit"><input type="text" aria-label="Text für das Datum"><div class="reihe">${m.art==='video'?`<label>ab <input type="number" class="ab" min="0" step="1" max="${Math.floor(m.dauer)}"> s</label><label><input type="checkbox" class="st"> stumm</label><span class="leise">von ${mmss(m.dauer)}</span>`:''}</div>`;
   d.querySelector('.bild').style.backgroundImage=`url(${m.mini})`;const[c,,]=d.querySelectorAll('input');c.onchange=()=>{m.an=c.checked;d.classList.toggle('aus',!m.an);planen()};
   const z1=d.querySelector('[type=datetime-local]'),tx=d.querySelector('[type=text]');z1.value=m.zeit||'';tx.value=m.text;
@@ -523,11 +550,12 @@ function listeZeigen(){const z=$('#liste');z.innerHTML='';medien.forEach(m=>{con
   d.querySelector('.bild').onclick=()=>{const k=plan&&plan.clips.find(k=>k.m===m);if(!k)return;stopp();$('#pos').value=(k.von+1)/plan.laenge;zeige((k.von+1)/FPS);$('#buehne').scrollIntoView({block:'center'})};
   if(m.art==='video'){const a=d.querySelector('.ab');a.value=Math.round(start(m,Math.min(m.dauer,+$('#vdauer').value)));a.onchange=()=>{m.ab=Math.max(0,+a.value||0);aktuell=null;planen()};const s=d.querySelector('.st');s.checked=!!m.stumm;s.onchange=()=>{m.stumm=s.checked}}
   z.append(d)})}
-const ordnen=()=>medien.sort((a,b)=>(a.zeit||'9').localeCompare(b.zeit||'9')||a.name.localeCompare(b.name,'de',{numeric:true}));
+const ordnen=()=>medien.sort((a,b)=>(a.zeit||a.ord||'9').localeCompare(b.zeit||b.ord||'9')||a.name.localeCompare(b.name,'de',{numeric:true}));
 const schon=new Set(),marke=f=>f.name+'|'+f.size;
-function leeren(){stopp();medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];plan=null;aktuell=null;schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg()}
+function leeren(){stopp();medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];plan=null;aktuell=null;schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg();if(TOUCH)dbLeer()}
 async function laden(dateien,dazu){
   stopp();if(dazu){dateien=dateien.filter(f=>!schon.has(marke(f)));if(!dateien.length)return}else leeren();aktuell=null;videoWeg();$('#fertig').textContent='';const hin=[];vorhanden=new Set([...(dazu?vorhanden:[]),...dateien.map(f=>f.name)]);dateien.forEach(f=>schon.add(marke(f)));$('#dateien').disabled=true;
+  dateien=dateien.map(f=>/\.[a-z0-9]{2,5}$/i.test(f.name)||!f.type?f:new File([f],f.name+'.'+({'image/jpeg':'jpg','image/heic':'heic','image/png':'png','video/quicktime':'mov','video/mp4':'mp4','audio/mpeg':'mp3'}[f.type]||'bin'),{type:f.type,lastModified:f.lastModified}));
   const nutz=dateien.filter(f=>/\.(jpe?g|png|mp4|mov|m4v|mp3|m4a|wav|ogg|flac)$/i.test(f.name)&&!/-(Vorschau|Video)(-\d+)?\.(mp4|mov)$/i.test(f.name));
   let i=0;const st=$('#status');$('#waehlen').disabled=true;const quelle=new Map();
   try{for(const u of await umwandeln(dateien,hin,(a,b)=>st.textContent=`Wandle Bilder in JPG um: ${a} von ${b}`)){nutz.push(u.f);quelle.set(u.f,u)}}catch(e){hin.push({text:'Umwandlung nicht möglich: '+e.message,warn:1})}
@@ -535,16 +563,20 @@ async function laden(dateien,dazu){
     try{if(/\.(mp3|m4a|wav|ogg|flac)$/i.test(f.name)){const p=await audio().decodeAudioData(await f.arrayBuffer());const a=await analyse(p,q=>st.textContent=`Höre ${f.name}: ${Math.round(q*100)} %`);let e=0;const d=p.getChannelData(0);while(e<d.length&&Math.abs(d[e])<.01)e++;
         if(a.beats.length<8)hin.push(`${f.name}: kein Takt gefunden.`);else lieder.push(Object.assign(a,{name:f.name,puffer:p,dauer:p.duration,erster:Math.min(e/p.sampleRate,a.beats[0]),an:true}))}
       else{const m=/\.(mp4|mov|m4v)$/i.test(f.name)?await liesVideo(f):await liesBild(f);if(!m){hin.push(`${f.name}: Der Browser kann diese Datei nicht lesen.`);continue}
-        if(!m.zeit){m.zeit=lokal(new Date((quelle.get(f)?.von||f).lastModified));m.unsicher='Kein Aufnahmedatum gefunden, bitte prüfen'}m.name=quelle.get(f)?.pfad||f.name;m.datei=f;m.nur=!!quelle.get(f)?.nur;m.an=!(m.art==='video'&&m.dauer<1);m.text=deutsch(m.zeit);medien.push(m)}
+        if(!m.zeit){m.ord=m.ord||lokal(new Date((quelle.get(f)?.von||f).lastModified));m.unsicher='Kein Aufnahmedatum gefunden. Es wird keins eingeblendet.'}m.name=quelle.get(f)?.pfad||f.name;m.datei=f;m.nur=!!quelle.get(f)?.nur;m.an=!(m.art==='video'&&m.dauer<1);m.text=deutsch(m.zeit);medien.push(m)}
     }catch(e){hin.push(`${f.name}: ${e.message}`)}}
-  ordnen();$('#waehlen').disabled=$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length;const un=medien.filter(m=>m.unsicher).length;if(un)hin.push(un===1?'Bei einer Datei fehlt ein sicheres Aufnahmedatum. Sie ist in der Liste markiert.':`Bei ${un} Dateien fehlt ein sicheres Aufnahmedatum. Sie sind in der Liste markiert.`);
+  ordnen();$('#waehlen').disabled=$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length;const un=medien.filter(m=>m.unsicher).length;if(un)hin.push({text:(un===1?'Eine Datei hat':`${un} Dateien haben`)+' kein Aufnahmedatum. Dort wird keins eingeblendet. Du kannst es unten in der Liste eintragen.'});
   st.textContent=`${medien.length} Bilder und Videos, ${lieder.length} ${lieder.length===1?'Song':'Songs'} gelesen.`;$('#hinweise').innerHTML=hin.map(h=>typeof h==='string'?{text:h,warn:1}:h).map(h=>`<p class="${h.warn?'warn':'leise'}" style="margin:8px 0 0">${esc(h.text)}</p>`).join('');
   if(!medien.length||!lieder.length){$('#hinweise').innerHTML+='<p class="warn" style="margin:8px 0 0">Es fehlt noch '+(medien.length?'ein Song.':lieder.length?'mindestens ein Bild oder Video.':'ein Bild und ein Song.')+' Füge die Dateien einfach hinzu.</p>';return}
   $('#rest').hidden=false;liederZeigen();listeZeigen();$('#pos').value=0;planen()}
 $('#waehlen').onclick=async()=>{if(!window.showDirectoryPicker){$('#ersatz').click();return}
   try{ordner=await showDirectoryPicker({mode:'readwrite',id:'diashow',startIn:'videos'})}catch(e){if(e.name==='AbortError')return;ordner=null;$('#ersatz').click();return}
   const d=[];for await(const h of ordner.values())if(h.kind==='file')d.push(await h.getFile());$('#pname').value=ordner.name;laden(d)};
-$('#dateien').onclick=()=>$('#mehr').click();$('#leeren').onclick=leeren;$('#mehr').onchange=e=>{const d=[...e.target.files];e.target.value='';if(ordner&&d.length){leeren();ordner=null}if(d.length)laden(d,true)};
+$('#dateien').onclick=()=>{const alt=$('#mehr'),n=alt.cloneNode();n.onchange=gewaehlt;alt.id='';felder.push(alt);alt.after(n);n.click()};const felder=[];$('#leeren').onclick=leeren;async function gewaehlt(e){let d=[...e.target.files];if(!d.length)return;if(ordner){leeren();ordner=null}
+  $('#dateien').disabled=true;let weg=[];if(TOUCH){const k=await alleSichern(d.filter(f=>!schon.has(marke(f))),(a,b)=>$('#status').textContent=`Übernehme Datei ${a} von ${b}`);d=k.aus;weg=k.weg}
+  $('#dateien').disabled=false;if(d.length)await laden(d,true);
+  if(weg.length)$('#hinweise').insertAdjacentHTML('beforeend',`<p class="warn" style="margin:8px 0 0">Nicht übernommen: ${esc(weg.join(', '))}. Liegt die Datei nur in iCloud, öffne sie einmal in der Fotos-App und füge sie dann erneut hinzu.</p>`)}
+$('#mehr').onchange=gewaehlt;
 if(TOUCH){$('#waehlen').hidden=true;$('#dateien').className='haupt';$('#speichern').className='';$('#video').className='haupt';$('#status').textContent='Wähle zuerst Bilder und Videos aus der Mediathek, danach die Musik aus der App „Dateien“.'}
 $('#ersatz').onchange=e=>{ordner=null;const d=[...e.target.files].filter(f=>f.webkitRelativePath.split('/').length<=2);if(d.length){$('#pname').value=d[0].webkitRelativePath.split('/')[0]||'Diashow';laden(d)}};
 $('#aus').onclick=()=>{const an=$('#aus').getAttribute('aria-pressed')!=='true';$('#aus').setAttribute('aria-pressed',an);$('#ausl').hidden=!an;stopp();videoWeg()};
