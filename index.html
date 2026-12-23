@@ -34,6 +34,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .lied canvas{width:100%;height:54px;display:block;margin:8px 0;border-radius:6px;background:var(--bg);cursor:pointer}.lied canvas.lupe{height:104px;margin-bottom:4px;cursor:grab;touch-action:pan-y}.legende{font-size:13px;margin:0 0 12px}
 .zahl{font-variant-numeric:tabular-nums}
 #buehne{container-type:inline-size;position:relative;background:var(--buehne);aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:8px}
+#buehne.dunkel::after{content:'';position:absolute;inset:0;background:#000;z-index:3}
 #buehne .lage{position:absolute;inset:0;overflow:hidden;background:var(--buehne);z-index:0}#buehne .lage.vorn{z-index:1}#datum{z-index:2}
 #buehne .hg{position:absolute;inset:-12%;background-size:100% 100%;filter:blur(60px)}
 #buehne img,#buehne video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -47,7 +48,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .schlaege{display:flex;gap:6px}.schlaege button{min-width:42px;padding:7px 0;font-variant-numeric:tabular-nums}
 .fz{display:flex;gap:10px;align-items:center}.fz input{flex:1;min-width:0}.feld.fein{flex:1 1 100%;max-width:560px}.fein .kopf{display:flex;gap:12px;align-items:center;min-height:32px}.fnull,.fnull2{padding:2px 10px;font-size:14px}.bregler{display:block}
 @media(max-width:599px){#leiste{position:static!important}}
-.wahl{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--linie);border-radius:8px;padding:12px;margin:0 0 12px}.wahl img{width:84px;height:60px;object-fit:contain;background:var(--buehne);border-radius:5px;flex:none}.wahl p{margin:0 0 8px;overflow-wrap:anywhere}.wrest{margin:0 0 12px}
+.wahl{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--linie);border-radius:8px;padding:12px;margin:0 0 12px}.wahl img{width:84px;height:60px;object-fit:contain;background:var(--buehne);border-radius:5px;flex:none}.wahl p{margin:0 0 8px;overflow-wrap:anywhere}.wrest{margin:0 0 12px}.frage{border:1px solid var(--warn);border-radius:8px;padding:12px;margin:10px 0}.frage span{flex:1 1 220px;overflow-wrap:anywhere}#entfernt{margin-top:16px}#entfernt summary{cursor:pointer;padding:8px 0}#entfernt .reihe{margin:6px 0}#entfernt .reihe span{flex:1 1 200px;overflow-wrap:anywhere}
 .unsicher{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
 .lied .meldung{margin:10px 0 0}
 .liste{border-top:1px solid var(--linie)}
@@ -73,7 +74,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <h2>Dateien</h2>
 <div class="reihe"><button class="haupt" id="waehlen">Ordner auswählen</button><button id="weiter" hidden></button><button id="dateien">Dateien hinzufügen</button><button id="leeren" hidden>Alles entfernen</button><span id="status" role="status" class="leise">Der Ordner enthält Bilder (JPG, PNG, HEIC), Videos (MP4, MOV) und mindestens eine MP3.</span></div>
 <input type="file" id="ersatz" webkitdirectory multiple hidden><input type="file" id="mehr" multiple hidden>
-<div id="hinweise"></div><p id="gesichert" class="leise" role="status" style="margin:8px 0 0"></p>
+<div id="hinweise"></div><details id="entfernt" hidden><summary></summary><div></div></details><p id="gesichert" class="leise" role="status" style="margin:8px 0 0"></p>
 </section>
 <div id="rest" hidden>
 <div id="oben">
@@ -99,7 +100,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><div class="liste" id="liste"></div></section>
 <div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="speichern">Projekt für Shotcut speichern</button><button id="video">iPad Video-Export</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
-<p class="leise" id="version">Version 12 vom 23.12.2026</p>
+<p class="leise" id="version">Version 15 vom 23.12.2026</p>
 </main>
 <!-- HEIC-Decoder: libheif-js 1.23.7 (LGPL-3.0), https://github.com/catdad-experiments/libheif-js -->
 <script type="text/plain" id="heiflib">var libheif=(()=>{var x7=Object.create;var CA=Object.defineProperty;var L7=Object.getOwnPropertyDescriptor;var O7=Object.getOwnPropertyNames;var b7=Object.getPrototypeOf,y7=Object.prototype.hasOwnProperty;var P7=(f=>typeof require!="undefined"?require:typeof Proxy!="undefined"?new Proxy(f,{get:(q,O)=>(typeof require!="undefined"?require:q)[O]}):f)(function(f){if(typeof require!="undefined")return require.apply(this,arguments);throw Error('Dynamic require of "'+f+'" is not supported')});var oj=(f,q)=>()=>(q||f((q={exports:{}}).exports,q),q.exports),S7=(f,q)=>{for(var O in q)CA(f,O,{get:q[O],enumerable:!0})},Zj=(f,q,O,M)=>{if(q&&typeof q=="object"||typeof q=="function")for(let e of O7(q))!y7.call(f,e)&&e!==O&&CA(f,e,{get:()=>q[e],enumerable:!(M=L7(q,e))||M.enumerable});return f};var C7=(f,q,O)=>(O=f!=null?x7(b7(f)):{},Zj(q||!f||!f.__esModule?CA(O,"default",{value:f,enumerable:!0}):O,f)),w7=f=>Zj(CA({},"__esModule",{value:!0}),f);var Qj=(()=>{for(var f=new Uint8Array(128),q=0;q<64;q++)f[q<26?q+65:q<52?q+71:q<62?q-4:q*4-205]=q;return O=>{for(var M=O.length,e=new Uint8Array((M-(O[M-1]=="=")-(O[M-2]=="="))*3/4|0),W=0,AA=0;W<M;){var sj=f[O.charCodeAt(W++)],mA=f[O.charCodeAt(W++)],jA=f[O.charCodeAt(W++)],aA=f[O.charCodeAt(W++)];e[AA++]=sj<<2|mA>>4,e[AA++]=mA<<4|jA>>2,e[AA++]=jA<<6|aA}return e}})();var j6=oj((oo,A6)=>{A6.exports={}});var e6=oj((no,t6)=>{t6.exports={}});var B6=oj((r6,nj)=>{var k6=(()=>{var f,q=typeof document!="undefined"?(f=document.currentScript)==null?void 0:f.src:void 0;return typeof __filename!="undefined"&&(q||(q=__filename)),function(O={}){var M,e=O,W,AA,sj=new Promise((A,j)=>{W=A,AA=j}),mA=typeof window=="object",jA=typeof importScripts=="function",aA=typeof process=="object"&&typeof process.versions=="object"&&typeof process.versions.node=="string",Gj=Object.assign({},e),dj=[],wA="./this.program",pj=(A,j)=>{throw j},K="";function _6(A){return e.locateFile?e.locateFile(A,K):K+A}var _A,DA,HA;if(aA){var JA=j6(),hj=e6();K=__dirname+"/",_A=(A,j)=>(A=RA(A)?new URL(A):hj.normalize(A),JA.readFileSync(A,j?void 0:"utf8")),HA=A=>{var j=_A(A,!0);return j.buffer||(j=new Uint8Array(j)),j},DA=(A,j,t,k=!0)=>{A=RA(A)?new URL(A):hj.normalize(A),JA.readFile(A,k?void 0:"utf8",(l,a)=>{l?t(l):j(k?a.buffer:a)})},!e.thisProgram&&process.argv.length>1&&(wA=process.argv[1].replace(/\\/g,"/")),dj=process.argv.slice(2),pj=(A,j)=>{throw process.exitCode=A,j}}else(mA||jA)&&(jA?K=self.location.href:typeof document!="undefined"&&document.currentScript&&(K=document.currentScript.src),q&&(K=q),K.startsWith("blob:")?K="":K=K.substr(0,K.replace(/[?#].*/,"").lastIndexOf("/")+1),_A=A=>{var j=new XMLHttpRequest;return j.open("GET",A,!1),j.send(null),j.responseText},jA&&(HA=A=>{var j=new XMLHttpRequest;return j.open("GET",A,!1),j.responseType="arraybuffer",j.send(null),new Uint8Array(j.response)}),DA=(A,j,t)=>{if(RA(A)){var k=new XMLHttpRequest;k.open("GET",A,!0),k.responseType="arraybuffer",k.onload=()=>{if(k.status==200||k.status==0&&k.response){j(k.response);return}t()},k.onerror=t,k.send(null);return}fetch(A,{credentials:"same-origin"}).then(l=>l.ok?l.arrayBuffer():Promise.reject(new Error(l.status+" : "+l.url))).then(j,t)});var KA=e.print||console.log.bind(console),iA=e.printErr||console.error.bind(console);Object.assign(e,Gj),Gj=null,e.arguments&&(dj=e.arguments),e.thisProgram&&(wA=e.thisProgram),e.quit&&(pj=e.quit);var MA;e.wasmBinary&&(MA=e.wasmBinary);var NA,cj=!1,i6,y,S,z,EA,$,N,$j,uj;function mj(){var A=NA.buffer;e.HEAP8=y=new Int8Array(A),e.HEAP16=z=new Int16Array(A),e.HEAPU8=S=new Uint8Array(A),e.HEAPU16=EA=new Uint16Array(A),e.HEAP32=$=new Int32Array(A),e.HEAPU32=N=new Uint32Array(A),e.HEAPF32=$j=new Float32Array(A),e.HEAPF64=uj=new Float64Array(A)}var Hj=[],Nj=[],qj=[],E6=!1;function o6(){if(e.preRun)for(typeof e.preRun=="function"&&(e.preRun=[e.preRun]);e.preRun.length;)G6(e.preRun.shift());zA(Hj)}function n6(){E6=!0,!e.noFSInit&&!B.init.initialized&&B.init(),B.ignorePermissions=!1,Z.init(),zA(Nj)}function s6(){if(e.postRun)for(typeof e.postRun=="function"&&(e.postRun=[e.postRun]);e.postRun.length;)p6(e.postRun.shift());zA(qj)}function G6(A){Hj.unshift(A)}function d6(A){Nj.unshift(A)}function p6(A){qj.unshift(A)}var tA=0,XA=null,oA=null;function M7(A){return A}function TA(A){var j;tA++,(j=e.monitorRunDependencies)==null||j.call(e,tA)}function qA(A){var j;if(tA--,(j=e.monitorRunDependencies)==null||j.call(e,tA),tA==0&&(XA!==null&&(clearInterval(XA),XA=null),oA)){var t=oA;oA=null,t()}}function nA(A){var j;(j=e.onAbort)==null||j.call(e,A),A="Aborted("+A+")",iA(A),cj=!0,i6=1,A+=". Build with -sASSERTIONS for more info.";var t=new WebAssembly.RuntimeError(A);throw AA(t),t}var h6="data:application/octet-stream;base64,",c6=A=>A.startsWith(h6),RA=A=>A.startsWith("file://");function $6(){var A="libheif.wasm";return c6(A)?A:_6(A)}var fA;function u6(A){if(A==fA&&MA)return new Uint8Array(MA);if(HA)return HA(A);throw'sync fetching of the wasm failed: you can preload it to Module["wasmBinary"] manually, or emcc.py will do that for you when generating HTML (but not JS)'}function m6(A,j){var t,k=u6(A);t=new WebAssembly.Module(k);var l=new WebAssembly.Instance(t,j);return[l,t]}function H6(){return{a:f7}}function N6(){var A=H6();function j(k,l){return r=k.exports,NA=r.Q,mj(),Sj=r.T,d6(r.R),qA("wasm-instantiate"),r}if(TA("wasm-instantiate"),e.instantiateWasm)try{return e.instantiateWasm(A,j)}catch(k){iA(`Module.instantiateWasm callback failed with error: ${k}`),AA(k)}fA||(fA=$6());var t=m6(fA,A);return j(t[0])}var H,P,zA=A=>{for(;A.length>0;)A.shift()(e)},X7=e.noExitRuntime||!0,fj=typeof TextDecoder!="undefined"?new TextDecoder("utf8"):void 0,rA=(A,j,t)=>{for(var k=j+t,l=j;A[l]&&!(l>=k);)++l;if(l-j>16&&A.buffer&&fj)return fj.decode(A.subarray(j,l));for(var a="";j<l;){var _=A[j++];if(!(_&128)){a+=String.fromCharCode(_);continue}var i=A[j++]&63;if((_&224)==192){a+=String.fromCharCode((_&31)<<6|i);continue}var E=A[j++]&63;if((_&240)==224?_=(_&15)<<12|i<<6|E:_=(_&7)<<18|i<<12|E<<6|A[j++]&63,_<65536)a+=String.fromCharCode(_);else{var n=_-65536;a+=String.fromCharCode(55296|n>>10,56320|n&1023)}}return a},eA=(A,j)=>A?rA(S,A,j):"",q6=(A,j,t,k)=>{nA(`Assertion failed: ${eA(A)}, at: `+[j?eA(j):"unknown filename",t,k?eA(k):"unknown function"])};class f6{constructor(j){this.excPtr=j,this.ptr=j-24}set_type(j){N[this.ptr+4>>2]=j}get_type(){return N[this.ptr+4>>2]}set_destructor(j){N[this.ptr+8>>2]=j}get_destructor(){return N[this.ptr+8>>2]}set_caught(j){j=j?1:0,y[this.ptr+12]=j}get_caught(){return y[this.ptr+12]!=0}set_rethrown(j){j=j?1:0,y[this.ptr+13]=j}get_rethrown(){return y[this.ptr+13]!=0}init(j,t){this.set_adjusted_ptr(0),this.set_type(j),this.set_destructor(t)}set_adjusted_ptr(j){N[this.ptr+16>>2]=j}get_adjusted_ptr(){return N[this.ptr+16>>2]}get_exception_ptr(){var j=I7(this.get_type());if(j)return N[this.excPtr>>2];var t=this.get_adjusted_ptr();return t!==0?t:this.excPtr}}var Fj=0,F6=0,I6=(A,j,t)=>{var k=new f6(A);throw k.init(j,t),Fj=A,F6++,Fj};function FA(){var A=$[+C.varargs>>2];return C.varargs+=4,A}var BA=FA,v={isAbs:A=>A.charAt(0)==="/",splitPath:A=>{var j=/^(\/?|)([\s\S]*?)((?:\.{1,2}|[^\/]+?|)(\.[^.\/]*|))(?:[\/]*)$/;return j.exec(A).slice(1)},normalizeArray:(A,j)=>{for(var t=0,k=A.length-1;k>=0;k--){var l=A[k];l==="."?A.splice(k,1):l===".."?(A.splice(k,1),t++):t&&(A.splice(k,1),t--)}if(j)for(;t;t--)A.unshift("..");return A},normalize:A=>{var j=v.isAbs(A),t=A.substr(-1)==="/";return A=v.normalizeArray(A.split("/").filter(k=>!!k),!j).join("/"),!A&&!j&&(A="."),A&&t&&(A+="/"),(j?"/":"")+A},dirname:A=>{var j=v.splitPath(A),t=j[0],k=j[1];return!t&&!k?".":(k&&(k=k.substr(0,k.length-1)),t+k)},basename:A=>{if(A==="/")return"/";A=v.normalize(A),A=A.replace(/\/$/,"");var j=A.lastIndexOf("/");return j===-1?A:A.substr(j+1)},join:(...A)=>v.normalize(A.join("/")),join2:(A,j)=>v.normalize(A+"/"+j)},v6=()=>{if(typeof crypto=="object"&&typeof crypto.getRandomValues=="function")return k=>crypto.getRandomValues(k);if(aA)try{var A=P7("crypto"),j=A.randomFillSync;if(j)return k=>A.randomFillSync(k);var t=A.randomBytes;return k=>(k.set(t(k.byteLength)),k)}catch{}nA("initRandomDevice")},Ij=A=>(Ij=v6())(A),V={resolve:(...A)=>{for(var j="",t=!1,k=A.length-1;k>=-1&&!t;k--){var l=k>=0?A[k]:B.cwd();if(typeof l!="string")throw new TypeError("Arguments to path.resolve must be strings");if(!l)return"";j=l+"/"+j,t=v.isAbs(l)}return j=v.normalizeArray(j.split("/").filter(a=>!!a),!t).join("/"),(t?"/":"")+j||"."},relative:(A,j)=>{A=V.resolve(A).substr(1),j=V.resolve(j).substr(1);function t(n){for(var s=0;s<n.length&&n[s]==="";s++);for(var h=n.length-1;h>=0&&n[h]==="";h--);return s>h?[]:n.slice(s,h-s+1)}for(var k=t(A.split("/")),l=t(j.split("/")),a=Math.min(k.length,l.length),_=a,i=0;i<a;i++)if(k[i]!==l[i]){_=i;break}for(var E=[],i=_;i<k.length;i++)E.push("..");return E=E.concat(l.slice(_)),E.join("/")}},VA=[],UA=A=>{for(var j=0,t=0;t<A.length;++t){var k=A.charCodeAt(t);k<=127?j++:k<=2047?j+=2:k>=55296&&k<=57343?(j+=4,++t):j+=3}return j},YA=(A,j,t,k)=>{if(!(k>0))return 0;for(var l=t,a=t+k-1,_=0;_<A.length;++_){var i=A.charCodeAt(_);if(i>=55296&&i<=57343){var E=A.charCodeAt(++_);i=65536+((i&1023)<<10)|E&1023}if(i<=127){if(t>=a)break;j[t++]=i}else if(i<=2047){if(t+1>=a)break;j[t++]=192|i>>6,j[t++]=128|i&63}else if(i<=65535){if(t+2>=a)break;j[t++]=224|i>>12,j[t++]=128|i>>6&63,j[t++]=128|i&63}else{if(t+3>=a)break;j[t++]=240|i>>18,j[t++]=128|i>>12&63,j[t++]=128|i>>6&63,j[t++]=128|i&63}}return j[t]=0,t-l};function IA(A,j,t){var k=t>0?t:UA(A)+1,l=new Array(k),a=YA(A,l,0,l.length);return j&&(l.length=a),l}var g6=()=>{if(!VA.length){var A=null;if(aA){var j=256,t=Buffer.alloc(j),k=0,l=process.stdin.fd;try{k=JA.readSync(l,t,0,j)}catch(a){if(a.toString().includes("EOF"))k=0;else throw a}k>0&&(A=t.slice(0,k).toString("utf-8"))}else typeof window!="undefined"&&typeof window.prompt=="function"&&(A=window.prompt("Input: "),A!==null&&(A+=`
@@ -176,7 +177,7 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
 const $=q=>document.querySelector(q),FPS=30,AUFL={sd:[1024,576,3e6],hd:[1920,1080,8e6],k2:[2560,1440,16e6],k4:[3840,2160,35e6]};
 let W=1920,H=1080,RATE=8e6;
 const TOUCH=/iPad|iPhone|Android/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-let ordner=null,medien=[],lieder=[],plan=null,vorhanden=new Set();
+let ordner=null,medien=[],lieder=[],entfernt=[],plan=null,vorhanden=new Set();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const pause=()=>new Promise(r=>setTimeout(r));
@@ -397,8 +398,9 @@ const taktlang=l=>l.takt===3?3:l.takt===2?(l.bpm>150?4:2):4,zyklus=l=>taktlang(l
 // Zaehlzeit (1 bis 4, 0 = Zwischenschlag) und Nummer des Takts in der Gruppe
 const zaehl=(l,i)=>{const L=taktlang(l),z=zyklus(l),r=((i-l.phase)%z+z)%z,h=l.takt===2&&L===4?2:1;return{nr:r%L%h?0:r%L/h+1,takt:Math.floor(r/L)}};
 const istLaut=(l,t)=>(l.lautF||1)<1&&l.spanne>=1.5&&!!l.stark[Math.round(t*2)];
-const darf=(l,i)=>{const p=zaehl(l,i);return p.takt===0&&l.auf.includes(p.nr)};
-const schlag=(l,i)=>l.beats[i]+(l.fein||0)/FPS; // Beat samt Feineinstellung
+const darf=(l,i)=>{if(i%1)return false;const p=zaehl(l,i);return p.takt===0&&l.auf.includes(p.nr)};
+const schlag=(l,i)=>{const k=Math.floor(i),b=l.beats[k];return(i%1?(b+l.beats[k+1])/2:b)+(l.fein||0)/FPS}; // Beat samt Feineinstellung, k+0.5 ist das "und" nach Schlag k
+const nrVon=(l,i)=>zaehl(l,Math.floor(i)).nr,sagNr=(l,i)=>i%1?`dem „und“ nach der ${nrVon(l,i)}`:`der ${nrVon(l,i)}`;
 function erlaubt(l){const r=[];for(let i=0;i<l.beats.length;i++)if(darf(l,i)){const b=schlag(l,i);if(b>=0&&b<l.dauer-.05)r.push(b)}return r}
 // Bilddauer: eigener Wert des Songs, sonst die allgemeine. probe testet einen Wert fuer einen Song
 function rechne(bildSek,probe){
@@ -408,14 +410,17 @@ function rechne(bildSek,probe){
   while(ci<cl.length&&li<500){
     const l=aktiv[li%aktiv.length],g=erlaubt(l);if(g.length<2){li++;if(li>aktiv.length)return null;continue}
     if(li>=aktiv.length)wieder++;
-    const erst=li===0,ab=erst?Math.max(0,l.erster-.06):g[0],basis=t;let j=0;const start0=ci;
-    while(ci<cl.length&&j<g.length-1){
-      const m=cl[ci],soll=m.art==='video'?Math.min(m.sek||vs,m.dauer-.1):dauerVon(l)*(istLaut(l,g[j]+.3)?l.lautF:1)*(m.stern?2:1),ende=g.length-1,ziel=g[j]+soll;
-      let z=j+1;while(z<ende&&g[z]-g[j]<soll*.6)z++; // kein Bild nur ganz kurz zeigen
-      while(z<ende&&Math.abs(g[z+1]-ziel)<=Math.abs(g[z]-ziel)+1e-6)z++; // naechster erlaubter Schlag zur Wunschdauer
-      if(z===ende&&ziel>g[ende]+(g[ende]-g[ende-1])/2&&g[ende]-g[j]<soll*.6&&ci>start0)break;
-      if(m.art==='video')while(z>j+1&&g[z]-(j?g[j]:ab)>m.dauer-.05)z--;
-      const von=basis+(j?g[j]:ab)-ab,bis=basis+g[z]-ab;clips.push({m,von:Math.round(von*FPS),bis:Math.round(bis*FPS)});ci++;j=z}
+    const erst=li===0,ab=erst?Math.max(0,l.erster-.06):g[0],basis=t,vorlauf=g[0]-ab,start0=ci;
+    /* Anfang: kurzer Vorlauf bleibt dunkel, das erste Bild erscheint genau auf dem ersten erlaubten Schlag. Bei laengerem Vorlauf ist der erste Schlag selbst ein Wechsel */
+    let j=vorlauf>1.5?-1:0;const pos=k=>k<0||k===0&&vorlauf<.1?ab:g[k],ende=g.length-1;
+    while(ci<cl.length&&j<ende){
+      const m=cl[ci],a=pos(j),soll=m.art==='video'?Math.min(m.sek||vs,m.dauer-.1):dauerVon(l)*(istLaut(l,a+.3)?l.lautF:1)*(m.stern?2:1),ziel=a+soll;let z=j+1;
+      if(l.fest&&m.art==='bild'&&!(probe&&probe.l===l))z=Math.min(ende,j+(m.stern&&j>=0?2:1)); // an jeder erlaubten Stelle wechseln
+      else{while(z<ende&&g[z]-a<soll*.6)z++; // kein Bild nur ganz kurz zeigen
+        while(z<ende&&Math.abs(g[z+1]-ziel)<Math.abs(g[z]-ziel)-1e-3)z++; // naechster erlaubter Schlag zur Wunschdauer
+        if(z===ende&&ziel>g[ende]+(g[ende]-g[ende-1])/2&&g[ende]-a<soll*.6&&ci>start0)break}
+      if(m.art==='video')while(z>j+1&&g[z]-a>m.dauer-.05)z--;
+      const von=basis+a-ab,bis=basis+g[z]-ab;clips.push({m,von:Math.round(von*FPS),bis:Math.round(bis*FPS)});ci++;j=z}
     let bis=g[j];
     if(ci>=cl.length){ // letzter Clip klingt aus
       const mehr=Math.min(l.ende-bis,3.6);const c=clips[clips.length-1];let plus=Math.max(0,mehr);if(c.m.art==='video')plus=Math.min(plus,Math.max(0,c.m.dauer-.1-(c.bis-c.von)/FPS));
@@ -430,7 +435,7 @@ const naechster=(l,t)=>{let k=0;for(let i=1;i<l.beats.length;i++)if(Math.abs(sch
 const passt=(v,vor,c)=>v-vor.von>=MINDEST&&c.bis-v>=MINDEST&&v-vor.von<=maxLang(vor.m)&&c.bis-v<=maxLang(c.m);
 function vonHand(p){for(const s of p.stuecke){const l=s.l,cs=p.clips.filter(c=>c.von>=s.von&&c.von<s.bis);
   for(let k=1;k<cs.length;k++){const c=cs[k],vor=cs[k-1];c.stueck=s;c.vor=vor;c.auto=naechster(l,(c.von-s.von+s.ab)/FPS);c.vers=0;if(!c.m.vers)continue;
-    let j=Math.max(0,Math.min(l.beats.length-1,c.auto+c.m.vers));while(j!==c.auto&&!(zaehl(l,j).nr&&passt(alsBild(l,s,j),vor,c)))j+=j>c.auto?-1:1;
+    let j=Math.max(0,Math.min(l.beats.length-1,c.auto+c.m.vers));while(j!==c.auto&&!(nrVon(l,j)&&passt(alsBild(l,s,j),vor,c)))j+=j>c.auto?-.5:.5;
     if(j!==c.auto){c.vers=j-c.auto;vor.bis=c.von=alsBild(l,s,j)}}}}
 function planen(){
   const s=+$('#tempo').value;let p;
@@ -463,14 +468,14 @@ function projekt(){
     return filt('pillar_echo','blur_pad',a,b,[['rect',`${p((W-ww)/2/W*100)} ${p((H-hh)/2/H*100)} ${p(ww/W*100)} ${p(hh/H*100)} 1`],['blur',10]])};
   let pr='',v='';
   plan.clips.forEach((c,i)=>{const n=c.bis-c.von,m=c.m,letzt=i===plan.clips.length-1;
-    if(m.art==='bild'){const L=FPS*600;pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',m.name)+P('ttl',1)+P('aspect_ratio',1)+P('mlt_service','qimage')+P('seekable',1)+P('shotcut:caption',m.name)+unscharf(m,0,n-1)+datum(0,n-1,m.text)+blende(0,n-1,i?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';v+=`<entry producer="clip${i}" in="${tc(0)}" out="${tc(n-1)}"/>\n`}
+    if(m.art==='bild'){const L=FPS*600;pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',m.name)+P('ttl',1)+P('aspect_ratio',1)+P('mlt_service','qimage')+P('seekable',1)+P('shotcut:caption',m.name)+unscharf(m,0,n-1)+datum(0,n-1,m.text)+blende(0,n-1,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';v+=`<entry producer="clip${i}" in="${tc(0)}" out="${tc(n-1)}"/>\n`}
     else{const L=Math.floor(m.dauer*FPS)-1,a=Math.max(0,Math.min(Math.round(start(m,n/FPS)*FPS),L-n)),b=Math.min(a+n-1,L-1),g=m.stumm?-70:ton;
-      pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',m.name)+P('mlt_service','avformat')+P('seekable',1)+P('shotcut:skipConvert',1)+P('shotcut:caption',m.name)+unscharf(m,a,b)+datum(a,b,m.text)+filt('volume','audioGain',a,b,[['window',75],['max_gain','20dB'],['level',g]])+blende(a,b,10,letzt?30:10,'volume','Volume',-60,0)+blende(a,b,i?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';
+      pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',m.name)+P('mlt_service','avformat')+P('seekable',1)+P('shotcut:skipConvert',1)+P('shotcut:caption',m.name)+unscharf(m,a,b)+datum(a,b,m.text)+filt('volume','audioGain',a,b,[['window',75],['max_gain','20dB'],['level',g]])+blende(a,b,10,letzt?30:10,'volume','Volume',-60,0)+blende(a,b,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';
       v+=`<entry producer="clip${i}" in="${tc(a)}" out="${tc(b)}"/>\n`}});
   let mu='';plan.stuecke.forEach((s,i)=>{const L=Math.floor(s.l.dauer*FPS)-1,n=s.bis-s.von,a=s.ab,b=Math.min(a+n-1,L-1);
     pr+=`<producer id="musik${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',s.l.name)+P('mlt_service','avformat')+P('seekable',1)+P('video_index',-1)+P('shotcut:caption',s.l.name)+blende(a,b,i?4:0,0,'volume','Volume',-60,0)+(()=>{const m=b-a,o=Math.round(ausSek(i)*FPS),p=(q,v)=>`${tc(Math.round(m-o*(1-q)))}=${v}`;return filt('volume','fadeOutVolume',a,b,[['level',o>60?[p(0,0),p(.5,-6),p(.75,-12),p(.9,-20),p(1,-60)].join(';'):[p(0,0),p(1,-60)].join(';')],['shotcut:animOut',tc(o)]])})()+'</producer>\n';
     mu+=`<entry producer="musik${i}" in="${tc(a)}" out="${tc(b)}"/>\n`+(b-a+1<n?`<blank length="${tc(n-(b-a+1))}"/>\n`:'')});
-  let mk='',j=0;for(const s of plan.stuecke){for(let i=0;i<s.l.beats.length;i++){if(!darf(s.l,i)&&!plan.clips.some(c=>c.vers&&c.stueck===s&&c.auto+c.vers===i))continue;const f=Math.round(schlag(s.l,i)*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const nr=zaehl(s.l,i).nr,eins=nr===1;
+  let mk='',j=0;for(const s of plan.stuecke){for(let i=0;i<=s.l.beats.length-1;i+=.5){if(!darf(s.l,i)&&!plan.clips.some(c=>c.vers&&c.stueck===s&&c.auto+c.vers===i))continue;const f=Math.round(schlag(s.l,i)*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const nr=nrVon(s.l,i)+(i%1?'+':''),eins=nr==='1';
     mk+=`<properties name="${j++}">\n`+P('text',nr)+P('start',tc(f))+P('end',tc(f))+P('color',eins?'#008080':'#A05A00')+'</properties>\n'}}
   const tr=(a,b,o)=>'<transition>\n'+P('a_track',a)+P('b_track',b)+o.map(x=>P(...x)).join('')+'</transition>\n',mix=b=>tr(0,b,[['mlt_service','mix'],['always_active',1],['sum',1]]);
   return`<?xml version="1.0" standalone="no"?>
@@ -484,7 +489,7 @@ ${P('length',tc(E))}${P('eof','pause')}${P('resource',0)}${P('aspect_ratio',1)}$
 <entry producer="black" in="${tc(0)}" out="${tc(E-1)}"/>
 </playlist>
 ${pr}<playlist id="playlist0">
-${P('shotcut:video',1)}${P('shotcut:name','Bilder und Videos')}${v}</playlist>
+${P('shotcut:video',1)}${P('shotcut:name','Bilder und Videos')}${plan.clips[0].von?`<blank length="${tc(plan.clips[0].von)}"/>\n`:''}${v}</playlist>
 <playlist id="playlist1">
 ${P('shotcut:audio',1)}${P('shotcut:name','Musik')}${mu}</playlist>
 <tractor id="tractor0" title="Shotcut" global_feed="1" in="${tc(0)}" out="${tc(E-1)}">
@@ -507,6 +512,7 @@ function fuelle(l,c,t){l.c=c;l.hg.style.backgroundImage=$('#rand').value==='1'?`
   if(c.m.art==='bild'){if(l.im.src!==c.m.mini)l.im.src=c.m.mini;l.im.decode?.().catch(()=>{})}
   else{if(l.vi.src!==c.m.url){l.vi.poster=c.m.mini;l.vi.src=c.m.url;l.vi.load()}l.vi.currentTime=videoZeit(c,t)}}
 function zeige(t){if(!plan)return;const f=t*FPS+.01,i=Math.max(0,plan.clips.findIndex(c=>f<c.bis)),c=f>=plan.laenge?plan.clips[plan.clips.length-1]:plan.clips[i];
+  $('#buehne').classList.toggle('dunkel',!!laeuft&&f<plan.clips[0].von);
   $('#uhr').textContent=mmss(t)+' / '+mmss(plan.laenge/FPS);
   if(aktuell!==c){let v=lagen.find(l=>l.c===c);if(!v){v=lagen.find(l=>!l.d.classList.contains('vorn'))||lagen[0];fuelle(v,c,t)}
     const h=lagen.find(l=>l!==v);v.d.classList.add('vorn');h.d.classList.remove('vorn');h.vi.pause();aktuell=c;
@@ -533,11 +539,11 @@ function anpassen(l,abspielen){ // l: geaenderter Song
   const und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1],imSong=plan.clips.filter(c=>c.von>=st.von&&c.bis<=st.bis);
   const genutzt=p=>{const n=new Set();for(const s of p.stuecke)if(s.l===l)for(const c of p.clips)if(c.von>=s.von&&c.bis<s.bis){const x=(c.bis-s.von+s.ab)/FPS;let k=0,d=9;for(let i=0;i<l.beats.length;i++)if(darf(l,i)){const e=Math.abs(schlag(l,i)-x);if(e<d){d=e;k=i}}n.add(zaehl(l,k).nr)}return n};
   const benutzt=genutzt(plan),bi=imSong.filter((c,i)=>c.m.art==='bild'&&!c.m.stern&&i<imSong.length-1&&i>0),nur=[...benutzt].sort(),fehlt=l.auf.filter(n=>!benutzt.has(n));
-  let x=(abspielen||!gleich?'Angepasst: ':'Die Bildwechsel bleiben gleich: ')+`Wechsel auf ${und(l.auf)}`+(l.oft>1?` in jedem ${l.oft}. Takt`:'');
+  let x=(abspielen||!gleich?'Angepasst: ':'Die Bildwechsel bleiben gleich: ')+`Wechsel auf ${und(l.auf)}`+(l.fest?` in jedem ${l.oft>1?l.oft+'. ':''}Takt`:'');
   if(l.fein)x+=`, ${Math.abs(Math.round(l.fein*1000/FPS))} ms ${l.fein>0?'später':'früher'}`;x+='.';
   if(bi.length)x+=` Ein Bild steht im Schnitt ${(bi.reduce((a,c)=>a+c.bis-c.von,0)/bi.length/FPS).toFixed(1).replace('.',',')} Sekunden.`;
-  if((l.lautF||1)<1)x+=l.spanne<1.5?' Dieser Song ist fast überall gleich laut, deshalb bleibt das Tempo der Bilder gleich.':' Orange markierte Stellen laufen schneller.';
-  if(fehlt.length&&nur.length){x+=` Bei dieser Bilddauer trifft es nur die ${und(nur)}.`;
+  if((l.lautF||1)<1&&!l.fest)x+=l.spanne<1.5?' Dieser Song ist fast überall gleich laut, deshalb bleibt das Tempo der Bilder gleich.':' Orange markierte Stellen laufen schneller.';
+  if(fehlt.length&&nur.length&&!l.fest){x+=` Bei dieser Bilddauer trifft es nur die ${und(nur)}.`;
     if($('#modus').value==='folge'){const allg=+$('#tempo').value,jetzt=l.bild||allg;let gut=null;for(let d=1;d<=35&&gut==null;d++)for(const y of[jetzt-d/10,jetzt+d/10]){if(gut!=null||y<1.5||y>8)continue;const p=rechne(allg,{l,sek:y});if(p&&l.auf.every(n=>genutzt(p).has(n))){gut=y;const w=p.clips.filter(c=>c.m.art==='bild'&&!c.m.stern&&p.stuecke.some(s=>s.l===l&&c.von>s.von&&c.bis<s.bis)&&!istLaut(l,(c.von-p.stuecke.find(s=>s.l===l).von+p.stuecke.find(s=>s.l===l).ab)/FPS)),v=w.length?Math.round(w.reduce((a,c)=>a+c.bis-c.von,0)/w.length/FPS*10)/10:y;if(v>=1.5&&v!==y){const z=rechne(allg,{l,sek:v});if(z&&l.auf.every(n=>genutzt(z).has(n)))gut=v}}}
       if(gut!=null){x+=` Mit Bilddauer ${gut.toFixed(1).replace('.',',')} kommen alle vor.`;l.vorschlag=Math.round(gut*10)/10}}}
   melde(x);
@@ -584,10 +590,11 @@ async function videoBauen(lauf,melde){
   const fmt={fastStart:datei?false:'in-memory'},out=new MB.Output({format:aac?new MB.Mp4OutputFormat(fmt):new MB.MovOutputFormat(fmt),target:ziel});
   const vq=new MB.CanvasSource(cv,{codec:vc,bitrate:RATE,keyFrameInterval:2}),aq=new MB.AudioBufferSource(aac?{codec:'aac',bitrate:192000}:{codec:'pcm-s16'});out.addVideoTrack(vq,{frameRate:FPS});out.addAudioTrack(aq);
   const stop=()=>{if(lauf.stop)throw Error('ABBRUCH')},N=plan.laenge,cache=new Map();let tonBis=0,zuletzt=0;
-  const bild=async(n,erst)=>{const h=Math.min(1,n/15,(N-1-n)/45);if(h<1){x.fillStyle=`rgba(0,0,0,${1-Math.max(0,h)})`;x.fillRect(0,0,W,H)}
+  const bild=async(n,erst)=>{const an=plan.clips[0].von,h=Math.min(1,an?(n<an?0:1):n/15,(N-1-n)/45);if(h<1){x.fillStyle=`rgba(0,0,0,${1-Math.max(0,h)})`;x.fillRect(0,0,W,H)}
     while(tonBis<N/FPS&&tonBis<=n/FPS+.5){const e=Math.min(N/FPS,tonBis+20);await aq.add(await tonStueck(MB,tonBis,e,cache));tonBis=e;stop()}
     await vq.add(n/FPS,1/FPS,{keyFrame:erst});if(performance.now()-zuletzt>200){zuletzt=performance.now();melde(n/N);await pause();stop()}};
   try{await out.start();
+    for(let i=0;i<plan.clips[0].von;i++){x.fillStyle='#000';x.fillRect(0,0,W,H);await bild(i,i===0)}
     for(const c of plan.clips){stop();const n=c.bis-c.von,m=c.m;
       if(m.art==='bild'){let k=await kleinBild(m.datei,W);if(!k){k=await fetch(m.mini).then(q=>q.blob()).then(b=>kleinBild(b,W)).catch(()=>null);if(k)lauf.klein=(lauf.klein||[]).concat(m.name)}if(!k)throw Error(m.name+' ließ sich nicht lesen');const[a,b,w,h]=rahmen(bx,k,k.width,k.height);bx.imageSmoothingQuality='high';bx.drawImage(k,a,b,w,h);malDatum(bx,m.text);k.close();
         for(let i=0;i<n;i++){x.drawImage(bs,0,0);await bild(c.von+i,i===0)}}
@@ -627,27 +634,38 @@ function maleLupe(l,c){const{x,w,h,d}=leinwand(c),a=lupeAb(l),px=t=>(t-a)/LUPE*w
   l.beats.forEach((_,i)=>{const t=schlag(l,i),nr=zaehl(l,i).nr;if(t<a-.2||t>a+LUPE+.2||!nr)return;const p=px(t),z=l.zug,w=(l.wechsel||[]).find(c=>c.auto+c.vers===i&&!(z&&z.c===c)),wechsel=z&&z.j===i||w||(l.schnitte||[]).some(s=>Math.abs(s-t)<.04&&!(z&&Math.abs(s-z.t)<.04)),ok=darf(l,i),hand=z&&z.j===i?z.j!==z.c.auto:w&&w.vers,gew=z&&z.j===i||w&&l.wahl===w.m;
     if(wechsel){x.fillStyle=f;x.fillRect(p-(gew?2.75:1.75),0,gew?5.5:3.5,h);if(hand)x.fillStyle=farbe('--text');x.fillRect(p-9,1,18,18);x.fillStyle=farbe('--karte');x.fillText(nr,p,10.5)}
     else{x.fillStyle=ok?f:farbe('--leise');x.globalAlpha=ok?.85:.4;x.fillRect(p-.6,20,1.2,h-20);x.globalAlpha=1;x.fillText(nr,p,10.5)}});
+  {const kasten=(j,hand,gew)=>{const p=px(schlag(l,j));if(p<-20||p>w+20)return;x.fillStyle=f;x.fillRect(p-(gew?2.75:1.75),0,gew?5.5:3.5,h);if(hand)x.fillStyle=farbe('--text');x.fillRect(p-12,1,24,18);x.fillStyle=farbe('--karte');x.fillText(nrVon(l,j)+'+',p,10.5)},z=l.zug;
+    if(z){x.fillStyle=farbe('--text');for(const j of z.o)if(j%1&&j!==z.j){const p=px(schlag(l,j));if(p>-2&&p<w+2)x.fillRect(p-1,20,2,14)}} // moegliche "und"-Stellen beim Ziehen
+    for(const c of l.wechsel||[]){const j=c.auto+c.vers;if(j%1&&!(z&&z.c===c))kasten(j,true,l.wahl===c.m)}if(z&&z.j%1)kasten(z.j,true,true)}
   if(l.zt!=null){x.fillStyle=farbe('--text');x.fillRect(px(l.zt)-.75,20,1.5,h-20)}}
 function schnitteMerken(){for(const l of lieder){l.schnitte=[];l.wechsel=plan?plan.clips.filter(c=>c.stueck&&c.stueck.l===l):[];if(plan)plan.stuecke.forEach((s,i)=>{if(s.l===l)for(const c of plan.clips)if(c.von>=s.von&&c.von<s.bis&&(i||c.von>s.von))l.schnitte.push((c.von-s.von+s.ab)/FPS)});l.frisch?.()}}
 function geheZu(l,z){l.zt=Math.max(0,Math.min(l.dauer,z));const s=plan?.stuecke.find(s=>s.l===l&&l.zt*FPS>=s.ab&&l.zt*FPS<s.ab+s.bis-s.von);if(s){const t=l.zt-s.ab/FPS+s.von/FPS;$('#pos').value=t/(plan.laenge/FPS);zeige(t)}l.malen?.()}
 addEventListener('resize',()=>lieder.forEach(l=>l.malen?.()));
 
 // Schlaege, auf die ein Wechsel darf, ohne die Nachbarn zu veraendern
-function moeglich(l,c){const o=[];for(let j=0;j<l.beats.length;j++)if(zaehl(l,j).nr&&passt(alsBild(l,c.stueck,j),c.vor,c))o.push(j);return o}
+function moeglich(l,c){const o=[];for(let j=0;j<=l.beats.length-1;j+=.5)if(nrVon(l,j)&&passt(alsBild(l,c.stueck,j),c.vor,c))o.push(j);return o}
 function setzeWechsel(l,c,j){const lief=!!laeuft,t=stelle();c.m.vers=j-c.auto;l.wahl=c.m;stopp();neuMalen();planen();l.frisch?.();if(lief)spielen(Math.min(t,plan.laenge/FPS-.1))}
 
 /* ---------- Oberflaeche ---------- */
-function liederZeigen(){const z=$('#lieder');z.innerHTML='';lieder.forEach((l,i)=>{const d=document.createElement('div');d.className='lied';const q=x=>d.querySelector(x),name=esc(l.name);
+function entferntZeigen(){const d=$('#entfernt'),da=!$('#rest').hidden;d.hidden=!entfernt.length;if(da)$('#lieder').after(d);else $('#hinweise').after(d);
+  d.querySelector('summary').textContent=entfernt.length===1?'Ein Song entfernt':`${entfernt.length} Songs entfernt`;const k=d.querySelector('div');k.innerHTML='';
+  for(const e of entfernt){const z=document.createElement('div');z.className='reihe';z.innerHTML=`<span>${esc(e.name)}</span><button>Wieder hinzufügen</button>`;z.querySelector('button').onclick=()=>{if($('#dateien').disabled)return;entfernt=entfernt.filter(x=>x!==e);schon.delete(e.k);entferntZeigen();laden([e.datei],true)};k.append(z)}}
+// Song aus dem Projekt nehmen. Die Datei selbst bleibt unberuehrt, die Einstellungen werden gemerkt
+function entfernen(l){stopp();const e={...zustand().lieder.find(x=>x.k===l.k),weg:true};letzter={medien:[],...letzter,lieder:[e,...(letzter?.lieder||[]).filter(x=>x.k!==l.k)]};lieder=lieder.filter(x=>x!==l);
+  if(TOUCH){schon.delete(l.k);kopieWeg(l.datei)}else entfernt.push({k:l.k,name:l.name,datei:l.datei});
+  neuMalen();liederZeigen();planen()}
+async function kopieWeg(f){try{const alt=await dbTu('readonly',o=>o.get('projekt'))||[],i=alt.findIndex(e=>f.name.startsWith(e.name)&&e.zeit===f.lastModified);if(i<0)return;const[e]=alt.splice(i,1);await dbTu('readwrite',o=>{e.keys.forEach(k=>o.delete(k));return o.put(alt,'projekt')})}catch(e){}}
+function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p class="warn">Kein Song mehr im Projekt. Füge oben unter „Dateien“ einen hinzu.</p>';entferntZeigen();lieder.forEach((l,i)=>{const d=document.createElement('div');d.className='lied';const q=x=>d.querySelector(x),name=esc(l.name);
   const opt=t=>`<option value="${t}">${t===2?'2/2':t+'/4'}${l.erkannt===t?' (erkannt)':''}</option>`;
-  d.innerHTML=`<div class="reihe"><label><input type="checkbox" class="an-aus" ${l.an?'checked':''}> <b>${name}</b></label><span class="leise zahl bpm"></span>${lieder.length>1?`<button class="hoch" ${i?'':'disabled'} aria-label="${name} nach oben">Nach oben</button>`:''}</div><canvas class="ganz" aria-label="Ganzer Song mit allen Bildwechseln"></canvas><canvas class="lupe" aria-label="Ausschnitt von 8 Sekunden mit Schlägen und Bildwechseln"></canvas>
-  <p class="leise legende">Oben der ganze Song, unten 8 Sekunden vergrößert. Breite Linie: Bildwechsel. Schmale Linie: möglicher Wechsel. Zahlen: Zählzeiten. Zieh eine breite Linie nach links oder rechts, um nur diesen einen Bildwechsel zu verschieben.</p>
-  <div class="wahl" hidden><img alt=""><div><p class="wtext" role="status"></p><div class="reihe"><button class="wfrueh">Einen Schlag früher</button><button class="wspaet">Einen Schlag später</button><button class="wspiel">Stelle abspielen</button><button class="wnull">Zurück auf automatisch</button></div></div></div>
+  d.innerHTML=`<div class="reihe"><label><input type="checkbox" class="an-aus" ${l.an?'checked':''}> <b>${name}</b></label><span class="leise zahl bpm"></span>${lieder.length>1?`<button class="hoch" ${i?'':'disabled'} aria-label="${name} nach oben">Nach oben</button>`:''}<button class="weg" aria-label="${name} entfernen">Entfernen</button></div><div class="reihe frage" role="alertdialog" aria-label="Song entfernen" hidden><span>„${name}“ entfernen: wirklich sicher? Deine Musikdatei bleibt erhalten.</span><button class="ja">Ja, entfernen</button><button class="nein">Abbrechen</button></div><canvas class="ganz" aria-label="Ganzer Song mit allen Bildwechseln"></canvas><canvas class="lupe" aria-label="Ausschnitt von 8 Sekunden mit Schlägen und Bildwechseln"></canvas>
+  <p class="leise legende">Oben der ganze Song, unten 8 Sekunden vergrößert. Breite Linie: Bildwechsel. Schmale Linie: möglicher Wechsel. Zahlen: Zählzeiten. Zieh eine breite Linie nach links oder rechts, um nur diesen einen Bildwechsel zu verschieben, auch auf das „und“ zwischen zwei Schlägen (Beispiel: 1+).</p>
+  <div class="wahl" hidden><img alt=""><div><p class="wtext" role="status"></p><div class="reihe"><button class="wfrueh">½ Schlag früher</button><button class="wspaet">½ Schlag später</button><button class="wspiel">Stelle abspielen</button><button class="wnull">Zurück auf automatisch</button></div></div></div>
   <div class="reihe wrest" hidden><span class="leise wzahl"></span><button class="walle">Alle zurücksetzen</button></div>
   <div class="unsicher"><span>Taktlage unsicher, bitte mit Klick anhören.</span><button class="passt">Takt passt</button></div>
   <div class="reihe"><button class="an haupt">Diashow an Beat anpassen</button><button class="hoer">Mit Klick anhören</button><span class="leise">Der hohe Klick gehört auf die 1.</span></div>
   <div class="beat"><label class="feld"><span>Takt</span><select class="takt">${opt(4)}${opt(3)}${opt(2)}</select></label>
   <fieldset class="feld"><legend>Bildwechsel auf</legend><div class="schlaege"></div></fieldset>
-  <label class="feld"><span>Wie oft</span><select class="oft"><option value="1">in jedem Takt</option><option value="2">in jedem 2. Takt</option><option value="4">in jedem 4. Takt</option></select></label>
+  <label class="feld"><span>Wie oft wechseln</span><select class="oft"><option value="0">nach Bilddauer</option><option value="1">in jedem Takt</option><option value="2">in jedem 2. Takt</option><option value="4">in jedem 4. Takt</option></select></label>
   <label class="feld"><span>An lauten Stellen</span><select class="laut"><option value="1">gleich schnell</option><option value="0.7">etwas schneller</option><option value="0.5">doppelt so schnell</option></select></label>
   <label class="feld"><span>Tempo</span><select class="tempo"><option value="1">wie erkannt</option><option value="2">doppelt</option><option value="0.5">halb</option></select></label></div>
   <div class="beat"><div class="feld"><span>Die 1 sitzt falsch?</span><div class="reihe"><button class="dreh">Um einen Schlag verschieben</button><button class="halb" aria-pressed="false">Um einen halben Schlag</button></div></div>
@@ -656,11 +674,11 @@ function liederZeigen(){const z=$('#lieder');z.innerHTML='';lieder.forEach((l,i)
   <p class="meldung leise" role="status"></p><button class="vorschlag" style="margin-top:8px"></button>`;
   const komma=v=>v.toFixed(1).replace('.',',');
   const fText=n=>n?`${Math.abs(Math.round(n*1000/FPS))} ms ${n>0?'später':'früher'}`:'genau auf dem Beat';
-  l.frisch=()=>{q('.bpm').textContent=`${mmss(l.dauer)}, ${Math.round(l.bpm)} BPM`;q('.unsicher').hidden=l.sicher>=.8;q('.takt').value=l.takt;q('.oft').value=l.oft;q('.halb').setAttribute('aria-pressed',!!l.halb);q('.laut').value=l.lautF||1;q('.tempo').value=l.faktor||1;q('.fregler').value=l.fein||0;q('.fwert').textContent=fText(l.fein||0);q('.fnull').hidden=!l.fein;q('.meldung').textContent=l.meldung||'';q('.vorschlag').hidden=!l.vorschlag;if(l.vorschlag)q('.vorschlag').textContent=`Bilddauer ${komma(l.vorschlag)} übernehmen`;
-    const pass=$('#modus').value==='passend',bd=pass?(plan?plan.bildSek:0):l.bild||+$('#tempo').value;q('.bregler').value=bd;q('.bregler').disabled=pass;q('.bwert').textContent=komma(bd);q('.bart').textContent=pass?', an die Musik angepasst':l.bild?'':', wie alle Songs';q('.bnull').hidden=pass||!l.bild;
+  l.frisch=()=>{q('.bpm').textContent=`${mmss(l.dauer)}, ${Math.round(l.bpm)} BPM`;q('.unsicher').hidden=l.sicher>=.8;q('.takt').value=l.takt;q('.oft').value=l.fest?l.oft:0;q('.laut').disabled=!!l.fest;q('.halb').setAttribute('aria-pressed',!!l.halb);q('.laut').value=l.lautF||1;q('.tempo').value=l.faktor||1;q('.fregler').value=l.fein||0;q('.fwert').textContent=fText(l.fein||0);q('.fnull').hidden=!l.fein;q('.meldung').textContent=l.meldung||'';q('.vorschlag').hidden=!l.vorschlag;if(l.vorschlag)q('.vorschlag').textContent=`Bilddauer ${komma(l.vorschlag)} übernehmen`;
+    const pass=$('#modus').value==='passend',fest=!!l.fest,bd=fest?60/l.bpm*zyklus(l)/l.auf.length:pass?(plan?plan.bildSek:0):l.bild||+$('#tempo').value;q('.bregler').value=bd;q('.bregler').disabled=pass||fest;q('.bwert').textContent=komma(bd);q('.bart').textContent=fest?', durch „Wie oft wechseln“ festgelegt':pass?', an die Musik angepasst':l.bild?'':', wie alle Songs';q('.bnull').hidden=pass||fest||!l.bild;
     const k=q('.schlaege');if(k.children.length!==ZAEHL[l.takt].length){k.innerHTML='';ZAEHL[l.takt].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-label',`Bildwechsel auf Schlag ${n}`);b.onclick=()=>{const an=l.auf.includes(n);if(an&&l.auf.length===1){l.meldung='Mindestens ein Schlag muss ausgewählt bleiben.';l.frisch();return}l.auf=(an?l.auf.filter(x=>x!==n):[...l.auf,n]).sort();anpassen(l,false)};k.append(b)})}
     [...k.children].forEach((b,x)=>b.setAttribute('aria-pressed',l.auf.includes(x+1)));
-    {const c=(l.wechsel||[]).find(c=>c.m===l.wahl),w=q('.wahl');w.hidden=!c;if(c){const a=c.auto+c.vers,o=moeglich(l,c);w.querySelector('img').src=c.m.mini;q('.wtext').innerHTML=`Wechsel zu <b>${esc(c.m.name)}</b>: auf der ${zaehl(l,a).nr}`+(c.vers?`, von Hand verschoben (automatisch: ${zaehl(l,c.auto).nr})`:'');q('.wfrueh').disabled=!o.some(j=>j<a);q('.wspaet').disabled=!o.some(j=>j>a);q('.wnull').hidden=!c.vers}
+    {const c=(l.wechsel||[]).find(c=>c.m===l.wahl),w=q('.wahl');w.hidden=!c;if(c){const a=c.auto+c.vers,o=moeglich(l,c);w.querySelector('img').src=c.m.mini;q('.wtext').innerHTML=`Wechsel zu <b>${esc(c.m.name)}</b>: auf ${sagNr(l,a)}`+(c.vers?`, von Hand verschoben (automatisch: ${zaehl(l,c.auto).nr})`:'');q('.wfrueh').disabled=!o.some(j=>j<a);q('.wspaet').disabled=!o.some(j=>j>a);q('.wnull').hidden=!c.vers}
       const n=(l.wechsel||[]).filter(c=>c.vers).length;q('.wrest').hidden=!n;q('.wzahl').textContent=n===1?'Ein Bildwechsel ist von Hand verschoben.':`${n} Bildwechsel sind von Hand verschoben.`}
     l.malen()};
   l.malen=()=>{maleGanz(l,q('.ganz'));maleLupe(l,q('.lupe'))};l.lupe=()=>maleLupe(l,q('.lupe'));
@@ -680,7 +698,7 @@ function liederZeigen(){const z=$('#lieder');z.innerHTML='';lieder.forEach((l,i)
   q('.wspiel').onclick=()=>{const c=gew();if(c)spielen(Math.max(0,c.von/FPS-2))};
   q('.an-aus').onchange=e=>{l.an=e.target.checked;stopp();neuMalen();planen()};
   q('.takt').onchange=e=>{l.takt=+e.target.value;l.auf=standard(l.takt);l.phase%=zyklus(l);neu()};
-  q('.oft').onchange=e=>{l.oft=+e.target.value;l.phase%=zyklus(l);neu()};
+  q('.oft').onchange=e=>{const v=+e.target.value;l.fest=v>0;l.oft=v||1;l.phase%=zyklus(l);neu()};
   q('.laut').onchange=e=>{l.lautF=+e.target.value;neu()};
   q('.tempo').onchange=e=>{tempoSetzen(l,+e.target.value);neu()};
   q('.halb').onclick=()=>{halbSetzen(l,!l.halb);l.sicher=9;neu()};
@@ -690,6 +708,7 @@ function liederZeigen(){const z=$('#lieder');z.innerHTML='';lieder.forEach((l,i)
   q('.frueh').onclick=()=>fein((l.fein||0)-1);q('.spaet').onclick=()=>fein((l.fein||0)+1);q('.fnull').onclick=()=>fein(0);
   q('.an').onclick=()=>{anpassen(l,true);if(innerWidth<600)$('#vorschau').scrollIntoView({behavior:'smooth',block:'start'})};
   q('.passt').onclick=()=>{l.sicher=9;l.frisch()};q('.hoer').onclick=()=>hoeren(l,q('.hoer'));
+  q('.weg').onclick=()=>{q('.frage').hidden=false;q('.nein').focus()};q('.nein').onclick=()=>{q('.frage').hidden=true;q('.weg').focus()};q('.ja').onclick=()=>entfernen(l);
   if(q('.hoch'))q('.hoch').onclick=()=>{lieder.splice(i-1,0,lieder.splice(i,1)[0]);stopp();neuMalen();liederZeigen();planen()};
   z.append(d);l.frisch()})}
 function listeZeigen(){const z=$('#liste');z.innerHTML='';medien.forEach(m=>{const d=document.createElement('div');d.className='ding'+(m.an?'':' aus');
@@ -712,7 +731,7 @@ function tempoSetzen(l,k){const o=l.urbeats||(l.urbeats=l.beats,l.urphase=l.phas
 function halbSetzen(l,an){const p=l.phase;l.grund=l.grund||l.urbeats||l.beats;l.urbpm=l.urbpm||l.bpm;l.urphase=l.urphase??l.phase;l.halb=an;l.urbeats=an?l.grund.slice(0,-1).map((b,i)=>(b+l.grund[i+1])/2):l.grund;tempoSetzen(l,l.faktor||1);l.phase=p%zyklus(l)}
 function zustand(){const da=new Set([...medien,...lieder].map(e=>e.k)),g={};FELDER.forEach(i=>g[i]=$('#'+i).value);g.aus=$('#aus').getAttribute('aria-pressed')==='true';
   const rest=n=>(letzter?.[n]||[]).filter(e=>!da.has(e.k)).slice(0,600);
-  return{version:1,stand:Date.now(),allgemein:g,lieder:[...lieder.map(l=>({k:l.k,an:l.an,takt:l.takt,auf:l.auf,oft:l.oft,tempo:l.faktor||1,halb:!!l.halb,eins:l.beats[l.phase],fein:l.fein||0,bild:l.bild||null,laut:l.lautF||1,passt:l.sicher>=9})),...rest('lieder')],
+  return{version:1,stand:Date.now(),allgemein:g,lieder:[...lieder.map(l=>({k:l.k,an:l.an,takt:l.takt,auf:l.auf,oft:l.oft,fest:!!l.fest,tempo:l.faktor||1,halb:!!l.halb,eins:l.beats[l.phase],fein:l.fein||0,bild:l.bild||null,laut:l.lautF||1,passt:l.sicher>=9})),...rest('lieder')],
     medien:[...medien.map(m=>({k:m.k,an:m.an,zeit:m.zeit||null,text:m.text||'',stern:!!m.stern,versatz:m.vers||0,ab:m.ab??null,stumm:!!m.stumm})),...rest('medien')]}}
 function speichernLokal(){if(!bereit||!medien.length&&!lieder.length)return null;const z=zustand();try{localStorage.setItem('diashow:'+ort.key,JSON.stringify(z))}catch(e){}return z}
 async function speichernJetzt(){clearTimeout(uhrS);clearTimeout(uhrO);const z=speichernLokal();if(!z)return;let ok=true;if(ort.h)try{const w=await(await ort.h.getFileHandle(JSONNAME,{create:true})).createWritable();await w.write(JSON.stringify(z,null,1));await w.close()}catch(e){ok=false}
@@ -726,16 +745,17 @@ function anwenden(z,erst){if(!z)return 0;let n=0;const zahl=(v,a,b,s)=>typeof v=
   if(erst&&z.allgemein){for(const i of FELDER){const v=z.allgemein[i],e=$('#'+i);if(v==null||e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))continue;e.value=v}
     [W,H,RATE]=AUFL[$('#aufl').value];$('#aus').setAttribute('aria-pressed',!!z.allgemein.aus);$('#ausl').hidden=!z.allgemein.aus;$('#ausz').textContent=$('#ausd').value}
   const lk=new Map(z.lieder.map((e,i)=>[e.k,{...e,i}])),mk=new Map(z.medien.map(e=>[e.k,e]));
-  for(const l of lieder){const e=lk.get(l.k);if(l.geladen)continue;l.geladen=true;if(!e)continue;n++;l.an=e.an!==false;if(ZAEHL[e.takt])l.takt=e.takt;l.oft=[1,2,4].includes(e.oft)?e.oft:1;
+  lieder.forEach((l,i)=>{if(l.geladen)l.rang=i});
+  for(const l of lieder){const e=lk.get(l.k);if(l.geladen)continue;l.geladen=true;if(!e)continue;n++;l.an=e.an!==false;if(ZAEHL[e.takt])l.takt=e.takt;l.oft=[1,2,4].includes(e.oft)?e.oft:1;l.fest=typeof e.fest==='boolean'?e.fest:l.oft>1;
     const a=(Array.isArray(e.auf)?e.auf:[]).filter(x=>ZAEHL[l.takt].includes(x));l.auf=a.length?a:standard(l.takt);if(e.halb)halbSetzen(l,true);if([.5,2].includes(e.tempo))tempoSetzen(l,e.tempo);
     if(typeof e.eins==='number'){let k=0;l.beats.forEach((b,i)=>{if(Math.abs(b-e.eins)<Math.abs(l.beats[k]-e.eins))k=i});l.phase=k%zyklus(l)}else l.phase%=zyklus(l);
-    l.fein=Math.round(zahl(e.fein,-10,10,0));l.bild=zahl(e.bild,1.5,12,null);l.lautF=[1,.7,.5].includes(e.laut)?e.laut:1;if(e.passt)l.sicher=9;l.rang=e.i}
+    l.fein=Math.round(zahl(e.fein,-10,10,0));l.bild=zahl(e.bild,1.5,12,null);l.lautF=[1,.7,.5].includes(e.laut)?e.laut:1;if(e.passt)l.sicher=9;l.rang=e.i+(erst?0:1e5)}
   lieder.sort((a,b)=>(a.rang??1e6)-(b.rang??1e6));
-  for(const m of medien){if(m.geladen)continue;m.geladen=true;const e=mk.get(m.k);if(!e)continue;n++;m.an=e.an!==false;if(e.zeit&&/^\d{4}-\d\d-\d\dT/.test(e.zeit)){m.zeit=e.zeit;m.unsicher=''}m.text=String(e.text??m.text);m.stern=!!e.stern;m.vers=Math.round(zahl(e.versatz,-64,64,0));m.stumm=!!e.stumm;if(typeof e.ab==='number')m.ab=e.ab}
+  for(const m of medien){if(m.geladen)continue;m.geladen=true;const e=mk.get(m.k);if(!e)continue;n++;m.an=e.an!==false;if(e.zeit&&/^\d{4}-\d\d-\d\dT/.test(e.zeit)){m.zeit=e.zeit;m.unsicher=''}m.text=String(e.text??m.text);m.stern=!!e.stern;m.vers=Math.round(zahl(e.versatz,-64,64,0)*2)/2;m.stumm=!!e.stumm;if(typeof e.ab==='number')m.ab=e.ab}
   return n}
 
 const schon=new Set(),marke=f=>f.name+'|'+f.size;
-function leeren(){bereit=false;clearTimeout(uhrS);letzter=null;stopp();$('#gesichert').textContent='';medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];plan=null;neuMalen();schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg()}
+function leeren(){bereit=false;clearTimeout(uhrS);letzter=null;stopp();$('#gesichert').textContent='';medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];entfernt=[];entferntZeigen();plan=null;neuMalen();schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg()}
 function vergessen(){leeren();if(TOUCH){dbLeer();localStorage.removeItem('diashow:frei')}}
 async function laden(dateien,dazu){
   stopp();if(dazu){dateien=dateien.filter(f=>!schon.has(marke(f)));if(!dateien.length)return}else{if(bereit)await speichernJetzt();leeren()}
@@ -744,9 +764,10 @@ async function laden(dateien,dazu){
   const nutz=dateien.filter(f=>/\.(jpe?g|png|mp4|mov|m4v|mp3|m4a|wav|ogg|flac)$/i.test(f.name)&&!/-(Vorschau|Video)(-\d+)?\.(mp4|mov)$/i.test(f.name));
   let i=0;const st=$('#status');$('#waehlen').disabled=true;const quelle=new Map();
   try{for(const u of await umwandeln(dateien,hin,(a,b)=>st.textContent=`Wandle Bilder in JPG um: ${a} von ${b}`)){nutz.push(u.f);quelle.set(u.f,u)}}catch(e){hin.push({text:'Umwandlung nicht möglich: '+e.message,warn:1})}
-  for(const f of nutz){i++;st.textContent=`Lese ${i} von ${nutz.length}: ${f.name}`;await pause();
+  const ohne=new Set(dazu?[]:((await gespeichert())?.lieder||[]).filter(e=>e.weg).map(e=>e.k));
+  for(const f of nutz){i++;if(ohne.has(marke(f))){entfernt.push({k:marke(f),name:f.name,datei:f});continue}st.textContent=`Lese ${i} von ${nutz.length}: ${f.name}`;await pause();
     try{if(/\.(mp3|m4a|wav|ogg|flac)$/i.test(f.name)){const p=await audio().decodeAudioData(await f.arrayBuffer());const a=await analyse(p,q=>st.textContent=`Höre ${f.name}: ${Math.round(q*100)} %`);let e=0;const d=p.getChannelData(0);while(e<d.length&&Math.abs(d[e])<.01)e++;
-        if(a.beats.length<8)hin.push(`${f.name}: kein Takt gefunden.`);else lieder.push(Object.assign(a,{name:f.name,puffer:p,dauer:p.duration,erster:Math.min(e/p.sampleRate,a.beats[0]),an:true,k:marke(f),erkannt:a.takt,auf:standard(a.takt),oft:1}))}
+        if(a.beats.length<8)hin.push(`${f.name}: kein Takt gefunden.`);else lieder.push(Object.assign(a,{name:f.name,puffer:p,dauer:p.duration,erster:Math.min(e/p.sampleRate,a.beats[0]),an:true,datei:f,k:marke(f),erkannt:a.takt,auf:standard(a.takt),oft:1}))}
       else{const m=/\.(mp4|mov|m4v)$/i.test(f.name)?await liesVideo(f):await liesBild(f);if(!m){hin.push(`${f.name}: Der Browser kann diese Datei nicht lesen.`);continue}
         if(!m.zeit){m.ord=m.ord||lokal(new Date((quelle.get(f)?.von||f).lastModified));m.unsicher='Kein Aufnahmedatum gefunden. Es wird keins eingeblendet.'}m.name=quelle.get(f)?.pfad||f.name;m.datei=f;m.k=marke(quelle.get(f)?.von||f);m.nur=!!quelle.get(f)?.nur;m.an=!(m.art==='video'&&m.dauer<1);m.text=deutsch(m.zeit);medien.push(m)}
     }catch(e){hin.push(`${f.name}: ${e.message}`)}}
@@ -754,7 +775,7 @@ async function laden(dateien,dazu){
   ordnen();$('#waehlen').disabled=$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length;const un=medien.filter(m=>m.unsicher).length;if(un)hin.push({text:(un===1?'Eine Datei hat':`${un} Dateien haben`)+' kein Aufnahmedatum. Dort wird keins eingeblendet. Du kannst es unten in der Liste eintragen.'});
   st.textContent=`${medien.length} Bilder und Videos, ${lieder.length} ${lieder.length===1?'Song':'Songs'} gelesen.`;$('#hinweise').innerHTML=hin.map(h=>typeof h==='string'?{text:h,warn:1}:h).map(h=>`<p class="${h.warn?'warn':'leise'}" style="margin:8px 0 0">${esc(h.text)}</p>`).join('');
   bereit=true;speichernBald();
-  if(!medien.length||!lieder.length){$('#hinweise').innerHTML+='<p class="warn" style="margin:8px 0 0">Es fehlt noch '+(medien.length?'ein Song.':lieder.length?'mindestens ein Bild oder Video.':'ein Bild und ein Song.')+' Füge die Dateien einfach hinzu.</p>';return}
+  if(!medien.length||!lieder.length){$('#hinweise').innerHTML+='<p class="warn" style="margin:8px 0 0">Es fehlt noch '+(medien.length?'ein Song.':lieder.length?'mindestens ein Bild oder Video.':'ein Bild und ein Song.')+' Füge die Dateien einfach hinzu.</p>';entferntZeigen();return}
   $('#rest').hidden=false;liederZeigen();listeZeigen();$('#pos').value=0;planen()}
 $('#waehlen').onclick=async()=>{if(!window.showDirectoryPicker){$('#ersatz').click();return}
   try{ordner=await showDirectoryPicker({mode:'readwrite',id:'diashow',startIn:'videos'})}catch(e){if(e.name==='AbortError')return;ordner=null;$('#ersatz').click();return}
