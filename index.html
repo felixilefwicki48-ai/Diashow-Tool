@@ -111,7 +111,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Zieh ein Bild am Griff links nach oben oder unten, um es zu versetzen. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><p id="nachdatum" hidden><button>Wieder nach Datum sortieren</button></p><div class="liste" id="liste"></div></section>
 <div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="video">Video exportieren</button><button id="speichern">Shotcut-Datei erstellen</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><div id="zfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="zteilen">Shotcut-Datei sichern</button><a id="zlink">Shotcut-Datei herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
-<p class="leise" id="version">Version 23 vom 25.12.2026</p>
+<p class="leise" id="version">Version 24 vom 25.12.2026</p>
 </main>
 <dialog id="verb" aria-labelledby="vtitel"><div class="kopf2"><div class="reihe"><h2 id="vtitel">Videos verbinden</h2><button id="vzu">Schließen</button></div>
 <p class="leise">Macht aus mehreren fertigen Videos ein einziges. Zieh sie am Griff in die richtige Reihenfolge. Dein Diashow-Projekt bleibt unverändert.</p></div>
@@ -291,12 +291,16 @@ async function liesBild(f){
   const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);
   const mini=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));const o={art:'bild',b:bm.width,h:bm.height,mini:URL.createObjectURL(mini)};bm.close();
   return Object.assign(o,e)}
+// In der Fotos-App gekuerzte Videos enthalten weiter den ganzen Film. Zeit 0 ist der sichtbare Anfang, das sichtbare Ende steht im Dateikopf
+// Safari verliert Bilder mit negativen Zeiten: vorher alles um S nach hinten schieben
+async function eben(...ts){let S=0;ts=ts.filter(Boolean);for(const t of ts)S=Math.max(S,-await t.getFirstTimestamp());const l=ts.map(t=>t._backing?.internalTrack);if(S<.001||!l.every(i=>i&&typeof i.timestampOffset==='number'&&i.timescale>0))return 0;l.forEach(i=>i.timestampOffset-=Math.round(S*i.timescale));return S}
+function sichtbar(track,erst,ende,S){const i=track._backing?.internalTrack,z=i?.durationInMovieTimescale/i?.demuxer?.movieTimescale+S;return{anf:erst<S-.001?S:erst,bis:z>S+.05&&z<ende-.02?z:ende}}
 async function liesVideo(f){
   const e=await mp4(f).catch(()=>({})),MB=window.Mediabunny,o={art:'video',mini:''};let q=null;
   const alsMini=c=>new Promise(r=>c.toBlob(b=>r(b?URL.createObjectURL(b):''),'image/jpeg',.8));
   try{q=new MB.Input({source:new MB.BlobSource(f),formats:MB.ALL_FORMATS});const t=await q.getPrimaryVideoTrack();
-    if(t){o.dauer=await t.computeDuration();o.b=t.displayWidth;o.h=t.displayHeight;
-      if(await t.canDecode().catch(()=>false)){const p=await new MB.VideoSampleSink(t).getSample((await t.getFirstTimestamp())+o.dauer/2);if(p){const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*o.h/o.b);p.draw(c.getContext('2d'),0,0,c.width,c.height);p.close();o.mini=await alsMini(c)}}}
+    if(t){const S=await eben(t),g=sichtbar(t,(await new MB.EncodedPacketSink(t).getFirstPacket({metadataOnly:true})).timestamp,await t.computeDuration(),S);o.dauer=g.bis-g.anf;o.b=t.displayWidth;o.h=t.displayHeight;
+      if(await t.canDecode().catch(()=>false)){const p=await new MB.VideoSampleSink(t).getSample(g.anf+o.dauer/2);if(p){const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*o.h/o.b);p.draw(c.getContext('2d'),0,0,c.width,c.height);p.close();o.mini=await alsMini(c)}}}
   }catch(x){}finally{q?.dispose?.()}
   if(!(o.dauer>0&&o.b>0&&o.mini)){const v=await holVideo(URL.createObjectURL(f)).catch(()=>null);
     if(v){o.dauer=o.dauer||v.duration;o.b=v.videoWidth||o.b;o.h=v.videoHeight||o.h;try{await springe(v,o.dauer/2);const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*o.h/o.b);c.getContext('2d').drawImage(v,0,0,c.width,c.height);o.mini=await alsMini(c)}catch(x){}v.remove();URL.revokeObjectURL(v.src)}}
@@ -651,7 +655,7 @@ async function videoBauen(lauf,melde){
       else{const s=start(m,n/FPS),e=new MB.Input({source:new MB.BlobSource(m.datei),formats:MB.ALL_FORMATS});let ort=null,i=0;
         const mal=async(q,b,h,setz)=>{if(!ort){ort=rahmen(bx,setz(null),b,h)}x.drawImage(bs,0,0);setz(ort);malDatum(x,m.text);await bild(c.von+i,i===0);i++};
         try{const t=await e.getPrimaryVideoTrack().catch(()=>null);
-          if(t&&await t.canDecode()){const t0=await t.getFirstTimestamp(),zeiten=Array.from({length:n},(_,k)=>t0+s+k/FPS);let alt=null;
+          if(t&&await t.canDecode()){const S=await eben(t),t0=sichtbar(t,(await new MB.EncodedPacketSink(t).getFirstPacket({metadataOnly:true})).timestamp,1e9,S).anf,zeiten=Array.from({length:n},(_,k)=>t0+s+k/FPS);let alt=null;
             for await(const p of new MB.VideoSampleSink(t).samplesAtTimestamps(zeiten)){const q=p||alt;if(!q){x.fillStyle='#000';x.fillRect(0,0,W,H);await bild(c.von+i,i===0);i++;continue}
               if(p&&alt&&alt!==p)alt.close();alt=q;await mal(q,q.displayWidth,q.displayHeight,o=>{if(!o){const k=document.createElement('canvas');k.width=192;k.height=108;q.draw(k.getContext('2d'),0,0,192,108);return k}q.draw(x,...o)});if(lauf.stop)break}
             alt?.close();stop()}
@@ -885,7 +889,7 @@ async function laden(dateien){
   bereit=true;speichernBald();
   if(!medien.length||!lieder.length){$('#hinweise').innerHTML+='<p class="warn" style="margin:8px 0 0">Es fehlt noch '+(medien.length?'ein Song.':lieder.length?'mindestens ein Bild oder Video.':'ein Bild und ein Song.')+(medien.length?' Du findest deine Musik unter „Meine Songs“.':' Füge sie einfach hinzu.')+'</p>';return}
   $('#rest').hidden=false;liederZeigen();listeZeigen();$('#pos').value=0;planen()}
-$('#dateien').onclick=()=>{const alt=$('#mehr'),n=alt.cloneNode();n.onchange=gewaehlt;alt.id='';felder.push(alt);alt.after(n);n.click()};const felder=[];let sicherU=null;$('#leeren').onclick=()=>{const b=$('#leeren'),ruhe=()=>{clearTimeout(sicherU);sicherU=null;b.textContent='Neues Projekt beginnen'};if(!sicherU){b.textContent='Wirklich? Das bisherige Projekt wird entfernt';sicherU=setTimeout(ruhe,5000);return}ruhe();
+$('#dateien').onclick=()=>{const alt=$('#mehr'),n=alt.cloneNode();n.value='';n.onchange=gewaehlt;alt.id='';felder.push(alt);alt.after(n);n.click()};const felder=[];let sicherU=null;$('#leeren').onclick=()=>{const b=$('#leeren'),ruhe=()=>{clearTimeout(sicherU);sicherU=null;b.textContent='Neues Projekt beginnen'};if(!sicherU){b.textContent='Wirklich? Das bisherige Projekt wird entfernt';sicherU=setTimeout(ruhe,5000);return}ruhe();
   if(lade){lade.stop=lade.neu=true;$('#abbrechen').disabled=true;$('#status').textContent='Breche ab …'}else neuBeginnen()};
 const gewaehlt=e=>nimm([...e.target.files]);
 async function nimm(d){if(!d.length)return;
@@ -965,7 +969,7 @@ async function bAufnehmen(alle){const auf=blauf={stop:false},d=alle.filter(f=>MU
     catch(q){if(/quota|voll/i.test(q?.name+q?.message)){x=' Der Speicher auf dem Gerät reicht nicht für alle Songs.';break}weg.push(f.name)}}
   blauf=null;$('#bstopp').hidden=true;$('#bordner').disabled=$('#beinzeln').disabled=false;bSort();bMalen.fest=true;bMalen(true);bMalen.fest=false;
   $('#binfo').textContent=(!d.length?'Darin sind keine Songs. Unterordner werden nicht gelesen.':!neu.length?'Alles schon da, keine neuen Songs.':`${ok} ${ok===1?'neuer Song':'neue Songs'} übernommen${auf.stop?', dann angehalten':''}.`)+x+(weg.length?` Nicht lesbar: ${weg.map(glatt).join(', ')}.`:'')}
-function bWahl(id){const alt=$('#'+id),n=alt.cloneNode();n.onchange=()=>{const d=[...n.files];if(d.length)bAufnehmen(d)};alt.id='';felder.push(alt);alt.after(n);n.click()}
+function bWahl(id){const alt=$('#'+id),n=alt.cloneNode();n.value='';n.onchange=()=>{const d=[...n.files];if(d.length)bAufnehmen(d)};alt.id='';felder.push(alt);alt.after(n);n.click()}
 $('#songs').onclick=async()=>{stopp();$('#bib').showModal();$('#bzu').focus();if(!bib){$('#binfo').textContent='Lade deine Songs';await bLesen()}bMalen()};
 $('#bzu').onclick=()=>$('#bib').close();$('#bib').onclose=()=>{bStill();bverw=false;$('#bverw').setAttribute('aria-pressed',false)};
 $('#bverw').onclick=()=>{bverw=!bverw;$('#bverw').setAttribute('aria-pressed',bverw);bMalen()};$('#bsuche').oninput=()=>bMalen(true);
@@ -1002,12 +1006,12 @@ const gleichC=(a,b)=>{const u=x=>{const d=x?.description;return d?new Uint8Array
 // Manche Videos liefern nach dem letzten Bild noch eines mit alter Zeitangabe. Ab der ersten rueckwaerts laufenden Zeit wird deshalb nicht weitergelesen
 const ordnung=()=>{let max=-1e9,vor=-1e9;return p=>{const key=p.type==='key';if(p.timestamp<(key?max:vor)-1e-6)return false;if(key)vor=max;max=Math.max(max,p.timestamp);return true}};
 async function* geordnet(track,opt){const ok=ordnung();let an=false;for await(const p of new window.Mediabunny.EncodedPacketSink(track).packets(undefined,undefined,opt)){if(!an&&p.type!=='key')continue;an=true;if(!ok(p))return;yield p}}
-async function vermessen(track,name){let t0=null,ende=0,n=0;for await(const p of geordnet(track,{metadataOnly:true})){t0??=p.timestamp;ende=Math.max(ende,p.timestamp+p.duration);if(++n%3000===0){vStop();await pause()}}
+async function vermessen(track,name,S,grob){let vorKey=null,t0=null,ende=-1e9,n=0,alt=-1e9,tausch=false,keyNull=false;for await(const p of geordnet(track,{metadataOnly:true})){t0??=p.timestamp;if(p.type==='key'){if(Math.abs(p.timestamp-S)<.02)keyNull=true;if(p.timestamp<S+.02)vorKey=p.timestamp}if(p.timestamp<alt)tausch=true;alt=p.timestamp;ende=Math.max(ende,p.timestamp+p.duration);if(++n%3000===0){vStop();await pause()}}
   if(t0==null)throw Error(`„${name}“ enthält kein lesbares Bild`);const soll=await track.getDurationFromMetadata().catch(()=>null);if(soll&&soll-ende>Math.max(1,soll*.03))throw Error(`Bei „${name}“ springt die Zeit nach ${mmss(ende)} von ${mmss(soll)} Minuten zurück. Speichere dieses Video einmal neu, zum Beispiel über InShot, und füge es wieder hinzu`);
-  return{t0,d:ende-t0}}
-async function verbinden(lauf){let wo='';const MB=window.Mediabunny,keys=[],offen=[];let out=null;
-  try{const t=[];for(const v of vl){const e=new MB.Input({source:new MB.BlobSource(v.datei),formats:MB.ALL_FORMATS});offen.push(e);const vt=await e.getPrimaryVideoTrack(),at=await e.getPrimaryAudioTrack();if(!vt)throw Error(`„${v.name}“ enthält kein Bild`);const{t0,d}=await vermessen(vt,v.name);t.push({v,vt,at,t0,d,vc:await vt.getDecoderConfig(),ac:at&&await at.getDecoderConfig()})}
-    const e=t[0],ganz=t.reduce((a,x)=>a+x.d,0),bildK=t.every(x=>x.vt.codec&&x.vt.codec===e.vt.codec&&x.vt.rotation===e.vt.rotation&&gleichC(x.vc,e.vc)),tonK=t.every(x=>x.at&&x.at.codec===e.at?.codec&&gleichC(x.ac,e.ac));
+  const g=sichtbar(track,t0,ende,S),vorn=t0<S-.02;if(grob&&vorn)g.anf=vorKey;const hinten=ende-g.bis>.02;return{t0:g.anf,d:g.bis-g.anf,kurz:vorn||hinten,kop:grob||(!vorn||keyNull)&&(!hinten||!tausch)}} // kop: Schnitt liegt so, dass Kopieren genau genug ist
+async function verbinden(lauf,grob){let wo='',gleich=false;const MB=window.Mediabunny,keys=[],offen=[];let out=null;
+  try{const t=[];for(const v of vl){const e=new MB.Input({source:new MB.BlobSource(v.datei),formats:MB.ALL_FORMATS});offen.push(e);const vt=await e.getPrimaryVideoTrack(),at=await e.getPrimaryAudioTrack();if(!vt)throw Error(`„${v.name}“ enthält kein Bild`);const m=await vermessen(vt,v.name,await eben(vt,at),grob);t.push({v,vt,at,...m,vc:await vt.getDecoderConfig(),ac:at&&await at.getDecoderConfig()})}
+    const e=t[0],ganz=t.reduce((a,x)=>a+x.d,0),glw=gleich=t.every(x=>x.vt.codec&&x.vt.codec===e.vt.codec&&x.vt.rotation===e.vt.rotation&&gleichC(x.vc,e.vc)),bildK=gleich&&t.every(x=>x.kop),tonK=t.every(x=>x.at&&x.at.codec===e.at?.codec&&gleichC(x.ac,e.ac));
     let ac=tonK?e.at.codec:null,vc=bildK?e.vt.codec:null;const B=e.vt.displayWidth&~1,H2=e.vt.displayHeight&~1,rate=Object.values(AUFL).find(a=>a[0]*a[1]>=B*H2*.9)?.[2]||35e6;
     if(!ac)ac=await MB.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,bitrate:192000})?'aac':'pcm-s16';
     if(!bildK)for(const c of t)if(!await c.vt.canDecode().catch(()=>false))throw Error(`„${c.v.name}“ hat ein Format, das dieses Gerät nicht lesen kann`);
@@ -1018,8 +1022,8 @@ async function verbinden(lauf){let wo='';const MB=window.Mediabunny,keys=[],offe
     out.addVideoTrack(vq,bildK?{rotation:e.vt.rotation}:{});out.addAudioTrack(aq);await out.start();
     let ab=0,uhr=0,block=0,nr=0,probe=0,zuletzt=0,v1=true,a1=true;const T0=performance.now();
     for(const c of t){nr++;wo=`Video ${nr} von ${t.length}, ${bildK?'kopiert':'neu berechnet'}, Dauer ${t.map(x=>x.d.toFixed(2)).join(' + ')}`;
-      const bilder=async function*(){if(bildK){for await(const p of geordnet(c.vt))yield[p.timestamp-c.t0,()=>{const m=v1?{decoderConfig:c.vc}:undefined;v1=false;return vq.add(p.clone({timestamp:Math.max(0,ab+p.timestamp-c.t0)}),m)}]}
-        else{let n=0,alt=-1;for await(const q of new MB.VideoSampleSink(c.vt).samples()){const u=q.timestamp-c.t0;if(u<=alt+1e-4||u>=c.d){const ende=u<alt-1;q.close();if(ende)break;continue}alt=u;yield[u,async()=>{const k=Math.min(B/q.displayWidth,H2/q.displayHeight),bw=q.displayWidth*k,bh=q.displayHeight*k;x.fillStyle='#000';x.fillRect(0,0,B,H2);q.draw(x,(B-bw)/2,(H2-bh)/2,bw,bh);const d=q.duration||1/30;q.close();await vq.add(Math.max(0,ab+u),d,{keyFrame:!n++})}]}}};
+      const bilder=async function*(){if(bildK){for await(const p of geordnet(c.vt)){const u=p.timestamp-c.t0;if(u<-.02)continue;if(u>=c.d-.001){if(c.kurz)break}yield[u,()=>{const m=v1?{decoderConfig:c.vc}:undefined;v1=false;return vq.add(p.clone({timestamp:Math.max(0,ab+p.timestamp-c.t0)}),m)}]}}
+        else{let n=0,alt=-1,falsch=0;for await(const q of new MB.VideoSampleSink(c.vt).samples(c.t0+.01,c.t0+c.d)){const u=q.timestamp-c.t0;if(u<=alt+1e-4||u>=c.d-.001){q.close();if(++falsch>5000)break;continue}alt=u;yield[u,async()=>{const k=Math.min(B/q.displayWidth,H2/q.displayHeight),bw=q.displayWidth*k,bh=q.displayHeight*k;x.fillStyle='#000';x.fillRect(0,0,B,H2);q.draw(x,(B-bw)/2,(H2-bh)/2,bw,bh);const d=q.duration||1/30;q.close();await vq.add(Math.max(0,ab+u),d,{keyFrame:!n++})}]}if(c.d-alt>1.5)throw Error(`Von „${c.v.name}“ ließen sich die Bilder nur bis ${mmss(Math.max(0,alt))} lesen. Lass die App im Vordergrund und versuche es noch einmal`)}};
       const toene=async function*(){if(tonK){for await(const p of geordnet(c.at)){const u=p.timestamp-c.t0,f=ac==='aac'?(block=Math.max(block,p.duration||0)):p.duration||1024/48000;if(u>=c.d-.001)break;if(ab+u<uhr-f/2-1e-6)continue;if(ab+u>uhr+f)uhr=ab+u; // Tonbloecke lueckenlos aneinander, Abweichung hoechstens ein halber Block, summiert sich nicht
             yield[u,()=>{const m=a1?{decoderConfig:c.ac}:undefined,z=uhr;a1=false;uhr+=f;return aq.add(p.clone({timestamp:z}),m)}]}}
         else for(let u=0;u<c.d-1e-4;u+=20){const z=Math.min(c.d,u+20);yield[u,async()=>{const bis=Math.round((ab+z)*48000),o=new OfflineAudioContext(2,Math.max(1,bis-probe),48000);probe=bis;if(c.at)for await(const{buffer:b,timestamp:s}of new MB.AudioBufferSink(c.at).buffers(c.t0+u,c.t0+z)){const q=o.createBufferSource(),w=s-c.t0-u;q.buffer=b;q.connect(o.destination);q.start(Math.max(0,w),Math.max(0,-w))}await aq.add(await o.startRendering())}]}};
@@ -1028,15 +1032,15 @@ async function verbinden(lauf){let wo='';const MB=window.Mediabunny,keys=[],offe
         if(performance.now()-zuletzt>200){zuletzt=performance.now();const p=Math.min(1,(ab+u)/ganz),rest=p>.04?(zuletzt-T0)/p*(1-p)/1000:0;vMelde(p,`Video ${nr} von ${t.length}`+(rest>5?`, noch etwa ${rest>90?Math.round(rest/60)+' min':Math.round(rest)+' s'}`:''));await pause()}}
       ab+=c.d}
     vMelde(1,'Schließe Datei ab');await out.finalize();
-    const name=(($('#vname').value.trim()||'Diashow gesamt').replace(/[<>:"/|?*\\\x00-\x1f]/g,'_'))+(mp4?'.mp4':'.mov'),f=new File(w.datei(),name,{type:mp4?'video/mp4':'video/quicktime'});return{datei:f,url:URL.createObjectURL(f),keys,neu:!bildK,dauer:ab}}
-  catch(e){await out?.cancel?.().catch(()=>{});vWeg(keys);if(wo&&e.message!=='ABBRUCH'&&!/reicht nicht/.test(e.message))e=Error(`${e.message.replace(/\.+$/,'')} (${wo})`);throw e}finally{offen.forEach(e=>e.dispose?.())}}
+    const name=(($('#vname').value.trim()||'Diashow gesamt').replace(/[<>:"/|?*\\\x00-\x1f]/g,'_'))+(mp4?'.mp4':'.mov'),f=new File(w.datei(),name,{type:mp4?'video/mp4':'video/quicktime'});return{datei:f,url:URL.createObjectURL(f),keys,neu:!bildK,kurz:gleich&&!bildK,grob,dauer:ab}}
+  catch(e){await out?.cancel?.().catch(()=>{});vWeg(keys);const g=gleich&&!grob&&/ließen sich die Bilder nur/.test(e.message);if(wo&&e.message!=='ABBRUCH'&&!/reicht nicht/.test(e.message))e=Error(`${e.message.replace(/\.+$/,'')} (${wo})`);e.grob=g;throw e}finally{offen.forEach(e=>e.dispose?.())}}
 $('#vlos').onclick=async()=>{vFertigWeg();let t='',warn=false;
-  await vArbeit(async lauf=>{try{vMelde(0,'Prüfe Videos');vda=await verbinden(lauf);t=`Fertig: ${mmss(vda.dauer)} Minuten, ${Math.max(1,Math.round(vda.datei.size/1e6))} MB.`+(vda.neu?' Die Videos waren unterschiedlich aufgebaut und wurden neu berechnet.':'')}catch(e){warn=e.message!=='ABBRUCH';t=warn?`Das Verbinden hat nicht geklappt: ${e.message}.`:'Abgebrochen.'}});
+  await vArbeit(async lauf=>{try{vMelde(0,'Prüfe Videos');vda=await verbinden(lauf).catch(e=>{if(!e.grob)throw e;return verbinden(lauf,true)});t=`Fertig: ${mmss(vda.dauer+.05)} Minuten, ${Math.max(1,Math.round(vda.datei.size/1e6))} MB.`+(vda.grob?' Ein gekürztes Video ließ sich nicht genau schneiden, an seinem Anfang können ein bis zwei Sekunden zu viel sein.':vda.kurz?' Weil ein Video gekürzt ist, wurde neu berechnet, damit der Schnitt genau stimmt.':vda.neu?' Die Videos waren unterschiedlich aufgebaut und wurden neu berechnet.':'')}catch(e){warn=e.message!=='ABBRUCH';t=warn?`Das Verbinden hat nicht geklappt: ${e.message}.`:'Abgebrochen.'}});
   if(vda){$('#vda').hidden=false;$('#vlad').href=vda.url;$('#vlad').download=vda.datei.name;$('#vsich').hidden=!navigator.canShare?.({files:[vda.datei]});if(!$('#vsich').hidden)t+=' Tippe auf „Video sichern“.'}vInfo(t,warn)};
 $('#vfs').onclick=()=>{if(vlauf){vlauf.stop=true;$('#vfs').disabled=true;$('#vft').textContent='Breche ab …'}};
 $('#vsich').onclick=async()=>{try{await navigator.share({files:[vda.datei]})}catch(e){if(e.name!=='AbortError')vInfo('Teilen ging nicht. Nutze „Video herunterladen“.',true)}};
-$('#vplus').onclick=()=>{const alt=$('#vwahl'),n=alt.cloneNode();n.onchange=()=>{const d=[...n.files];if(d.length)vHinzu(d)};alt.id='';felder.push(alt);alt.after(n);n.click()};
-$('#vleer').onclick=()=>{vl.forEach(v=>URL.revokeObjectURL(v.mini));vl=[];vFertigWeg();vTu('readwrite',o=>o.clear()).catch(()=>{});vZeigen();vInfo()};
+$('#vplus').onclick=()=>{const alt=$('#vwahl'),n=alt.cloneNode();n.value='';n.onchange=()=>{const d=[...n.files];if(d.length)vHinzu(d)};alt.id='';felder.push(alt);alt.after(n);n.click()};
+$('#vleer').onclick=()=>{vWeg(vl.flatMap(v=>v.keys));vl.forEach(v=>URL.revokeObjectURL(v.mini));vl=[];vFertigWeg();vZeigen();vInfo()};
 $('#vname').oninput=()=>vFertigWeg();
 $('#verbauf').onclick=()=>{stopp();$('#verb').showModal();vZeigen();if(!vda)vInfo()};$('#vzu').onclick=()=>$('#verb').close();$('#verb').oncancel=e=>{if(vlauf)e.preventDefault()};
 vTu('readwrite',o=>o.clear()).catch(()=>{}); // Reste vom letzten Mal
