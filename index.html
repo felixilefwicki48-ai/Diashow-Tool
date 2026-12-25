@@ -30,7 +30,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 24px}
 .gitter label{display:block;min-width:0}.gitter select{width:100%}.gitter label>span{display:block;font-size:14px;color:var(--leise);margin-bottom:4px}
 .lied{border-top:1px solid var(--linie);padding:20px 0}.lied:last-child{padding-bottom:0}.lied:first-child{border-top:0;padding-top:0}
-.lied b{overflow-wrap:anywhere}
+.lied b{overflow-wrap:anywhere}.lied.zu{padding:10px 0}.lied.zu>:not(.kopfz),.lied.zu .kopfz>:not(label):not(.klapp){display:none!important}.lied.zu b{font-weight:400;color:var(--leise)}.klapp{margin-left:auto}
 .lied canvas{width:100%;height:54px;display:block;margin:8px 0;border-radius:6px;background:var(--bg);cursor:pointer}.lied canvas.ganz{height:64px;touch-action:pan-y}.lied canvas.lupe{height:124px;margin-bottom:4px;cursor:grab;touch-action:pan-y}.legende{font-size:13px;margin:0 0 12px}
 .zahl{font-variant-numeric:tabular-nums}
 #buehne{container-type:inline-size;position:relative;background:var(--buehne);aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:8px}
@@ -48,16 +48,19 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .schlaege{display:flex;gap:6px}.schlaege button{min-width:42px;padding:7px 0;font-variant-numeric:tabular-nums}
 .fz{display:flex;gap:10px;align-items:center}.fz input{flex:1;min-width:0}.feld.fein{flex:1 1 100%;max-width:560px}.fein .kopf{display:flex;gap:12px;align-items:center;min-height:32px}.fnull,.fnull2{padding:2px 10px;font-size:14px}.bregler{display:block}
 @media(max-width:599px){#leiste{position:static!important}}
-.wahl{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--linie);border-radius:8px;padding:12px;margin:0 0 12px}.wahl img{width:84px;height:60px;object-fit:contain;background:var(--buehne);border-radius:5px;flex:none}.wahl p{margin:0 0 8px;overflow-wrap:anywhere}.wrest,.schnitt{margin:0 0 12px}.frage{border:1px solid var(--warn);border-radius:8px;padding:12px;margin:10px 0}.frage span{flex:1 1 220px;overflow-wrap:anywhere}#entfernt{margin-top:16px}#entfernt summary{cursor:pointer;padding:8px 0}#entfernt .reihe{margin:6px 0}#entfernt .reihe span{flex:1 1 200px;overflow-wrap:anywhere}
+.wahl{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--linie);border-radius:8px;padding:12px;margin:0 0 12px}.wahl img{width:84px;height:60px;object-fit:contain;background:var(--buehne);border-radius:5px;flex:none}.wahl .reihe+.reihe{margin-top:8px}.wahl .wer{min-width:170px}.wahl p{margin:0 0 8px;overflow-wrap:anywhere}.wrest,.schnitt{margin:0 0 12px}.frage{border:1px solid var(--warn);border-radius:8px;padding:12px;margin:10px 0}.frage span{flex:1 1 220px;overflow-wrap:anywhere}#entfernt{margin-top:16px}#entfernt summary{cursor:pointer;padding:8px 0}#entfernt .reihe{margin:6px 0}#entfernt .reihe span{flex:1 1 200px;overflow-wrap:anywhere}
 .unsicher{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
 .lied .meldung{margin:10px 0 0}
 .liste{border-top:1px solid var(--linie)}
-.ding{display:grid;grid-template-columns:26px 92px minmax(120px,1.2fr) minmax(190px,1fr) minmax(120px,.7fr) minmax(170px,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linie)}
+.ding{display:grid;grid-template-columns:44px 26px 92px minmax(120px,1.2fr) minmax(190px,1fr) minmax(120px,.7fr) minmax(170px,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linie)}
 .ding.aus{opacity:.45}
 .ding .bild{width:92px;height:62px;border-radius:5px;background:var(--buehne) center/contain no-repeat;border:0;padding:0;color:#fff;font-size:12px}
 .ding .name{overflow-wrap:anywhere;font-size:14px}.ding input[type=text],.ding input[type=datetime-local]{width:100%}
 .ding input[type=number]{width:74px}
-@media(max-width:900px){.ding{grid-template-columns:26px 92px minmax(0,1fr)}.ding>*:nth-child(n+4){grid-column:3}}
+@media(max-width:900px){.ding{grid-template-columns:44px 26px 92px minmax(0,1fr)}.ding>*:nth-child(n+5){grid-column:4}}@media(max-width:480px){.ding{grid-template-columns:36px 24px 70px minmax(0,1fr);gap:8px}.ding .bild{width:70px;height:50px}.ding .griff{width:36px}}
+.griff{width:44px;height:48px;padding:0;border:0;background:none;color:var(--leise);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.griff svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none;pointer-events:none}
+.ding.zieht{position:relative;z-index:4;background:var(--karte);box-shadow:0 6px 24px #0006;opacity:.8;pointer-events:none}.ding.davor,.ding.danach{position:relative}.ding.davor::before,.ding.danach::before{content:'';position:absolute;z-index:5;left:0;right:0;top:-3px;height:5px;border-radius:3px;background:var(--eins)}.ding.danach::before{top:auto;bottom:-3px}
+.liste.eng .ding{grid-template-columns:44px 26px 92px minmax(0,1fr)}.liste.eng .ding>*:nth-child(n+5){display:none}
 .warn{color:var(--warn)}a{color:var(--eins)}
 #leiste{position:sticky;bottom:0;z-index:6;background:var(--karte);border:1px solid var(--linie);border-radius:10px;padding:14px 20px;margin-bottom:16px;box-shadow:0 -4px 18px #0002}
 #leiste input{flex:1 1 200px;min-width:0}
@@ -104,10 +107,10 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 </div>
 <div id="ende"><button id="aus" aria-pressed="false">Song langsam ausfaden</button><span id="rest-ton" class="leise"></span><label id="ausl" hidden><span class="leise">über die letzten <b id="ausz" class="zahl">8</b> Sekunden</span><input type="range" id="ausd" min="3" max="20" step="1" value="8"></label></div></section>
 </div></div>
-<section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><div class="liste" id="liste"></div></section>
+<section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Zieh ein Bild am Griff links nach oben oder unten, um es zu versetzen. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><p id="nachdatum" hidden><button>Wieder nach Datum sortieren</button></p><div class="liste" id="liste"></div></section>
 <div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="video">Video exportieren</button><button id="speichern">Shotcut-Datei erstellen</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><div id="zfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="zteilen">Shotcut-Datei sichern</button><a id="zlink">Shotcut-Datei herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
-<p class="leise" id="version">Version 20 vom 25.12.2026</p>
+<p class="leise" id="version">Version 21 vom 25.12.2026</p>
 </main>
 <dialog id="bib" aria-labelledby="btitel"><div class="kopf2"><div class="reihe"><h2 id="btitel">Meine Songs</h2><button id="bverw" aria-pressed="false">Verwalten</button><button id="bzu">Schließen</button></div>
 <input type="search" id="bsuche" placeholder="Suchen, zum Beispiel Strand oder Gitarre" aria-label="Songs suchen" autocomplete="off" autocorrect="off" spellcheck="false"><div id="bstimm" role="group" aria-label="Stimmung"></div></div>
@@ -461,9 +464,20 @@ const maxLang=m=>m.art==='video'?Math.floor((m.dauer-.1)*FPS):1e9;
 const alsBild=(l,s,j)=>Math.round(schlag(l,j)*FPS)-s.ab+s.von;
 const naechster=(l,t)=>{let k=0;for(let i=1;i<l.beats.length;i++)if(Math.abs(schlag(l,i)-t)<Math.abs(schlag(l,k)-t))k=i;return k};
 const passt=(v,vor,c)=>v-vor.von>=MINDEST&&c.bis-v>=MINDEST&&v-vor.von<=maxLang(vor.m)&&c.bis-v<=maxLang(c.m);
-function vonHand(p){for(const s of p.stuecke){const l=s.l,cs=p.clips.filter(c=>c.von>=s.von&&c.von<s.bis);
-  for(let k=1;k<cs.length;k++){const c=cs[k],vor=cs[k-1];c.stueck=s;c.vor=vor;c.auto=naechster(l,(c.von-s.von+s.ab)/FPS);c.vers=0;if(!c.m.vers)continue;
-    let j=Math.max(0,Math.min(l.beats.length-1,c.auto+c.m.vers));while(j!==c.auto&&!(nrVon(l,j)&&passt(alsBild(l,s,j),vor,c)))j+=j>c.auto?-.5:.5;
+// l.schub: ab der Rasterzeit b sind alle Wechsel im Song um n Schlaege verschoben. Liefert die neue Lage oder null, wenn es nicht passt
+function lage(p,s,cs,basis,k0,n){const l=s.l,v=cs.map(c=>c.von),J=basis.slice();let E=cs[cs.length-1].bis;
+  for(let k=k0;k<cs.length;k++){const j=J[k]+n;if(j<0||j>l.beats.length-1||!nrVon(l,j))return null;J[k]=j;v[k]=alsBild(l,s,j)}
+  if(s===p.stuecke[p.stuecke.length-1]&&$('#modus').value!=='passend')E=Math.min(E+v[v.length-1]-cs[cs.length-1].von,Math.max(E,Math.round(songEnde(l)*FPS)-s.ab+s.von)); // am Schluss wandert das Ende mit
+  for(let k=1;k<=cs.length;k++){const d=(k<cs.length?v[k]:E)-v[k-1];if(d<MINDEST||d>maxLang(cs[k-1].m))return null}
+  return{v,J,E}}
+const schubAb=(l,cs,b)=>{for(let k=1;k<cs.length;k++)if(l.beats[cs[k].grund]>=b-.25*60/l.bpm)return k;return 0};
+function schieben(p,s,cs){const l=s.l;for(let k=1;k<cs.length;k++){const c=cs[k];c.grund=c.auto=naechster(l,(c.von-s.von+s.ab)/FPS);c.schub=0}
+  for(const e of l.schub||[]){if(e.b<s.ab/FPS-.2)continue;const k0=schubAb(l,cs,e.b);if(!k0)continue;let n=e.n,x=null;while(n&&!(x=lage(p,s,cs,cs.map(c=>c.auto),k0,n)))n-=Math.sign(n)*.5;if(!n)continue;
+    for(let k=k0;k<cs.length;k++){cs[k].auto=x.J[k];cs[k].schub+=n;cs[k].von=x.v[k];cs[k-1].bis=x.v[k]}
+    cs[cs.length-1].bis=x.E;if(s===p.stuecke[p.stuecke.length-1]){s.bis=x.E;p.laenge=x.E}}}
+function vonHand(p){for(const s of p.stuecke){const l=s.l,cs=p.clips.filter(c=>c.von>=s.von&&c.von<s.bis);schieben(p,s,cs);
+  for(let k=1;k<cs.length;k++){const c=cs[k],vor=cs[k-1];c.stueck=s;c.vor=vor;c.vers=0;if(!c.m.vers)continue;
+    let j=Math.max(0,Math.min(l.beats.length-1,c.auto+c.m.vers));while(j!==c.auto&&!(nrVon(l,j)&&passt(alsBild(l,s,j),vor,c)))j=Math.abs(j-c.auto)<=.5?c.auto:j+(j>c.auto?-.5:.5);
     if(j!==c.auto){c.vers=j-c.auto;vor.bis=c.von=alsBild(l,s,j)}}}}
 function planen(){
   const s=+$('#tempo').value;let p;
@@ -503,7 +517,7 @@ function projekt(N){
   let mu='';plan.stuecke.forEach((s,i)=>{const L=Math.floor(s.l.dauer*FPS)-1,n=s.bis-s.von,a=s.ab,b=Math.min(a+n-1,L-1);
     pr+=`<producer id="musik${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',N(s.l))+P('mlt_service','avformat')+P('seekable',1)+P('video_index',-1)+P('shotcut:caption',N(s.l))+blende(a,b,i?4:s.l.start!=null?2:0,0,'volume','Volume',-60,0)+(()=>{const m=b-a,o=Math.round(ausSek(i)*FPS),p=(q,v)=>`${tc(Math.round(m-o*(1-q)))}=${v}`;return filt('volume','fadeOutVolume',a,b,[['level',o>60?[p(0,0),p(.5,-6),p(.75,-12),p(.9,-20),p(1,-60)].join(';'):[p(0,0),p(1,-60)].join(';')],['shotcut:animOut',tc(o)]])})()+'</producer>\n';
     mu+=`<entry producer="musik${i}" in="${tc(a)}" out="${tc(b)}"/>\n`+(b-a+1<n?`<blank length="${tc(n-(b-a+1))}"/>\n`:'')});
-  let mk='',j=0;for(const s of plan.stuecke){for(let i=0;i<=s.l.beats.length-1;i+=.5){if(!darf(s.l,i)&&!plan.clips.some(c=>c.vers&&c.stueck===s&&c.auto+c.vers===i))continue;const f=Math.round(schlag(s.l,i)*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const nr=nrVon(s.l,i)+(i%1?'+':''),eins=nr==='1';
+  let mk='',j=0;for(const s of plan.stuecke){for(let i=0;i<=s.l.beats.length-1;i+=.5){if(!darf(s.l,i)&&!plan.clips.some(c=>(c.vers||c.schub)&&c.stueck===s&&c.auto+c.vers===i))continue;const f=Math.round(schlag(s.l,i)*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const nr=nrVon(s.l,i)+(i%1?'+':''),eins=nr==='1';
     mk+=`<properties name="${j++}">\n`+P('text',nr)+P('start',tc(f))+P('end',tc(f))+P('color',eins?'#008080':'#A05A00')+'</properties>\n'}}
   const tr=(a,b,o)=>'<transition>\n'+P('a_track',a)+P('b_track',b)+o.map(x=>P(...x)).join('')+'</transition>\n',mix=b=>tr(0,b,[['mlt_service','mix'],['always_active',1],['sum',1]]);
   return`<?xml version="1.0" standalone="no"?>
@@ -661,12 +675,14 @@ function maleRand(l,x,w,h,px){const a=px(markeZeit(l,'start')),b=px(markeZeit(l,
 function maleGanz(l,c){const{x,w,h,d}=leinwand(c);welle(l,x,w,d,0,l.dauer,3,h-3);x.fillStyle=farbe('--eins');for(const t of l.schnitte||[])x.fillRect(t/l.dauer*w-.6,0,1.2,h);
   if(!l.schnitte?.length)l.beats.forEach((_,i)=>{if(darf(l,i))x.fillRect(schlag(l,i)/l.dauer*w-.5,0,1,8)});const a=lupeAb(l);x.strokeStyle=farbe('--text');x.lineWidth=1.5;x.strokeRect(a/l.dauer*w+.75,.75,Math.max(4,LUPE/l.dauer*w-1.5),h-1.5);maleRand(l,x,w,h,t=>t/l.dauer*w);if(l.zt!=null){x.fillStyle=farbe('--text');x.fillRect(l.zt/l.dauer*w-.75,0,1.5,h)}}
 function maleLupe(l,c){const{x,w,h,d}=leinwand(c),a=lupeAb(l),px=t=>(t-a)/LUPE*w,f=farbe('--eins');welle(l,x,w,d,a,a+LUPE,22,h-2);x.font='600 12px "Segoe UI",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
-  l.beats.forEach((_,i)=>{const t=schlag(l,i),nr=zaehl(l,i).nr;if(t<a-.2||t>a+LUPE+.2||!nr)return;const p=px(t),z=l.zug,w=(l.wechsel||[]).find(c=>c.auto+c.vers===i&&!(z&&z.c===c)),wechsel=z&&z.j===i||w||(l.schnitte||[]).some(s=>Math.abs(s-t)<.04&&!(z&&Math.abs(s-z.t)<.04)),ok=darf(l,i),hand=z&&z.j===i?z.j!==z.c.auto:w&&w.vers,gew=z&&z.j===i||w&&l.wahl===w.m;
-    if(wechsel){x.fillStyle=f;x.fillRect(p-(gew?2.75:1.75),0,gew?5.5:3.5,h);if(hand)x.fillStyle=farbe('--text');x.fillRect(p-9,1,18,18);x.fillStyle=farbe('--karte');x.fillText(nr,p,10.5)}
+  const z=l.zug,W2=l.wechsel||[],zi=z?W2.indexOf(z.c):-1,mit=(c,k)=>z&&(c===z.c||z.alle&&k>zi&&c.stueck===z.c.stueck),pos=(c,k)=>c.auto+c.vers+(mit(c,k)?z.j-z.c.auto-z.c.vers:0),orte=new Map(W2.map((c,k)=>[pos(c,k),{c,k}])),alt=W2.map(c=>schlag(l,c.auto+c.vers)),rest=(l.schnitte||[]).filter(t=>!alt.some(u=>Math.abs(u-t)<.04));
+  const balken=(p,gew)=>{x.fillStyle=f;x.fillRect(p-(gew?2.75:1.75),0,gew?5.5:3.5,h)};
+  l.beats.forEach((_,i)=>{const t=schlag(l,i),nr=zaehl(l,i).nr;if(t<a-.2||t>a+LUPE+.2||!nr||orte.has(i))return;const p=px(t),ok=darf(l,i);
+    if(rest.some(s=>Math.abs(s-t)<.04)){balken(p,false);x.fillRect(p-9,1,18,18);x.fillStyle=farbe('--karte');x.fillText(nr,p,10.5)}
     else{x.fillStyle=ok?f:farbe('--leise');x.globalAlpha=ok?.85:.4;x.fillRect(p-.6,20,1.2,h-20);x.globalAlpha=1;x.fillText(nr,p,10.5)}});
-  {const kasten=(j,hand,gew)=>{const p=px(schlag(l,j));if(p<-20||p>w+20)return;x.fillStyle=f;x.fillRect(p-(gew?2.75:1.75),0,gew?5.5:3.5,h);if(hand)x.fillStyle=farbe('--text');x.fillRect(p-12,1,24,18);x.fillStyle=farbe('--karte');x.fillText(nrVon(l,j)+'+',p,10.5)},z=l.zug;
-    if(z){x.fillStyle=farbe('--text');for(const j of z.o)if(j%1&&j!==z.j){const p=px(schlag(l,j));if(p>-2&&p<w+2)x.fillRect(p-1,20,2,14)}} // moegliche "und"-Stellen beim Ziehen
-    for(const c of l.wechsel||[]){const j=c.auto+c.vers;if(j%1&&!(z&&z.c===c))kasten(j,true,l.wahl===c.m)}if(z&&z.j%1)kasten(z.j,true,true)}
+  if(z){x.fillStyle=farbe('--text');for(const j of z.o)if(j%1&&!orte.has(j)){const p=px(schlag(l,j));if(p>-2&&p<w+2)x.fillRect(p-1,20,2,14)}} // moegliche "und"-Stellen beim Ziehen
+  for(const[j,{c,k}]of orte){const p=px(schlag(l,j));if(p<-20||p>w+20)continue;const gew=z?mit(c,k):l.wahl===c.m,b=j%1?24:18;balken(p,gew);if(c.vers||mit(c,k)&&j!==c.auto)x.fillStyle=farbe('--text');x.fillRect(p-b/2,1,b,18);x.fillStyle=farbe('--karte');x.fillText(nrVon(l,j)+(j%1?'+':''),p,10.5);
+    x.font='600 11px "Segoe UI",system-ui,sans-serif';x.fillStyle=schubHier(l,c)||z?.alle&&mit(c,k)?farbe('--text'):f;x.fillRect(p-15,h-17,30,17);x.fillStyle=farbe('--karte');x.fillText('alle',p,h-8);x.font='600 12px "Segoe UI",system-ui,sans-serif'}
   maleRand(l,x,w,h,px);if(l.zt!=null){x.fillStyle=farbe('--text');x.fillRect(px(l.zt)-.75,20,1.5,h-20)}}
 function schnitteMerken(){for(const l of lieder){l.schnitte=[];l.wechsel=plan?plan.clips.filter(c=>c.stueck&&c.stueck.l===l):[];if(plan)plan.stuecke.forEach((s,i)=>{if(s.l===l)for(const c of plan.clips)if(c.von>=s.von&&c.von<s.bis&&(i||c.von>s.von))l.schnitte.push((c.von-s.von+s.ab)/FPS)});l.frisch?.()}}
 function geheZu(l,z){l.zt=Math.max(0,Math.min(l.dauer,z));const s=plan?.stuecke.find(s=>s.l===l&&l.zt*FPS>=s.ab&&l.zt*FPS<s.ab+s.bis-s.von);if(s){const t=l.zt-s.ab/FPS+s.von/FPS;$('#pos').value=t/(plan.laenge/FPS);zeige(t)}l.malen?.()}
@@ -687,20 +703,28 @@ function schlussNehmen(l){stopp();const alt=[l.start,l.stopp];l.stopp=null;let b
 
 // Schlaege, auf die ein Wechsel darf, ohne die Nachbarn zu veraendern
 function moeglich(l,c){const o=[];for(let j=0;j<=l.beats.length-1;j+=.5)if(nrVon(l,j)&&passt(alsBild(l,c.stueck,j),c.vor,c))o.push(j);return o}
+// Dasselbe fuer diesen Wechsel und alle folgenden im Song
+function moeglichAlle(l,c){const s=c.stueck,cs=plan.clips.filter(x=>x.von>=s.von&&x.von<s.bis),k0=cs.indexOf(c),a=c.auto+c.vers,fest=cs.map(x=>(x.auto??0)+(x.vers||0)),roh=cs.map(x=>x.auto??0),o=[a];
+  for(const r of[-1,1])for(let n=.5;n<=48;n+=.5){if(!lage(plan,s,cs,fest,k0,r*n)||!lageRoh(s,cs,roh,k0,r*n))break;o.push(a+r*n)}return o.sort((x,y)=>x-y)}
+const lageRoh=(s,cs,J,k0,n)=>{const l=s.l,vor=k0>1?alsBild(l,s,J[k0-1]):cs[0].von,d=alsBild(l,s,J[k0]+n)-vor;return d>=MINDEST&&d<=maxLang(cs[k0-1].m)};
+function setzeAlle(l,c,n){if(!n)return;const lief=!!laeuft,t=stelle(),b=l.beats[c.grund],e=(l.schub=l.schub||[]).find(e=>Math.abs(e.b-b)<.25*60/l.bpm);if(e)e.n+=n;else l.schub.push({b,n});l.schub=l.schub.filter(e=>e.n).sort((x,y)=>x.b-y.b);l.wahl=c.m;stopp();neuMalen();planen();l.frisch?.();if(lief)spielen(Math.min(t,plan.laenge/FPS-.1))}
+const schubHier=(l,c)=>(l.schub||[]).find(e=>Math.abs(e.b-l.beats[c.grund])<.25*60/l.bpm);
 function setzeWechsel(l,c,j){const lief=!!laeuft,t=stelle();c.m.vers=j-c.auto;l.wahl=c.m;stopp();neuMalen();planen();l.frisch?.();if(lief)spielen(Math.min(t,plan.laenge/FPS-.1))}
 
 /* ---------- Oberflaeche ---------- */
 // Song aus dem Projekt nehmen. Die Datei selbst bleibt unberuehrt, die Einstellungen werden gemerkt
 function entfernen(l){stopp();const e={...zustand().lieder.find(x=>x.k===l.k),weg:true};letzter={medien:[],...letzter,lieder:[e,...(letzter?.lieder||[]).filter(x=>x.k!==l.k)]};lieder=lieder.filter(x=>x!==l);
   schon.delete(l.k);kopieWeg(l.datei);
-  neuMalen();liederZeigen();planen()}
+  neuMalen();ruhig(liederZeigen);planen()}
 async function kopieWeg(f){try{const alt=await dbTu('readonly',o=>o.get('projekt'))||[],i=alt.findIndex(e=>f.name.startsWith(e.name)&&e.zeit===f.lastModified);if(i<0)return;const[e]=alt.splice(i,1);await dbTu('readwrite',o=>{e.keys.forEach(k=>o.delete(k));return o.put(alt,'projekt')})}catch(e){}}
+// Neu aufbauen, ohne dass die Seite springt
+function ruhig(f){const z=$('#lieder'),y=scrollY;z.style.minHeight=z.offsetHeight+'px';f();z.style.minHeight='';scrollTo(0,y)}
 function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p class="warn">Kein Song mehr im Projekt. Füge oben unter „Meine Songs“ einen hinzu.</p>';lieder.forEach((l,i)=>{const d=document.createElement('div');d.className='lied';const q=x=>d.querySelector(x),name=esc(l.name);
   const opt=t=>`<option value="${t}">${t===2?'2/2':t+'/4'}${l.erkannt===t?' (erkannt)':''}</option>`;
-  d.innerHTML=`<div class="reihe"><label><input type="checkbox" class="an-aus" ${l.an?'checked':''}> <b>${name}</b></label><span class="leise zahl bpm"></span>${lieder.length>1?`<button class="hoch" ${i?'':'disabled'} aria-label="${name} nach oben">Nach oben</button>`:''}<button class="weg" aria-label="${name} entfernen">Entfernen</button></div><div class="reihe frage" role="alertdialog" aria-label="Song entfernen" hidden><span>„${name}“ entfernen: wirklich sicher? Deine Musikdatei bleibt erhalten.</span><button class="ja">Ja, entfernen</button><button class="nein">Abbrechen</button></div><canvas class="ganz" aria-label="Ganzer Song mit allen Bildwechseln"></canvas><canvas class="lupe" aria-label="Ausschnitt von 8 Sekunden mit Schlägen und Bildwechseln"></canvas>
-  <p class="leise legende">Oben der ganze Song, unten 8 Sekunden vergrößert. Breite Linie: Bildwechsel. Schmale Linie: möglicher Wechsel. Zahlen: Zählzeiten. Zieh eine breite Linie nach links oder rechts, um nur diesen einen Bildwechsel zu verschieben, auch auf das „und“ zwischen zwei Schlägen (Beispiel: 1+). Zieh „Start“ und „Ende“, um nur einen Teil des Songs zu nehmen. Die weiße Linie ist die aktuelle Stelle, tippe oben, um sie zu versetzen.</p>
+  d.innerHTML=`<div class="reihe kopfz"><label><input type="checkbox" class="an-aus" ${l.an?'checked':''}> <b>${name}</b></label><span class="leise zahl bpm"></span>${lieder.length>1?`<button class="hoch" ${i?'':'disabled'} aria-label="${name} nach oben">Nach oben</button>`:''}<button class="weg" aria-label="${name} entfernen">Entfernen</button><button class="klapp" aria-label="${name} auf- oder zuklappen"></button></div><div class="reihe frage" role="alertdialog" aria-label="Song entfernen" hidden><span>„${name}“ entfernen: wirklich sicher? Deine Musikdatei bleibt erhalten.</span><button class="ja">Ja, entfernen</button><button class="nein">Abbrechen</button></div><canvas class="ganz" aria-label="Ganzer Song mit allen Bildwechseln"></canvas><canvas class="lupe" aria-label="Ausschnitt von 8 Sekunden mit Schlägen und Bildwechseln"></canvas>
+  <p class="leise legende">Oben der ganze Song, unten 8 Sekunden vergrößert. Breite Linie: Bildwechsel. Schmale Linie: möglicher Wechsel. Zahlen: Zählzeiten. Zieh eine breite Linie nach links oder rechts, um Bildwechsel zu verschieben: oben an der Zahl gefasst nur diesen einen, unten an „alle“ gefasst diesen und alle folgenden im Song. Das geht auch auf das „und“ zwischen zwei Schlägen (Beispiel: 1+). Zieh „Start“ und „Ende“, um nur einen Teil des Songs zu nehmen. Die weiße Linie ist die aktuelle Stelle, tippe oben, um sie zu versetzen.</p>
   <div class="reihe schnitt"><button class="horch">Ab hier anhören</button><button class="sstart">Start hier setzen</button><button class="sende">Ende hier setzen</button><button class="sschluss">Schluss des Songs nehmen</button><button class="sganz">Ganzer Song</button><span class="leise zahl stext"></span></div>
-  <div class="wahl" hidden><img alt=""><div><p class="wtext" role="status"></p><div class="reihe"><button class="wfrueh">½ Schlag früher</button><button class="wspaet">½ Schlag später</button><button class="wspiel">Stelle abspielen</button><button class="wnull">Zurück auf automatisch</button></div></div></div>
+  <div class="wahl" hidden><img alt=""><div><p class="wtext" role="status"></p><div class="reihe"><span class="leise wer">Nur dieses Bild</span><button class="wfrueh">½ Schlag früher</button><button class="wspaet">½ Schlag später</button><button class="wnull">Zurücksetzen</button></div><div class="reihe"><span class="leise wer">Dieses und alle folgenden</span><button class="afrueh">½ Schlag früher</button><button class="aspaet">½ Schlag später</button><button class="anull">Zurücksetzen</button></div><div class="reihe"><button class="wspiel">Stelle abspielen</button></div></div></div>
   <div class="reihe wrest" hidden><span class="leise wzahl"></span><button class="walle">Alle zurücksetzen</button></div>
   <div class="unsicher"><span>Taktlage unsicher, bitte mit Klick anhören.</span><button class="passt">Takt passt</button></div>
   <div class="reihe"><button class="an haupt">Diashow an Beat anpassen</button><button class="hoer">Mit Klick anhören</button><span class="leise">Der hohe Klick gehört auf die 1.</span></div>
@@ -713,14 +737,15 @@ function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p cl
   <div class="feld fein"><span class="kopf"><span>Bilddauer in diesem Song: etwa <b class="zahl bwert"></b> Sekunden<span class="bart"></span></span><button class="bnull fnull2">Wie alle Songs</button></span><input type="range" class="bregler" min="1.5" max="12" step=".1" aria-label="Bilddauer für ${name}"></div>
   <div class="feld fein"><span class="kopf"><span>Feineinstellung: <b class="zahl fwert"></b></span><button class="fnull">Zurücksetzen</button></span><div class="fz"><button class="frueh">Früher</button><input type="range" class="fregler" min="-10" max="10" step="1" aria-label="Feineinstellung für ${name}"><button class="spaet">Später</button></div></div></div>
   <p class="meldung leise" role="status"></p><button class="vorschlag" style="margin-top:8px"></button>`;
+  const anzahl=n=>{const v=Math.abs(n);return`${v===.5?'einen halben':String(v).replace('.',',')} ${v<=1?'Schlag':'Schläge'} nach ${n<0?'vorn':'hinten'}`};
   const komma=v=>v.toFixed(1).replace('.',',');
   const fText=n=>n?`${Math.abs(Math.round(n*1000/FPS))} ms ${n>0?'später':'früher'}`:'genau auf dem Beat';
   l.frisch=()=>{const teil=l.start!=null||l.stopp!=null;q('.sganz').hidden=!teil;q('.sschluss').hidden=$('#modus').value==='passend';q('.stext').textContent=teil?`Ausschnitt: ${mmss(markeZeit(l,'start'))} bis ${mmss(markeZeit(l,'stopp'))}`:'';q('.bpm').textContent=`${mmss(l.dauer)}, ${Math.round(l.bpm)} BPM`;q('.unsicher').hidden=l.sicher>=.8;q('.takt').value=l.takt;q('.oft').value=l.fest?l.oft:0;q('.laut').disabled=!!l.fest;q('.halb').setAttribute('aria-pressed',!!l.halb);q('.laut').value=l.lautF||1;q('.tempo').value=l.faktor||1;q('.fregler').value=l.fein||0;q('.fwert').textContent=fText(l.fein||0);q('.fnull').hidden=!l.fein;q('.meldung').textContent=l.meldung||'';q('.vorschlag').hidden=!l.vorschlag;if(l.vorschlag)q('.vorschlag').textContent=`Bilddauer ${komma(l.vorschlag)} übernehmen`;
     const pass=$('#modus').value==='passend',fest=!!l.fest,bd=fest?60/l.bpm*zyklus(l)/l.auf.length:pass?(plan?plan.bildSek:0):l.bild||+$('#tempo').value;q('.bregler').value=bd;q('.bregler').disabled=pass||fest;q('.bwert').textContent=komma(bd);q('.bart').textContent=fest?', durch „Wie oft wechseln“ festgelegt':pass?', an die Musik angepasst':l.bild?'':', wie alle Songs';q('.bnull').hidden=pass||fest||!l.bild;
     const k=q('.schlaege');if(k.children.length!==ZAEHL[l.takt].length){k.innerHTML='';ZAEHL[l.takt].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-label',`Bildwechsel auf Schlag ${n}`);b.onclick=()=>{const an=l.auf.includes(n);if(an&&l.auf.length===1){l.meldung='Mindestens ein Schlag muss ausgewählt bleiben.';l.frisch();return}l.auf=(an?l.auf.filter(x=>x!==n):[...l.auf,n]).sort();anpassen(l,false)};k.append(b)})}
     [...k.children].forEach((b,x)=>b.setAttribute('aria-pressed',l.auf.includes(x+1)));
-    {const c=(l.wechsel||[]).find(c=>c.m===l.wahl),w=q('.wahl');w.hidden=!c;if(c){const a=c.auto+c.vers,o=moeglich(l,c);w.querySelector('img').src=c.m.mini;q('.wtext').innerHTML=`Wechsel zu <b>${esc(c.m.name)}</b>: auf ${sagNr(l,a)}`+(c.vers?`, von Hand verschoben (automatisch: ${zaehl(l,c.auto).nr})`:'');q('.wfrueh').disabled=!o.some(j=>j<a);q('.wspaet').disabled=!o.some(j=>j>a);q('.wnull').hidden=!c.vers}
-      const n=(l.wechsel||[]).filter(c=>c.vers).length;q('.wrest').hidden=!n;q('.wzahl').textContent=n===1?'Ein Bildwechsel ist von Hand verschoben.':`${n} Bildwechsel sind von Hand verschoben.`}
+    {const c=(l.wechsel||[]).find(c=>c.m===l.wahl),w=q('.wahl');w.hidden=!c;if(c){const a=c.auto+c.vers,o=moeglich(l,c);w.querySelector('img').src=c.m.mini;q('.wtext').innerHTML=`Wechsel zu <b>${esc(c.m.name)}</b>: auf ${sagNr(l,a)}`+(c.vers?`, einzeln verschoben (sonst auf ${sagNr(l,c.auto)})`:'')+(schubHier(l,c)?`. Ab hier sind alle folgenden um ${anzahl(schubHier(l,c).n)} verschoben`:'')+'.';{const g=moeglichAlle(l,c);q('.afrueh').disabled=!g.some(j=>j<a);q('.aspaet').disabled=!g.some(j=>j>a);q('.anull').hidden=!schubHier(l,c)}q('.wfrueh').disabled=!o.some(j=>j<a);q('.wspaet').disabled=!o.some(j=>j>a);q('.wnull').hidden=!c.vers}
+      const n=(l.wechsel||[]).filter(c=>c.vers).length,g=(l.schub||[]).length;q('.wrest').hidden=!n&&!g;q('.wzahl').textContent=[n?(n===1?'Ein Bildwechsel ist':`${n} Bildwechsel sind`)+' einzeln verschoben.':'',g?`Ab ${g===1?'einer Stelle':g+' Stellen'} sind alle folgenden verschoben.`:''].join(' ')}
     l.malen()};
   l.malen=()=>{maleGanz(l,q('.ganz'));maleLupe(l,q('.lupe'))};l.lupe=()=>maleLupe(l,q('.lupe'));
   const neu=()=>anpassen(l,false),fein=n=>{l.fein=Math.max(-10,Math.min(10,n));neu()};
@@ -736,22 +761,24 @@ function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p cl
   q('.sschluss').onclick=()=>schlussNehmen(l);q('.sganz').onclick=()=>{stopp();l.stopp=null;setzeRand(l,'start',null);l.meldung='Der ganze Song wird wieder verwendet.';l.frisch()};
   {const c=q('.lupe');let x0=null,z0=0;const zeit=e=>lupeAb(l)+(e.clientX-c.getBoundingClientRect().left)/c.clientWidth*LUPE,
       treffer=e=>{const t=zeit(e),nah=(e.pointerType==='mouse'?12:24)/c.clientWidth*LUPE;let b=null,d=nah;for(const w of l.wechsel||[]){const x=Math.abs(schlag(l,w.auto+w.vers)-t);if(x<d){d=x;b=w}}return b};
-    c.onpointerdown=e=>{stopp();c.setPointerCapture(e.pointerId);x0=e.clientX;const w=treffer(e),g=griff(e,c,t=>(t-lupeAb(l))/LUPE*c.clientWidth);if(g&&(g.unten||!w)){l.rand={art:g.art,t:markeZeit(l,g.art),b:l[g.art]}}else if(w){l.zug={c:w,t:schlag(l,w.auto+w.vers),j:w.auto+w.vers,o:moeglich(l,w)};l.wahl=w.m;l.frisch()}else z0=lupeAb(l)};
+    c.onpointerdown=e=>{stopp();c.setPointerCapture(e.pointerId);x0=e.clientX;const w=treffer(e),g=griff(e,c,t=>(t-lupeAb(l))/LUPE*c.clientWidth);if(g&&(g.unten||!w)){l.rand={art:g.art,t:markeZeit(l,g.art),b:l[g.art]}}else if(w){l.zug={c:w,t:schlag(l,w.auto+w.vers),j:w.auto+w.vers,o:null};{const b=c.getBoundingClientRect();l.zug.alle=e.clientY-b.top>b.height/2}l.zug.o=l.zug.alle?moeglichAlle(l,w):moeglich(l,w);l.wahl=w.m;l.frisch()}else z0=lupeAb(l)};
     c.onpointermove=e=>{if(x0==null){c.style.cursor=treffer(e)||griff(e,c,t=>(t-lupeAb(l))/LUPE*c.clientWidth)?'ew-resize':'';return}
       if(l.rand){if(Math.abs(e.clientX-x0)>4){Object.assign(l.rand,rastet(l,l.rand.art,zeit(e),false));l.rand.weg=true;maleLupe(l,c);maleGanz(l,q('.ganz'))}return}
       if(l.zug){const t=zeit(e);let b=l.zug.j,d=1e9;for(const j of l.zug.o){const x=Math.abs(schlag(l,j)-t);if(x<d){d=x;b=j}}if(Math.abs(e.clientX-x0)>6&&b!==l.zug.j){l.zug.j=b;maleLupe(l,c)}}
       else geheZu(l,z0+LUPE*.3-(e.clientX-x0)/c.clientWidth*LUPE)};
-    c.onpointerup=()=>{x0=null;const g=l.rand;l.rand=null;if(g){if(g.weg)setzeRand(l,g.art,g.b);else l.malen();return}const z=l.zug;l.zug=null;if(z&&z.j!==z.c.auto+z.c.vers)setzeWechsel(l,z.c,z.j);else l.malen()};
+    c.onpointerup=()=>{x0=null;const g=l.rand;l.rand=null;if(g){if(g.weg)setzeRand(l,g.art,g.b);else l.malen();return}const z=l.zug;l.zug=null;if(z&&z.j!==z.c.auto+z.c.vers)z.alle?setzeAlle(l,z.c,z.j-z.c.auto-z.c.vers):setzeWechsel(l,z.c,z.j);else l.malen()};
     c.onpointercancel=()=>{x0=null;l.zug=l.rand=null;l.malen()}}
   const gew=()=>(l.wechsel||[]).find(c=>c.m===l.wahl),schieb=r=>{const c=gew();if(!c)return;const a=c.auto+c.vers,o=moeglich(l,c).filter(j=>r<0?j<a:j>a);if(o.length)setzeWechsel(l,c,r<0?o[o.length-1]:o[0])};
   q('.wfrueh').onclick=()=>schieb(-1);q('.wspaet').onclick=()=>schieb(1);q('.wnull').onclick=()=>{const c=gew();if(c)setzeWechsel(l,c,c.auto)};
-  q('.walle').onclick=()=>{for(const c of l.wechsel)c.m.vers=0;l.wahl=null;stopp();neuMalen();planen();l.frisch()};
+  const schiebAlle=r=>{const c=gew();if(!c)return;const a=c.auto+c.vers;if(moeglichAlle(l,c).includes(a+r*.5))setzeAlle(l,c,r*.5)};q('.afrueh').onclick=()=>schiebAlle(-1);q('.aspaet').onclick=()=>schiebAlle(1);q('.anull').onclick=()=>{const c=gew(),e=c&&schubHier(l,c);if(e)setzeAlle(l,c,-e.n)};
+  q('.walle').onclick=()=>{l.schub=[];for(const c of l.wechsel)c.m.vers=0;l.wahl=null;stopp();neuMalen();planen();l.frisch()};
   q('.wspiel').onclick=()=>{const c=gew();if(c)spielen(Math.max(0,c.von/FPS-2))};
-  q('.an-aus').onchange=e=>{l.an=e.target.checked;stopp();neuMalen();planen()};
+  const klappen=()=>{const zu=!l.an&&!l.offen;d.classList.toggle('zu',zu);q('.klapp').hidden=l.an;q('.klapp').textContent=zu?'Aufklappen':'Zuklappen';q('.klapp').setAttribute('aria-expanded',!zu)};q('.klapp').onclick=()=>{l.offen=!l.offen;klappen();l.frisch()};l.box=d;klappen();
+  q('.an-aus').onchange=e=>{l.an=e.target.checked;l.offen=false;klappen();stopp();neuMalen();planen()};
   q('.takt').onchange=e=>{l.takt=+e.target.value;l.auf=standard(l.takt);l.phase%=zyklus(l);neu()};
   q('.oft').onchange=e=>{const v=+e.target.value;l.fest=v>0;l.oft=v||1;l.phase%=zyklus(l);neu()};
   q('.laut').onchange=e=>{l.lautF=+e.target.value;neu()};
-  q('.tempo').onchange=e=>{tempoSetzen(l,+e.target.value);neu()};
+  q('.tempo').onchange=e=>{const k=+e.target.value/(l.faktor||1);(l.schub||[]).forEach(x=>x.n=Math.round(x.n*k*2)/2);l.schub=(l.schub||[]).filter(x=>x.n);tempoSetzen(l,+e.target.value);neu()};
   q('.halb').onclick=()=>{halbSetzen(l,!l.halb);l.sicher=9;neu()};
   q('.dreh').onclick=()=>{l.phase=(l.phase+1)%zyklus(l);l.sicher=9;neu()};
   q('.fregler').oninput=e=>q('.fwert').textContent=fText(+e.target.value);q('.fregler').onchange=e=>fein(+e.target.value);
@@ -760,19 +787,38 @@ function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p cl
   q('.an').onclick=()=>{anpassen(l,true);if(innerWidth<600)$('#vorschau').scrollIntoView({behavior:'smooth',block:'start'})};
   q('.passt').onclick=()=>{l.sicher=9;l.frisch()};q('.hoer').onclick=()=>hoeren(l,q('.hoer'));
   q('.weg').onclick=()=>{q('.frage').hidden=false;q('.nein').focus()};q('.nein').onclick=()=>{q('.frage').hidden=true;q('.weg').focus()};q('.ja').onclick=()=>entfernen(l);
-  if(q('.hoch'))q('.hoch').onclick=()=>{lieder.splice(i-1,0,lieder.splice(i,1)[0]);stopp();neuMalen();liederZeigen();planen()};
+  if(q('.hoch'))q('.hoch').onclick=()=>{const y=d.getBoundingClientRect().top;lieder.splice(i-1,0,lieder.splice(i,1)[0]);stopp();neuMalen();ruhig(liederZeigen);planen();scrollBy(0,l.box.getBoundingClientRect().top-y);l.box.querySelector('.hoch').focus({preventScroll:true})};
   z.append(d);l.frisch()})}
 function listeZeigen(){const z=$('#liste');z.innerHTML='';medien.forEach(m=>{const d=document.createElement('div');d.className='ding'+(m.an?'':' aus');
-  d.innerHTML=`<input type="checkbox" aria-label="${esc(m.name)} verwenden" ${m.an?'checked':''}><button class="bild" aria-label="${esc(m.name)} in der Vorschau zeigen"></button><div class="name">${esc(m.name)}${m.unsicher?`<div class="leise">${esc(m.unsicher)}</div>`:''}</div>
+  d.innerHTML=`<button class="griff" aria-label="${esc(m.name)} verschieben, ziehen oder Pfeiltasten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input type="checkbox" aria-label="${esc(m.name)} verwenden" ${m.an?'checked':''}><button class="bild" aria-label="${esc(m.name)} in der Vorschau zeigen"></button><div class="name">${esc(m.name)}${m.unsicher?`<div class="leise">${esc(m.unsicher)}</div>`:''}</div>
   <input type="datetime-local" step="1" aria-label="Aufnahmezeit"><input type="text" aria-label="Text für das Datum"><div class="reihe">${m.art==='video'?`<label>ab <input type="number" class="ab" min="0" step="1" max="${Math.floor(m.dauer)}"> s</label><label><input type="checkbox" class="st"> stumm</label><span class="leise">von ${mmss(m.dauer)}</span>`:`<button class="stern" aria-pressed="${!!m.stern}" aria-label="${esc(m.name)} als Lieblingsbild länger zeigen">${m.stern?'★ Lieblingsbild':'☆ Länger zeigen'}</button>`}</div>`;
   d.querySelector('.bild').style.backgroundImage=`url(${m.mini})`;const[c,,]=d.querySelectorAll('input');c.onchange=()=>{m.an=c.checked;d.classList.toggle('aus',!m.an);planen()};
   const z1=d.querySelector('[type=datetime-local]'),tx=d.querySelector('[type=text]');z1.value=m.zeit||'';tx.value=m.text;
-  z1.onchange=()=>{if(!z1.value)return;m.zeit=z1.value;m.text=deutsch(m.zeit);m.unsicher='';ordnen();listeZeigen();neuMalen();planen()};tx.oninput=()=>{m.text=tx.value;planen()};
+  z1.onchange=()=>{if(!z1.value)return;m.zeit=z1.value;m.text=deutsch(m.zeit);m.unsicher='';m.hand=false;m.rang=null;ordnen();listeZeigen();neuMalen();planen()};tx.oninput=()=>{m.text=tx.value;planen()};
   d.querySelector('.bild').onclick=()=>{const k=plan&&plan.clips.find(k=>k.m===m);if(!k)return;stopp();$('#pos').value=(k.von+1)/plan.laenge;zeige((k.von+1)/FPS);$('#buehne').scrollIntoView({block:'center'})};
   const sk=d.querySelector('.stern');if(sk)sk.onclick=()=>{m.stern=!m.stern;sk.setAttribute('aria-pressed',m.stern);sk.textContent=m.stern?'★ Lieblingsbild':'☆ Länger zeigen';const lief=!!laeuft,t=stelle();stopp();neuMalen();planen();if(plan&&lief)spielen(Math.min(t,plan.laenge/FPS-.1))};
   if(m.art==='video'){const a=d.querySelector('.ab');a.value=Math.round(start(m,Math.min(m.dauer,+$('#vdauer').value)));a.onchange=()=>{m.ab=Math.max(0,+a.value||0);neuMalen();planen()};const s=d.querySelector('.st');s.checked=!!m.stumm;s.onchange=()=>{m.stumm=s.checked}}
-  z.append(d)})}
-const ordnen=()=>medien.sort((a,b)=>(a.zeit||a.ord||'9').localeCompare(b.zeit||b.ord||'9')||a.name.localeCompare(b.name,'de',{numeric:true}));
+  griffAn(d.querySelector('.griff'),d,m);z.append(d)})}
+const nachZeit=(a,b)=>(a.zeit||a.ord||'9').localeCompare(b.zeit||b.ord||'9')||a.name.localeCompare(b.name,'de',{numeric:true});
+// Nach Datum. Sobald etwas von Hand verschoben ist (hand), gilt die Reihenfolge in rang, neue Bilder kommen an die Stelle ihres Datums
+function ordnen(){if(!medien.some(m=>m.hand)){medien.forEach(m=>m.rang=null);medien.sort(nachZeit)}else{const fest=medien.filter(m=>m.rang!=null).sort((a,b)=>a.rang-b.rang);
+    for(const u of medien.filter(m=>m.rang==null).sort(nachZeit)){const i=fest.findIndex(x=>!x.hand&&nachZeit(x,u)>0);fest.splice(i<0?fest.length:i,0,u)}fest.forEach((m,i)=>m.rang=i);medien=fest}
+  $('#nachdatum').hidden=!medien.some(m=>m.hand)}
+function versetzen(m,ziel){const i=medien.indexOf(m);if(ziel===i||ziel<0||ziel>=medien.length)return false;medien.splice(i,1);medien.splice(ziel,0,m);m.hand=true;medien.forEach((x,k)=>x.rang=k);ordnen();stopp();neuMalen();planen();return true}
+$('#nachdatum button').onclick=()=>{medien.forEach(m=>{m.hand=false;m.rang=null});ordnen();stopp();listeZeigen();neuMalen();planen()};
+function griffAn(g,d,m){let zieh=null;const l=$('#liste'),
+    unten=()=>Math.min(innerHeight,$('#leiste').getBoundingClientRect().top>innerHeight*.4?$('#leiste').getBoundingClientRect().top:innerHeight),
+    lage0=()=>{const b=d.getBoundingClientRect();return{oben:b.top-zieh.v,h:b.height}},
+    enger=()=>{const alt=d.getBoundingClientRect().top;l.classList.add('eng');scrollBy(0,d.getBoundingClientRect().top-alt);zieh.eng=true}, // schmale Zeilen, solange gezogen wird
+    leg=()=>{if(!zieh.eng)enger();const y=zieh.y,b0=lage0();zieh.v=y-b0.oben-b0.h/2;d.style.transform=`translateY(${zieh.v}px)`;let n=null;for(const e of l.children)if(e!==d){const b=e.getBoundingClientRect();if(y<b.top+b.height/2){n=e;break}}
+      if(n!==zieh.n||!zieh.da){l.querySelectorAll('.davor,.danach').forEach(e=>e.classList.remove('davor','danach'));if(n)n.classList.add('davor');else{const e=l.lastElementChild===d?d.previousElementSibling:l.lastElementChild;e?.classList.add('danach')}zieh.n=n;zieh.da=true}},
+    roll=()=>{if(!zieh)return;const y=zieh.y,u=unten(),v=y<130?y-130:y>u-130?y-u+130:0;if(v){scrollBy(0,Math.max(-22,Math.min(22,v*.25)));leg()}zieh.raf=requestAnimationFrame(roll)},
+    ende=ok=>{if(!zieh)return;cancelAnimationFrame(zieh.raf);const n=zieh.n,da=zieh.da,y=zieh.y,auf=()=>{l.classList.remove('eng');if(da)scrollBy(0,d.getBoundingClientRect().top+30-y)};zieh=null;d.style.transform='';d.classList.remove('zieht');l.querySelectorAll('.davor,.danach').forEach(e=>e.classList.remove('davor','danach'));if(!ok||!da){auf();return}
+      const i=medien.indexOf(m);let k=n?[...l.children].indexOf(n):medien.length;if(k>i)k--;if(k!==i){l.insertBefore(d,n);auf();versetzen(m,k)}else auf()};
+  g.onpointerdown=e=>{if(e.button)return;e.preventDefault();g.setPointerCapture(e.pointerId);zieh={y0:e.clientY,y:e.clientY,v:0,n:null,da:false};d.classList.add('zieht')};
+  g.onpointermove=e=>{if(!zieh)return;zieh.y=e.clientY;if(!zieh.da&&Math.abs(e.clientY-zieh.y0)<5)return;if(!zieh.raf)zieh.raf=requestAnimationFrame(roll);leg()};
+  g.onpointerup=()=>ende(true);g.onpointercancel=()=>ende(false);g.oncontextmenu=e=>e.preventDefault();
+  g.onkeydown=e=>{const v=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!v)return;e.preventDefault();const i=medien.indexOf(m);if(versetzen(m,i+v)){l.insertBefore(d,v<0?d.previousElementSibling:d.nextElementSibling.nextElementSibling);g.focus()}}}
 /* ---------- Einstellungen je Projekt ---------- */
 const FELDER=['tempo','vdauer','modus','ton','rand','dat','aufl','ausd','pname'];
 const SPEICHER='diashow:frei';let letzter=null,bereit=false,uhrS=null;
@@ -782,8 +828,8 @@ function tempoSetzen(l,k){const o=l.urbeats||(l.urbeats=l.beats,l.urphase=l.phas
 function halbSetzen(l,an){const p=l.phase;l.grund=l.grund||l.urbeats||l.beats;l.urbpm=l.urbpm||l.bpm;l.urphase=l.urphase??l.phase;l.halb=an;l.urbeats=an?l.grund.slice(0,-1).map((b,i)=>(b+l.grund[i+1])/2):l.grund;tempoSetzen(l,l.faktor||1);l.phase=p%zyklus(l)}
 function zustand(){const da=new Set([...medien,...lieder].map(e=>e.k)),g={};FELDER.forEach(i=>g[i]=$('#'+i).value);g.aus=$('#aus').getAttribute('aria-pressed')==='true';
   const rest=n=>(letzter?.[n]||[]).filter(e=>!da.has(e.k)).slice(0,600);
-  return{version:1,stand:Date.now(),allgemein:g,lieder:[...lieder.map(l=>({k:l.k,an:l.an,takt:l.takt,auf:l.auf,oft:l.oft,fest:!!l.fest,tempo:l.faktor||1,halb:!!l.halb,eins:l.beats[l.phase],fein:l.fein||0,bild:l.bild||null,laut:l.lautF||1,start:l.start??null,ende:l.stopp??null,passt:l.sicher>=9})),...rest('lieder')],
-    medien:[...medien.map(m=>({k:m.k,an:m.an,zeit:m.zeit||null,text:m.text||'',stern:!!m.stern,versatz:m.vers||0,ab:m.ab??null,stumm:!!m.stumm})),...rest('medien')]}}
+  return{version:1,stand:Date.now(),allgemein:g,lieder:[...lieder.map(l=>({k:l.k,an:l.an,takt:l.takt,auf:l.auf,oft:l.oft,fest:!!l.fest,tempo:l.faktor||1,halb:!!l.halb,eins:l.beats[l.phase],fein:l.fein||0,bild:l.bild||null,laut:l.lautF||1,start:l.start??null,ende:l.stopp??null,schub:l.schub||[],passt:l.sicher>=9})),...rest('lieder')],
+    medien:[...medien.map(m=>({k:m.k,an:m.an,zeit:m.zeit||null,text:m.text||'',stern:!!m.stern,rang:m.rang??null,hand:!!m.hand,versatz:m.vers||0,ab:m.ab??null,stumm:!!m.stumm})),...rest('medien')]}}
 function speichernLokal(){if(!bereit||!medien.length&&!lieder.length)return null;const z=zustand();try{localStorage.setItem(SPEICHER,JSON.stringify(z))}catch(e){}return z}
 function speichernJetzt(){clearTimeout(uhrS);if(speichernLokal())$('#gesichert').textContent=`Einstellungen gespeichert um ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}.`}
 function speichernBald(){if(!bereit)return;speichernLokal();clearTimeout(uhrS);uhrS=setTimeout(speichernJetzt,900)}
@@ -798,9 +844,9 @@ function anwenden(z,erst){if(!z)return 0;let n=0;const zahl=(v,a,b,s)=>typeof v=
   for(const l of lieder){const e=lk.get(l.k);if(l.geladen)continue;l.geladen=true;if(!e)continue;n++;l.an=e.an!==false;if(ZAEHL[e.takt])l.takt=e.takt;l.oft=[1,2,4].includes(e.oft)?e.oft:1;l.fest=typeof e.fest==='boolean'?e.fest:l.oft>1;
     const a=(Array.isArray(e.auf)?e.auf:[]).filter(x=>ZAEHL[l.takt].includes(x));l.auf=a.length?a:standard(l.takt);if(e.halb)halbSetzen(l,true);if([.5,2].includes(e.tempo))tempoSetzen(l,e.tempo);
     if(typeof e.eins==='number'){let k=0;l.beats.forEach((b,i)=>{if(Math.abs(b-e.eins)<Math.abs(l.beats[k]-e.eins))k=i});l.phase=k%zyklus(l)}else l.phase%=zyklus(l);
-    l.fein=Math.round(zahl(e.fein,-10,10,0));l.bild=zahl(e.bild,1.5,12,null);l.lautF=[1,.7,.5].includes(e.laut)?e.laut:1;l.start=zahl(e.start,0,l.dauer,null);l.stopp=zahl(e.ende,0,l.dauer,null);if(erlaubt(l).length<2)l.start=l.stopp=null;if(e.passt)l.sicher=9;l.rang=e.i+(erst?0:1e5)}
+    l.fein=Math.round(zahl(e.fein,-10,10,0));l.bild=zahl(e.bild,1.5,12,null);l.lautF=[1,.7,.5].includes(e.laut)?e.laut:1;l.start=zahl(e.start,0,l.dauer,null);l.stopp=zahl(e.ende,0,l.dauer,null);if(erlaubt(l).length<2)l.start=l.stopp=null;l.schub=(Array.isArray(e.schub)?e.schub:[]).filter(x=>x&&zahl(x.b,0,l.dauer,-1)>=0&&zahl(x.n,-64,64,0)).map(x=>({b:x.b,n:Math.round(x.n*2)/2})).filter(x=>x.n);if(e.passt)l.sicher=9;l.rang=e.i+(erst?0:1e5)}
   lieder.sort((a,b)=>(a.rang??1e6)-(b.rang??1e6));
-  for(const m of medien){if(m.geladen)continue;m.geladen=true;const e=mk.get(m.k);if(!e)continue;n++;m.an=e.an!==false;if(e.zeit&&/^\d{4}-\d\d-\d\dT/.test(e.zeit)){m.zeit=e.zeit;m.unsicher=''}m.text=String(e.text??m.text);m.stern=!!e.stern;m.vers=Math.round(zahl(e.versatz,-64,64,0)*2)/2;m.stumm=!!e.stumm;if(typeof e.ab==='number')m.ab=e.ab}
+  for(const m of medien){if(m.geladen)continue;m.geladen=true;const e=mk.get(m.k);if(!e)continue;n++;m.an=e.an!==false;if(e.zeit&&/^\d{4}-\d\d-\d\dT/.test(e.zeit)){m.zeit=e.zeit;m.unsicher=''}m.text=String(e.text??m.text);if(erst&&typeof e.rang==='number'){m.rang=e.rang;m.hand=!!e.hand}m.stern=!!e.stern;m.vers=Math.round(zahl(e.versatz,-64,64,0)*2)/2;m.stumm=!!e.stumm;if(typeof e.ab==='number')m.ab=e.ab}
   return n}
 
 const schon=new Set(),marke=f=>f.name+'|'+f.size;
