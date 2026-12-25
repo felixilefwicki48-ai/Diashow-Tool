@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-mobile-web-app-title" content="Diashow Baukasten">
-<title>Diashow Baukasten</title>
+<meta name="apple-mobile-web-app-title" content="Diashow-Tool">
+<title>Diashow-Tool</title>
 <style>
 :root{--bg:#f4f1ea;--karte:#fffdf8;--text:#24211c;--leise:#6d665b;--linie:#ddd5c7;--eins:#00716f;--drei:#a55410;--marke:#83318c;--warn:#a12d1c;--buehne:#171512}
 @media(prefers-color-scheme:dark){:root{--bg:#1b1916;--karte:#262320;--text:#f0ebe2;--leise:#aaa295;--linie:#3d3933;--eins:#4cc0bb;--drei:#eb9a55;--marke:#dc9ef2;--warn:#ff9180;--buehne:#0c0b0a}}
@@ -58,7 +58,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .ding .name{overflow-wrap:anywhere;font-size:14px}.ding input[type=text],.ding input[type=datetime-local]{width:100%}
 .ding input[type=number]{width:74px}
 @media(max-width:900px){.ding{grid-template-columns:26px 92px minmax(0,1fr)}.ding>*:nth-child(n+4){grid-column:3}}
-.warn{color:var(--warn)}
+.warn{color:var(--warn)}a{color:var(--eins)}
 #leiste{position:sticky;bottom:0;z-index:6;background:var(--karte);border:1px solid var(--linie);border-radius:10px;padding:14px 20px;margin-bottom:16px;box-shadow:0 -4px 18px #0002}
 #leiste input{flex:1 1 200px;min-width:0}
 #bib{width:min(860px,calc(100vw - 24px));height:min(900px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid var(--linie);border-radius:12px;background:var(--karte);color:var(--text);overflow:hidden}#bib[open]{display:flex;flex-direction:column}#bib::backdrop{background:#000a}
@@ -73,15 +73,15 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 </head>
 <body>
 <header>
-<h1>Diashow Baukasten</h1>
-<p class="leise">Aus Bildern, Videos und Musik wird ein Shotcut-Projekt oder ein fertiges Video mit Bildwechseln im Takt. Alle Dateien bleiben auf deinem Gerät.</p>
+<h1>Diashow-Tool</h1>
+<p class="leise">Aus Bildern, Videos und Musik wird ein fertiges Video mit Bildwechseln im Takt. Alle Dateien bleiben auf deinem Gerät.</p>
 </header>
 <main>
 <section>
 <h2>Dateien</h2>
-<div class="reihe"><button class="haupt" id="waehlen">Ordner auswählen</button><button id="weiter" hidden></button><button id="dateien">Dateien hinzufügen</button><button id="songs" hidden>Meine Songs</button><button id="abbrechen" hidden>Laden abbrechen</button><button id="leeren" hidden>Neues Projekt beginnen</button><span id="status" role="status" class="leise">Der Ordner enthält Bilder (JPG, PNG, HEIC), Videos (MP4, MOV) und mindestens eine MP3.</span></div>
-<input type="file" id="ersatz" webkitdirectory multiple hidden><input type="file" id="mehr" multiple hidden>
-<div id="hinweise"></div><details id="entfernt" hidden><summary></summary><div></div></details><p id="gesichert" class="leise" role="status" style="margin:8px 0 0"></p>
+<div class="reihe"><button id="weiter" hidden>Letztes Projekt laden</button><button class="haupt" id="dateien">Bilder und Videos hinzufügen</button><button id="songs">Meine Songs</button><button id="abbrechen" hidden>Laden abbrechen</button><button id="leeren" hidden>Neues Projekt beginnen</button><span id="status" role="status" class="leise"></span></div>
+<input type="file" id="mehr" multiple hidden>
+<div id="hinweise"></div><p id="gesichert" class="leise" role="status" style="margin:8px 0 0"></p>
 </section>
 <div id="rest" hidden>
 <div id="oben">
@@ -105,9 +105,9 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <div id="ende"><button id="aus" aria-pressed="false">Song langsam ausfaden</button><span id="rest-ton" class="leise"></span><label id="ausl" hidden><span class="leise">über die letzten <b id="ausz" class="zahl">8</b> Sekunden</span><input type="range" id="ausd" min="3" max="20" step="1" value="8"></label></div></section>
 </div></div>
 <section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><div class="liste" id="liste"></div></section>
-<div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="speichern">Projekt für Shotcut speichern</button><button id="video">iPad Video-Export</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
+<div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="video">Video exportieren</button><button id="speichern">Shotcut-Datei erstellen</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><div id="zfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="zteilen">Shotcut-Datei sichern</button><a id="zlink">Shotcut-Datei herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
-<p class="leise" id="version">Version 18 vom 25.12.2026</p>
+<p class="leise" id="version">Version 19 vom 25.12.2026</p>
 </main>
 <dialog id="bib" aria-labelledby="btitel"><div class="kopf2"><div class="reihe"><h2 id="btitel">Meine Songs</h2><button id="bverw" aria-pressed="false">Verwalten</button><button id="bzu">Schließen</button></div>
 <input type="search" id="bsuche" placeholder="Suchen, zum Beispiel Strand oder Gitarre" aria-label="Songs suchen" autocomplete="off" autocorrect="off" spellcheck="false"><div id="bstimm" role="group" aria-label="Stimmung"></div></div>
@@ -188,8 +188,7 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
 'use strict';
 const $=q=>document.querySelector(q),FPS=30,AUFL={sd:[1024,576,3e6],hd:[1920,1080,8e6],k2:[2560,1440,16e6],k4:[3840,2160,35e6]};
 let W=1920,H=1080,RATE=8e6;
-const TOUCH=/iPad|iPhone|Android/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-let ordner=null,medien=[],lieder=[],entfernt=[],plan=null,vorhanden=new Set();
+let medien=[],lieder=[],plan=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const pause=()=>new Promise(r=>setTimeout(r));
@@ -199,16 +198,16 @@ let db=null;
 /* Laden laesst sich abbrechen: lade.stop wird zwischen den Schritten geprueft */
 let lade=null,altOffen=false;
 const halt=()=>{if(lade?.stop)throw Object.assign(Error('Abgebrochen'),{halt:true})};
-async function arbeite(art,fn,neue=[]){if(lade)return fn();const job=lade={stop:false,neu:false},vor={medien:[...medien],lieder:[...lieder],entfernt:[...entfernt],schon:new Set(schon)};
-  $('#abbrechen').hidden=false;$('#abbrechen').disabled=false;$('#leeren').hidden=false;$('#waehlen').disabled=$('#dateien').disabled=true;$('#weiter').hidden=true;
+async function arbeite(art,fn,neue=[]){if(lade)return fn();const job=lade={stop:false,neu:false},vor={medien:[...medien],lieder:[...lieder],schon:new Set(schon)};
+  $('#abbrechen').hidden=false;$('#abbrechen').disabled=false;$('#leeren').hidden=false;$('#dateien').disabled=true;$('#weiter').hidden=true;
   try{await fn();halt()}catch(e){if(!e.halt)throw e;
     if(job.neu){lade=null;await neuBeginnen()}
-    else if(art==='alt'){leeren();ordner=null;altOffen=TOUCH;await weiterZeigen();$('#status').textContent=TOUCH?'Laden abgebrochen. Dein letztes Projekt ist noch da. Fügst du jetzt neue Dateien hinzu, beginnt ein neues Projekt und ersetzt es.':'Laden abgebrochen. Wähle einen Ordner oder füge Dateien hinzu.'}
+    else if(art==='alt'){leeren();altOffen=true;await weiterZeigen();$('#status').textContent='Laden abgebrochen. Dein letztes Projekt ist noch da. Fügst du jetzt neue Dateien hinzu, beginnt ein neues Projekt und ersetzt es.'}
     else{for(const m of medien)if(!vor.medien.includes(m)){URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)}
-      if(TOUCH)for(const f of neue)await kopieWeg(f);medien=vor.medien;lieder=vor.lieder;entfernt=vor.entfernt;schon.clear();vor.schon.forEach(k=>schon.add(k));const da=medien.length||lieder.length;
+      for(const f of neue)await kopieWeg(f);medien=vor.medien;lieder=vor.lieder;schon.clear();vor.schon.forEach(k=>schon.add(k));const da=medien.length||lieder.length;
       if(da){bereit=true;if(medien.length&&lieder.length){$('#rest').hidden=false;liederZeigen();listeZeigen();neuMalen();planen()}}
       $('#status').textContent=da?'Abgebrochen. Die neuen Dateien wurden nicht übernommen, dein Projekt ist unverändert.':'Laden abgebrochen. Füge Dateien hinzu, um zu beginnen.'}}
-  finally{lade=null;$('#abbrechen').hidden=true;$('#waehlen').disabled=$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length&&!altOffen;bMalen()}}
+  finally{lade=null;$('#abbrechen').hidden=true;$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length&&!altOffen;bMalen()}}
 const dbAuf=()=>db||(db=new Promise((ok,nein)=>{const q=indexedDB.open('diashow',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>ok(q.result);q.onerror=()=>nein(q.error);q.onblocked=()=>nein(Error('blockiert'))}));
 const dbTu=async(art,f)=>{const d=await dbAuf();return new Promise((ok,nein)=>{const t=d.transaction('d',art),q=f(t.objectStore('d'));t.oncomplete=()=>ok(q.result);t.onabort=t.onerror=()=>nein(t.error||Error('Speicher voll'))})};
 const dbLeer=()=>dbTu('readwrite',o=>o.clear()).catch(()=>{});
@@ -297,7 +296,7 @@ function holVideo(url){const v=document.createElement('video');v.muted=true;v.pl
 const springe=(v,z)=>new Promise(ok=>{const t=setTimeout(ok,3000);v.addEventListener('seeked',()=>{clearTimeout(t);ok()},{once:true});v.currentTime=z});
 
 /* ---------- HEIC und andere Formate in JPG umwandeln ---------- */
-const FREMD=/\.(heic|heif|hif|avif|webp|bmp|gif)$/i,ZIEL='umgewandelt';
+const FREMD=/\.(heic|heif|hif|avif|webp|bmp|gif)$/i;
 function arbeiter(){ // laeuft im Hintergrund, damit die Seite bedienbar bleibt
   let lib;
   const tiff=u=>{for(let i=0;i+10<u.length;i++)if(u[i]===69&&u[i+1]===120&&u[i+2]===105&&u[i+3]===102&&u[i+4]===0&&u[i+5]===0&&((u[i+6]===77&&u[i+7]===77&&u[i+9]===42)||(u[i+6]===73&&u[i+7]===73&&u[i+8]===42)))return i+6;return-1};
@@ -320,19 +319,17 @@ async function umwandeln(dateien,hin,melde){
   let fremd=dateien.filter(f=>FREMD.test(f.name));if(!fremd.length)return[];
   const doppelt=fremd.filter(f=>/\.(heic|heif|hif)$/i.test(f.name)&&jpg.has(basis(f.name)));if(doppelt.length){hin.push({text:doppelt.length===1?'Ein HEIC-Bild ausgelassen, weil es schon als JPG mit gleichem Namen da ist.':`${doppelt.length} HEIC-Bilder ausgelassen, weil es sie schon als JPG mit gleichem Namen gibt.`});fremd=fremd.filter(f=>!doppelt.includes(f))}
   if(!fremd.length)return[];
-  const ziel=ordner&&await ordner.getDirectoryHandle(ZIEL,{create:true}),fertig=[],offen=[],namen=new Set();
+  const fertig=[],offen=[],namen=new Set();
   for(const f of fremd){let n=f.name.replace(/\.[^.]+$/,'')+'.jpg';if(namen.has(n.toLowerCase()))n=f.name+'.jpg';namen.add(n.toLowerCase());
-    let alt=null;if(ziel)try{alt=await(await ziel.getFileHandle(n)).getFile()}catch(e){}
-    if(alt&&alt.size>0&&alt.lastModified>=f.lastModified)fertig.push({f:alt,pfad:ZIEL+'/'+n,von:f});else offen.push({f,n})}
+    offen.push({f,n})}
   if(offen.length){const heicNoetig=offen.some(o=>/\.(heic|heif|hif)$/i.test(o.f.name)),url=URL.createObjectURL(new Blob([heicNoetig?$('#heiflib').textContent:'','\n('+arbeiter+')()'],{type:'text/javascript'}));
     let i=0,ok=0;const job=lade;melde(0,offen.length);const lauf=async()=>{let w=new Worker(url);while(i<offen.length&&!job?.stop){const nr=i++,o=offen[nr];
-        const a=await new Promise(r=>{const t=setTimeout(()=>r({fehler:'Zeitüberschreitung'}),120000);w.onmessage=e=>{clearTimeout(t);r(e.data)};w.onerror=e=>{clearTimeout(t);r({fehler:e.message||'Umwandlung abgebrochen'})};w.postMessage({f:o.f,nr,max:ziel?0:3840,heic:/\.(heic|heif|hif)$/i.test(o.f.name)})});
+        const a=await new Promise(r=>{const t=setTimeout(()=>r({fehler:'Zeitüberschreitung'}),120000);w.onmessage=e=>{clearTimeout(t);r(e.data)};w.onerror=e=>{clearTimeout(t);r({fehler:e.message||'Umwandlung abgebrochen'})};w.postMessage({f:o.f,nr,max:3840,heic:/\.(heic|heif|hif)$/i.test(o.f.name)})});
         if(a.fehler){hin.push({text:`${o.f.name}: Umwandlung nicht möglich (${a.fehler}).`,warn:1});w.terminate();w=new Worker(url)}
-        else if(!ziel){fertig.push({f:new File([a.j],o.n,{type:'image/jpeg'}),pfad:o.n,von:o.f,nur:true});ok++}
-        else try{const h=await ziel.getFileHandle(o.n,{create:true}),s=await h.createWritable();await s.write(a.j);await s.close();fertig.push({f:await h.getFile(),pfad:ZIEL+'/'+o.n,von:o.f});ok++}catch(e){hin.push({text:`${o.n}: Speichern nicht möglich (${e.message}).`,warn:1})}
+        else{fertig.push({f:new File([a.j],o.n,{type:'image/jpeg'}),pfad:o.n,von:o.f});ok++}
         melde(Math.min(i,offen.length),offen.length)}w.terminate()};
-    await Promise.all(Array.from({length:Math.min(offen.length,TOUCH?1:4,Math.max(1,(navigator.hardwareConcurrency||4)-1))},lauf));URL.revokeObjectURL(url);
-    if(ok)hin.push({text:`${ok} ${ok===1?'Bild':'Bilder'} in JPG umgewandelt. `+(ziel?`Die Kopien liegen im Unterordner „${ZIEL}“, deine Originale sind unverändert.`:'Das gilt nur für den Video-Export. Für Shotcut wähle den ganzen Ordner in Edge oder Chrome aus.')})}
+    await Promise.all([lauf()]);URL.revokeObjectURL(url);
+    if(ok)hin.push({text:`${ok} ${ok===1?'Bild':'Bilder'} in JPG umgewandelt. Deine Originale sind unverändert.`})}
   return fertig}
 
 /* ---------- Musikanalyse ---------- */
@@ -476,10 +473,10 @@ function planen(){
   if(!p){schnitteMerken();$('#bilanz').textContent='Es fehlt noch Musik oder mindestens ein Bild.';return}
   const nb=p.clips.filter(c=>c.m.art==='bild').length,nv=p.clips.length-nb;
   $('#bilanz').innerHTML=`<b class="zahl">${mmss(p.laenge/FPS)}</b> Minuten, ${nb} ${nb===1?'Bild':'Bilder'}, ${nv} ${nv===1?'Video':'Videos'}, ${p.stuecke.length} ${p.stuecke.length===1?'Song':'Songs'}`;
-  {const zu=nb>50&&TOUCH;$('#vhinweis').textContent=zu?`Du hast ${nb} Bilder ausgewählt. Auf dem iPad empfehle ich höchstens 50, sonst kann der Speicher knapp werden.`:TOUCH?'Lass die App während des Exports im Vordergrund. Bis etwa 50 Bilder pro Video sind sinnvoll.':'Der iPad Video-Export erstellt ein fertiges MP4. Bilder lassen sich darin nicht mehr einzeln verschieben.';$('#vhinweis').className=zu?'warn':'leise'}
+  {const zu=nb>50;$('#vhinweis').textContent=zu?`Du hast ${nb} Bilder ausgewählt. Ich empfehle höchstens 50, sonst kann der Speicher knapp werden.`:'Lass die App während des Exports im Vordergrund. Bis etwa 50 Bilder pro Video sind sinnvoll.';$('#vhinweis').className=zu?'warn':'leise'}
   $('#video').disabled=!!baut;if(!baut)videoWeg();
   {const l=p.stuecke[p.stuecke.length-1],r=songEnde(l.l)-(l.ab+l.bis-l.von)/FPS;$('#rest-ton').textContent=r>5?`Der letzte Song wäre noch ${mmss(r)} Minuten länger und wird am Ende ausgeblendet.`:'Der letzte Song passt gut zur Länge.'}
-  if(TOUCH&&(W>1920)&&!($('#vhinweis').className==='warn')){$('#vhinweis').textContent=`${W>3000?'4K':'2K'} braucht auf dem iPad viel Speicher und Zeit. Wenn der Export abbricht, nimm HD.`;$('#vhinweis').className='warn'}
+  if(W>1920&&!($('#vhinweis').className==='warn')){$('#vhinweis').textContent=`${W>3000?'4K':'2K'} braucht auf dem iPad viel Speicher und Zeit. Wenn der Export abbricht, nimm HD.`;$('#vhinweis').className='warn'}
   $('#knapp').textContent=p.wieder?'Die Musik reicht nicht. Sie beginnt am Ende von vorn. Füge Songs hinzu oder verkürze die Bilddauer.':'';
   schnitteMerken();if(!laeuft)zeige(+$('#pos').value*p.laenge/FPS)}
 
@@ -488,7 +485,7 @@ const ausSek=i=>{const s=plan.stuecke[i],n=(s.bis-s.von)/FPS;return i===plan.stu
 
 /* ---------- Shotcut-Projekt ---------- */
 const tc=n=>{const s=n/FPS;return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+(s%60).toFixed(3).padStart(6,'0')};
-function projekt(){
+function projekt(N){
   const P=(k,v)=>`<property name="${k}">${esc(v)}</property>\n`,ton=+$('#ton').value,rand=$('#rand').value==='1',ort=$('#dat').value,mitDatum=ort!=='0',E=plan.laenge;
   const filt=(sv,na,a,b,o)=>`<filter in="${tc(a)}" out="${tc(b)}">\n`+P('mlt_service',sv)+P('shotcut:filter',na)+o.map(x=>P(...x)).join('')+'</filter>\n';
   const blende=(a,b,fi,fo,sv,na,lo,hi)=>{const n=b-a,al=sv==='brightness'?[['alpha',1]]:[];return(fi?filt(sv,'fadeIn'+na,a,b,[['level',`${tc(0)}=${lo};${tc(fi-1)}=${hi}`],['shotcut:animIn',tc(fi)],...al]):'')+(fo?filt(sv,'fadeOut'+na,a,b,[['level',`${tc(n-fo+1)}=${hi};${tc(n)}=${lo}`],['shotcut:animOut',tc(fo)],...al]):'')};
@@ -497,12 +494,12 @@ function projekt(){
     return filt('pillar_echo','blur_pad',a,b,[['rect',`${p((W-ww)/2/W*100)} ${p((H-hh)/2/H*100)} ${p(ww/W*100)} ${p(hh/H*100)} 1`],['blur',10]])};
   let pr='',v='';
   plan.clips.forEach((c,i)=>{const n=c.bis-c.von,m=c.m,letzt=i===plan.clips.length-1;
-    if(m.art==='bild'){const L=FPS*600;pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',m.name)+P('ttl',1)+P('aspect_ratio',1)+P('mlt_service','qimage')+P('seekable',1)+P('shotcut:caption',m.name)+unscharf(m,0,n-1)+datum(0,n-1,m.text)+blende(0,n-1,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';v+=`<entry producer="clip${i}" in="${tc(0)}" out="${tc(n-1)}"/>\n`}
+    if(m.art==='bild'){const L=FPS*600;pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',N(m))+P('ttl',1)+P('aspect_ratio',1)+P('mlt_service','qimage')+P('seekable',1)+P('shotcut:caption',N(m))+unscharf(m,0,n-1)+datum(0,n-1,m.text)+blende(0,n-1,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';v+=`<entry producer="clip${i}" in="${tc(0)}" out="${tc(n-1)}"/>\n`}
     else{const L=Math.floor(m.dauer*FPS)-1,a=Math.max(0,Math.min(Math.round(start(m,n/FPS)*FPS),L-n)),b=Math.min(a+n-1,L-1),g=m.stumm?-70:ton;
-      pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',m.name)+P('mlt_service','avformat')+P('seekable',1)+P('shotcut:skipConvert',1)+P('shotcut:caption',m.name)+unscharf(m,a,b)+datum(a,b,m.text)+filt('volume','audioGain',a,b,[['window',75],['max_gain','20dB'],['level',g]])+blende(a,b,10,letzt?30:10,'volume','Volume',-60,0)+blende(a,b,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';
+      pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',N(m))+P('mlt_service','avformat')+P('seekable',1)+P('shotcut:skipConvert',1)+P('shotcut:caption',N(m))+unscharf(m,a,b)+datum(a,b,m.text)+filt('volume','audioGain',a,b,[['window',75],['max_gain','20dB'],['level',g]])+blende(a,b,10,letzt?30:10,'volume','Volume',-60,0)+blende(a,b,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';
       v+=`<entry producer="clip${i}" in="${tc(a)}" out="${tc(b)}"/>\n`}});
   let mu='';plan.stuecke.forEach((s,i)=>{const L=Math.floor(s.l.dauer*FPS)-1,n=s.bis-s.von,a=s.ab,b=Math.min(a+n-1,L-1);
-    pr+=`<producer id="musik${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',s.l.name)+P('mlt_service','avformat')+P('seekable',1)+P('video_index',-1)+P('shotcut:caption',s.l.name)+blende(a,b,i?4:s.l.start!=null?2:0,0,'volume','Volume',-60,0)+(()=>{const m=b-a,o=Math.round(ausSek(i)*FPS),p=(q,v)=>`${tc(Math.round(m-o*(1-q)))}=${v}`;return filt('volume','fadeOutVolume',a,b,[['level',o>60?[p(0,0),p(.5,-6),p(.75,-12),p(.9,-20),p(1,-60)].join(';'):[p(0,0),p(1,-60)].join(';')],['shotcut:animOut',tc(o)]])})()+'</producer>\n';
+    pr+=`<producer id="musik${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',N(s.l))+P('mlt_service','avformat')+P('seekable',1)+P('video_index',-1)+P('shotcut:caption',N(s.l))+blende(a,b,i?4:s.l.start!=null?2:0,0,'volume','Volume',-60,0)+(()=>{const m=b-a,o=Math.round(ausSek(i)*FPS),p=(q,v)=>`${tc(Math.round(m-o*(1-q)))}=${v}`;return filt('volume','fadeOutVolume',a,b,[['level',o>60?[p(0,0),p(.5,-6),p(.75,-12),p(.9,-20),p(1,-60)].join(';'):[p(0,0),p(1,-60)].join(';')],['shotcut:animOut',tc(o)]])})()+'</producer>\n';
     mu+=`<entry producer="musik${i}" in="${tc(a)}" out="${tc(b)}"/>\n`+(b-a+1<n?`<blank length="${tc(n-(b-a+1))}"/>\n`:'')});
   let mk='',j=0;for(const s of plan.stuecke){for(let i=0;i<=s.l.beats.length-1;i+=.5){if(!darf(s.l,i)&&!plan.clips.some(c=>c.vers&&c.stueck===s&&c.auto+c.vers===i))continue;const f=Math.round(schlag(s.l,i)*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const nr=nrVon(s.l,i)+(i%1?'+':''),eins=nr==='1';
     mk+=`<properties name="${j++}">\n`+P('text',nr)+P('start',tc(f))+P('end',tc(f))+P('color',eins?'#008080':'#A05A00')+'</properties>\n'}}
@@ -586,7 +583,7 @@ async function hoeren(l,kn,ohne){const war=kn.textContent==='Anhalten';stopp();i
 
 /* ---------- Fertiges Video ---------- */
 let baut=null,fertigVideo=null;
-function videoWeg(){if(fertigVideo?.url)URL.revokeObjectURL(fertigVideo.url);fertigVideo=null;$('#vfertig').hidden=true}
+function videoWeg(){paketWeg();if(fertigVideo?.url)URL.revokeObjectURL(fertigVideo.url);fertigVideo=null;$('#vfertig').hidden=true}
 function weich(q){ // stark unscharfer Hintergrund ohne ctx.filter (fehlt in Safari)
   const w=96,h=54,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(q,0,0,w,h);const im=x.getImageData(0,0,w,h);let a=Float32Array.from(im.data);
   const zug=(n,m,ds,dl,R)=>{const b=new Float32Array(a.length);for(let l=0;l<m;l++)for(let k=0;k<3;k++){let s=0;const p=i=>a[(l*dl+Math.max(0,Math.min(n-1,i))*ds)*4+k];for(let i=-R;i<=R;i++)s+=p(i);for(let i=0;i<n;i++){b[(l*dl+i*ds)*4+k]=s/(2*R+1);s+=p(i+R+1)-p(i-R)}}a=b};
@@ -614,9 +611,8 @@ async function videoBauen(lauf,melde){
   const MB=window.Mediabunny,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{alpha:false}),bs=document.createElement('canvas');bs.width=W;bs.height=H;const bx=bs.getContext('2d',{alpha:false});
   let vc=null;for(const k of['avc','hevc'])if(!vc&&await MB.canEncodeVideo(k,{width:W,height:H,bitrate:RATE}))vc=k;if(!vc)throw Error(`Dieses Gerät kann kein Video mit ${W} × ${H} erstellen. Wähle eine kleinere Auflösung`);
   const aac=await MB.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,bitrate:192000}),end=aac?'.mp4':'.mov';
-  let ziel,datei=null,name=rohname()+'-Video'+end;
-  if(ordner){for(let i=2;vorhanden.has(name);i++)name=`${rohname()}-Video-${i}${end}`;datei=await ordner.getFileHandle(name,{create:true});ziel=new MB.StreamTarget(await datei.createWritable(),{chunked:true})}else ziel=new MB.BufferTarget();
-  const fmt={fastStart:datei?false:'in-memory'},out=new MB.Output({format:aac?new MB.Mp4OutputFormat(fmt):new MB.MovOutputFormat(fmt),target:ziel});
+  const name=rohname()+'-Video'+end,ziel=new MB.BufferTarget();
+  const fmt={fastStart:'in-memory'},out=new MB.Output({format:aac?new MB.Mp4OutputFormat(fmt):new MB.MovOutputFormat(fmt),target:ziel});
   const vq=new MB.CanvasSource(cv,{codec:vc,bitrate:RATE,keyFrameInterval:2}),aq=new MB.AudioBufferSource(aac?{codec:'aac',bitrate:192000}:{codec:'pcm-s16'});out.addVideoTrack(vq,{frameRate:FPS});out.addAudioTrack(aq);
   const stop=()=>{if(lauf.stop)throw Error('ABBRUCH')},N=plan.laenge,cache=new Map();let tonBis=0,zuletzt=0;
   const bild=async(n,erst)=>{const an=plan.clips[0].von,h=Math.min(1,an?(n<an?0:1):n/15,(N-1-n)/45);if(h<1){x.fillStyle=`rgba(0,0,0,${1-Math.max(0,h)})`;x.fillRect(0,0,W,H)}
@@ -639,13 +635,11 @@ async function videoBauen(lauf,melde){
           while(i<n){await bild(c.von+i,false);i++}
         }finally{e.dispose?.()}}}
     melde(1);await out.finalize()}
-  catch(e){await out.cancel().catch(()=>{});if(datei)await ordner.removeEntry?.(name).catch(()=>{});throw e}
-  if(datei){vorhanden.add(name);return{name,groesse:(await datei.getFile()).size}}
+  catch(e){await out.cancel().catch(()=>{});throw e}
   const typ=aac?'video/mp4':'video/quicktime',f=new File([ziel.buffer],name,{type:typ});return{name,datei:f,url:URL.createObjectURL(f),groesse:f.size}}
 $('#video').onclick=async()=>{stopp();videoWeg();const lauf=baut={},aus=$('#fertig'),sperre=[...document.querySelectorAll('main button,main input,main select')].filter(e=>e.id!=='vstopp'&&!e.disabled);sperre.forEach(e=>e.disabled=true);$('#vlauf').hidden=false;aus.className='';aus.textContent='';let wach=null;try{wach=await navigator.wakeLock?.request('screen')}catch(e){}
   const t0=performance.now(),melde=p=>{$('#vbalken').value=p;const r=p>.04?(performance.now()-t0)/p*(1-p)/1000:0;$('#vtext').textContent=p>=1?'Schließe Datei ab':`${Math.round(p*100)} %`+(r?`, noch etwa ${r>90?Math.round(r/60)+' min':Math.max(1,Math.round(r))+' s'}`:'')};melde(0);
-  try{const v=await videoBauen(lauf,melde),kl=lauf.klein?` Nur in kleiner Qualität enthalten, weil das Original nicht mehr lesbar war: ${lauf.klein.join(', ')}.`:'',mb=Math.round(v.groesse/1e6);if(v.datei){fertigVideo=v;$('#vfertig').hidden=false;$('#vlink').href=v.url;$('#vlink').download=v.name;$('#teilen').hidden=!navigator.canShare?.({files:[v.datei]});aus.textContent=`Dein Video ist fertig (${mb} MB).`+kl+($('#teilen').hidden?'':' Tippe auf „Video sichern“ und wähle „Video sichern“ oder „In Dateien sichern“.')}
-    else aus.textContent=`„${v.name}“ liegt im Ordner (${mb} MB).`+kl}
+  try{const v=await videoBauen(lauf,melde),kl=lauf.klein?` Nur in kleiner Qualität enthalten, weil das Original nicht mehr lesbar war: ${lauf.klein.join(', ')}.`:'',mb=Math.round(v.groesse/1e6);fertigVideo=v;$('#vfertig').hidden=false;$('#vlink').href=v.url;$('#vlink').download=v.name;$('#teilen').hidden=!navigator.canShare?.({files:[v.datei]});aus.textContent=`Dein Video ist fertig (${mb} MB).`+kl+($('#teilen').hidden?'':' Tippe auf „Video sichern“ und wähle „Video sichern“ oder „In Dateien sichern“.')}
   catch(e){aus.className=e.message==='ABBRUCH'?'':'warn';aus.textContent=e.message==='ABBRUCH'?'Export abgebrochen.':'Der Video-Export hat nicht geklappt: '+e.message+'.'}
   finally{baut=null;wach?.release?.().catch(()=>{});$('#vlauf').hidden=true;sperre.forEach(e=>e.disabled=false)}};
 $('#vstopp').onclick=()=>{if(baut)baut.stop=true};
@@ -694,15 +688,12 @@ function moeglich(l,c){const o=[];for(let j=0;j<=l.beats.length-1;j+=.5)if(nrVon
 function setzeWechsel(l,c,j){const lief=!!laeuft,t=stelle();c.m.vers=j-c.auto;l.wahl=c.m;stopp();neuMalen();planen();l.frisch?.();if(lief)spielen(Math.min(t,plan.laenge/FPS-.1))}
 
 /* ---------- Oberflaeche ---------- */
-function entferntZeigen(){const d=$('#entfernt'),da=!$('#rest').hidden;d.hidden=!entfernt.length;if(da)$('#lieder').after(d);else $('#hinweise').after(d);
-  d.querySelector('summary').textContent=entfernt.length===1?'Ein Song entfernt':`${entfernt.length} Songs entfernt`;const k=d.querySelector('div');k.innerHTML='';
-  for(const e of entfernt){const z=document.createElement('div');z.className='reihe';z.innerHTML=`<span>${esc(e.name)}</span><button>Wieder hinzufügen</button>`;z.querySelector('button').onclick=()=>{if($('#dateien').disabled)return;entfernt=entfernt.filter(x=>x!==e);schon.delete(e.k);entferntZeigen();laden([e.datei],true).then(()=>{if(!lieder.some(l=>l.k===e.k)&&medien.length+lieder.length){entfernt.push(e);entferntZeigen()}})};k.append(z)}}
 // Song aus dem Projekt nehmen. Die Datei selbst bleibt unberuehrt, die Einstellungen werden gemerkt
 function entfernen(l){stopp();const e={...zustand().lieder.find(x=>x.k===l.k),weg:true};letzter={medien:[],...letzter,lieder:[e,...(letzter?.lieder||[]).filter(x=>x.k!==l.k)]};lieder=lieder.filter(x=>x!==l);
-  if(TOUCH){schon.delete(l.k);kopieWeg(l.datei)}else entfernt.push({k:l.k,name:l.name,datei:l.datei});
+  schon.delete(l.k);kopieWeg(l.datei);
   neuMalen();liederZeigen();planen()}
 async function kopieWeg(f){try{const alt=await dbTu('readonly',o=>o.get('projekt'))||[],i=alt.findIndex(e=>f.name.startsWith(e.name)&&e.zeit===f.lastModified);if(i<0)return;const[e]=alt.splice(i,1);await dbTu('readwrite',o=>{e.keys.forEach(k=>o.delete(k));return o.put(alt,'projekt')})}catch(e){}}
-function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p class="warn">Kein Song mehr im Projekt. Füge oben unter „Dateien“ einen hinzu.</p>';entferntZeigen();lieder.forEach((l,i)=>{const d=document.createElement('div');d.className='lied';const q=x=>d.querySelector(x),name=esc(l.name);
+function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p class="warn">Kein Song mehr im Projekt. Füge oben unter „Meine Songs“ einen hinzu.</p>';lieder.forEach((l,i)=>{const d=document.createElement('div');d.className='lied';const q=x=>d.querySelector(x),name=esc(l.name);
   const opt=t=>`<option value="${t}">${t===2?'2/2':t+'/4'}${l.erkannt===t?' (erkannt)':''}</option>`;
   d.innerHTML=`<div class="reihe"><label><input type="checkbox" class="an-aus" ${l.an?'checked':''}> <b>${name}</b></label><span class="leise zahl bpm"></span>${lieder.length>1?`<button class="hoch" ${i?'':'disabled'} aria-label="${name} nach oben">Nach oben</button>`:''}<button class="weg" aria-label="${name} entfernen">Entfernen</button></div><div class="reihe frage" role="alertdialog" aria-label="Song entfernen" hidden><span>„${name}“ entfernen: wirklich sicher? Deine Musikdatei bleibt erhalten.</span><button class="ja">Ja, entfernen</button><button class="nein">Abbrechen</button></div><canvas class="ganz" aria-label="Ganzer Song mit allen Bildwechseln"></canvas><canvas class="lupe" aria-label="Ausschnitt von 8 Sekunden mit Schlägen und Bildwechseln"></canvas>
   <p class="leise legende">Oben der ganze Song, unten 8 Sekunden vergrößert. Breite Linie: Bildwechsel. Schmale Linie: möglicher Wechsel. Zahlen: Zählzeiten. Zieh eine breite Linie nach links oder rechts, um nur diesen einen Bildwechsel zu verschieben, auch auf das „und“ zwischen zwei Schlägen (Beispiel: 1+). Zieh „Start“ und „Ende“, um nur einen Teil des Songs zu nehmen. Die weiße Linie ist die aktuelle Stelle, tippe oben, um sie zu versetzen.</p>
@@ -781,8 +772,8 @@ function listeZeigen(){const z=$('#liste');z.innerHTML='';medien.forEach(m=>{con
   z.append(d)})}
 const ordnen=()=>medien.sort((a,b)=>(a.zeit||a.ord||'9').localeCompare(b.zeit||b.ord||'9')||a.name.localeCompare(b.name,'de',{numeric:true}));
 /* ---------- Einstellungen je Projekt ---------- */
-const JSONNAME='Diashow-Einstellungen.json',FELDER=['tempo','vdauer','modus','ton','rand','dat','aufl','ausd','pname'];
-let ort={key:'frei'},letzter=null,bereit=false,uhrS=null,uhrO=null;
+const FELDER=['tempo','vdauer','modus','ton','rand','dat','aufl','ausd','pname'];
+const SPEICHER='diashow:frei';let letzter=null,bereit=false,uhrS=null;
 function tempoSetzen(l,k){const o=l.urbeats||(l.urbeats=l.beats,l.urphase=l.phase,l.urbpm=l.bpm,l.beats);l.faktor=k;l.bpm=l.urbpm*k;
   l.beats=k===2?o.flatMap((b,i)=>i+1<o.length?[b,(b+o[i+1])/2]:[b]):k===.5?o.filter((_,i)=>i%2===l.urphase%2):o;l.phase=(k===2?l.urphase*2:k===.5?0:l.urphase)%zyklus(l)}
 // Schlaege auf die Mitte dazwischen legen (Beat auf dem Offbeat)
@@ -791,14 +782,12 @@ function zustand(){const da=new Set([...medien,...lieder].map(e=>e.k)),g={};FELD
   const rest=n=>(letzter?.[n]||[]).filter(e=>!da.has(e.k)).slice(0,600);
   return{version:1,stand:Date.now(),allgemein:g,lieder:[...lieder.map(l=>({k:l.k,an:l.an,takt:l.takt,auf:l.auf,oft:l.oft,fest:!!l.fest,tempo:l.faktor||1,halb:!!l.halb,eins:l.beats[l.phase],fein:l.fein||0,bild:l.bild||null,laut:l.lautF||1,start:l.start??null,ende:l.stopp??null,passt:l.sicher>=9})),...rest('lieder')],
     medien:[...medien.map(m=>({k:m.k,an:m.an,zeit:m.zeit||null,text:m.text||'',stern:!!m.stern,versatz:m.vers||0,ab:m.ab??null,stumm:!!m.stumm})),...rest('medien')]}}
-function speichernLokal(){if(!bereit||!medien.length&&!lieder.length)return null;const z=zustand();try{localStorage.setItem('diashow:'+ort.key,JSON.stringify(z))}catch(e){}return z}
-async function speichernJetzt(){clearTimeout(uhrS);clearTimeout(uhrO);const z=speichernLokal();if(!z)return;let ok=true;if(ort.h)try{const w=await(await ort.h.getFileHandle(JSONNAME,{create:true})).createWritable();await w.write(JSON.stringify(z,null,1));await w.close()}catch(e){ok=false}
-  $('#gesichert').textContent=`Einstellungen gespeichert um ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}${ort.h&&ok?' im Projektordner':''}.`}
+function speichernLokal(){if(!bereit||!medien.length&&!lieder.length)return null;const z=zustand();try{localStorage.setItem(SPEICHER,JSON.stringify(z))}catch(e){}return z}
+function speichernJetzt(){clearTimeout(uhrS);if(speichernLokal())$('#gesichert').textContent=`Einstellungen gespeichert um ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}.`}
 function speichernBald(){if(!bereit)return;speichernLokal();clearTimeout(uhrS);uhrS=setTimeout(speichernJetzt,900)}
 ['input','change','click'].forEach(n=>document.addEventListener(n,()=>setTimeout(speichernBald,0)));
 addEventListener('pagehide',speichernLokal);document.addEventListener('visibilitychange',()=>{if(document.hidden)speichernLokal()});
-async function gespeichert(){let a=null,b=null;try{a=JSON.parse(localStorage.getItem('diashow:'+ort.key))}catch(e){}if(ort.h)try{b=JSON.parse(await(await(await ort.h.getFileHandle(JSONNAME)).getFile()).text())}catch(e){}
-  const gut=z=>z&&z.version===1&&Array.isArray(z.lieder)&&Array.isArray(z.medien)?z:null;a=gut(a);b=gut(b);return a&&b?(a.stand>b.stand?a:b):a||b}
+function gespeichert(){try{const z=JSON.parse(localStorage.getItem(SPEICHER));return z&&z.version===1&&Array.isArray(z.lieder)&&Array.isArray(z.medien)?z:null}catch(e){return null}}
 function anwenden(z,erst){if(!z)return 0;let n=0;const zahl=(v,a,b,s)=>typeof v==='number'&&v>=a&&v<=b?v:s;
   if(erst&&z.allgemein){for(const i of FELDER){const v=z.allgemein[i],e=$('#'+i);if(v==null||e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))continue;e.value=v}
     [W,H,RATE]=AUFL[$('#aufl').value];$('#aus').setAttribute('aria-pressed',!!z.allgemein.aus);$('#ausl').hidden=!z.allgemein.aus;$('#ausz').textContent=$('#ausd').value}
@@ -813,61 +802,67 @@ function anwenden(z,erst){if(!z)return 0;let n=0;const zahl=(v,a,b,s)=>typeof v=
   return n}
 
 const schon=new Set(),marke=f=>f.name+'|'+f.size;
-function leeren(){bereit=false;clearTimeout(uhrS);letzter=null;stopp();$('#gesichert').textContent='';medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];entfernt=[];entferntZeigen();plan=null;neuMalen();schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg()}
-const START=()=>TOUCH?'Wähle zuerst Bilder und Videos aus der Mediathek, danach die Musik unter „Meine Songs“.':'Neues Projekt: Wähle einen Ordner aus oder füge Dateien hinzu.';
-// Neues Projekt: Dateien und Ordner bleiben, nur die Kopien in der App werden geloescht
-async function neuBeginnen(){if(!TOUCH&&bereit)await speichernJetzt();leeren();ordner=null;altOffen=false;$('#pname').value='Diashow';$('#fertig').textContent='';
-  if(TOUCH){await dbLeer();localStorage.removeItem('diashow:frei');localStorage.removeItem('diashow:start');$('#weiter').hidden=true}else await weiterZeigen();$('#status').textContent=START()}
+function leeren(){bereit=false;clearTimeout(uhrS);letzter=null;stopp();$('#gesichert').textContent='';medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];plan=null;neuMalen();schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg()}
+const START='Füge zuerst Bilder und Videos hinzu, danach die Musik unter „Meine Songs“.';
+// Neues Projekt: nur die Kopien in der App werden geloescht, die Song-Bibliothek bleibt
+const kopienWeg=async()=>{altOffen=false;await dbLeer();localStorage.removeItem(SPEICHER);localStorage.removeItem('diashow:start')};
+async function neuBeginnen(){leeren();$('#pname').value='Diashow';$('#fertig').textContent='';await kopienWeg();$('#weiter').hidden=true;$('#status').textContent=START}
 $('#abbrechen').onclick=()=>{if(!lade)return;lade.stop=true;$('#abbrechen').disabled=true;$('#status').textContent='Breche ab …'};
-const laden=(d,dazu)=>arbeite(dazu?'dazu':'alt',()=>ladenKern(d,dazu),dazu?d:[]);
-async function ladenKern(dateien,dazu){
-  stopp();if(dazu){dateien=dateien.filter(f=>!schon.has(marke(f)));if(!dateien.length)return}else{if(bereit)await speichernJetzt();leeren()}
-  if(bereit)speichernLokal();bereit=false;const erst=!medien.length&&!lieder.length;ort=ordner?{h:ordner,key:ordner.name}:{key:'frei'};neuMalen();videoWeg();$('#fertig').textContent='';const hin=[];vorhanden=new Set([...(dazu?vorhanden:[]),...dateien.map(f=>f.name)]);dateien.forEach(f=>schon.add(marke(f)));$('#dateien').disabled=true;
+async function laden(dateien){
+  stopp();dateien=dateien.filter(f=>!schon.has(marke(f)));if(!dateien.length)return;
+  if(bereit)speichernLokal();bereit=false;const erst=!medien.length&&!lieder.length;neuMalen();videoWeg();$('#fertig').textContent='';const hin=[];dateien.forEach(f=>schon.add(marke(f)));$('#dateien').disabled=true;
   dateien=dateien.map(f=>/\.[a-z0-9]{2,5}$/i.test(f.name)||!f.type?f:new File([f],f.name+'.'+({'image/jpeg':'jpg','image/heic':'heic','image/png':'png','video/quicktime':'mov','video/mp4':'mp4','audio/mpeg':'mp3'}[f.type]||'bin'),{type:f.type,lastModified:f.lastModified}));
   const nutz=dateien.filter(f=>/\.(jpe?g|png|mp4|mov|m4v|mp3|m4a|wav|ogg|flac)$/i.test(f.name)&&!/-(Vorschau|Video)(-\d+)?\.(mp4|mov)$/i.test(f.name));
-  let i=0;const st=$('#status');$('#waehlen').disabled=true;const quelle=new Map();
+  let i=0;const st=$('#status');const quelle=new Map();
   try{for(const u of await umwandeln(dateien,hin,(a,b)=>st.textContent=`Wandle Bilder in JPG um: ${a} von ${b}`)){nutz.push(u.f);quelle.set(u.f,u)}}catch(e){if(e.halt)throw e;hin.push({text:'Umwandlung nicht möglich: '+e.message,warn:1})}
-  const ohne=new Set(dazu?[]:((await gespeichert())?.lieder||[]).filter(e=>e.weg).map(e=>e.k));
-  for(const f of nutz){halt();i++;if(ohne.has(marke(f))){entfernt.push({k:marke(f),name:f.name,datei:f});continue}st.textContent=`Lese ${i} von ${nutz.length}: ${f.name}`;await pause();
+  for(const f of nutz){halt();i++;st.textContent=`Lese ${i} von ${nutz.length}: ${f.name}`;await pause();
     try{if(/\.(mp3|m4a|wav|ogg|flac)$/i.test(f.name)){const p=await audio().decodeAudioData(await f.arrayBuffer());const a=await analyse(p,q=>{halt();st.textContent=`Höre ${f.name}: ${Math.round(q*100)} %`});let e=0;const d=p.getChannelData(0);while(e<d.length&&Math.abs(d[e])<.01)e++;
         if(a.beats.length<8)hin.push(`${f.name}: kein Takt gefunden.`);else lieder.push(Object.assign(a,{name:f.name,puffer:p,dauer:p.duration,erster:Math.min(e/p.sampleRate,a.beats[0]),an:true,datei:f,k:marke(f),erkannt:a.takt,auf:standard(a.takt),oft:1}))}
       else{const m=/\.(mp4|mov|m4v)$/i.test(f.name)?await liesVideo(f):await liesBild(f);if(!m){hin.push(`${f.name}: Der Browser kann diese Datei nicht lesen.`);continue}
-        if(!m.zeit){m.ord=m.ord||lokal(new Date((quelle.get(f)?.von||f).lastModified));m.unsicher='Kein Aufnahmedatum gefunden. Es wird keins eingeblendet.'}m.name=quelle.get(f)?.pfad||f.name;m.datei=f;m.k=marke(quelle.get(f)?.von||f);m.nur=!!quelle.get(f)?.nur;m.an=!(m.art==='video'&&m.dauer<1);m.text=deutsch(m.zeit);medien.push(m)}
+        if(!m.zeit){m.ord=m.ord||lokal(new Date((quelle.get(f)?.von||f).lastModified));m.unsicher='Kein Aufnahmedatum gefunden. Es wird keins eingeblendet.'}m.name=quelle.get(f)?.pfad||f.name;m.datei=f;m.k=marke(quelle.get(f)?.von||f);m.an=!(m.art==='video'&&m.dauer<1);m.text=deutsch(m.zeit);medien.push(m)}
     }catch(e){if(e.halt)throw e;hin.push(`${f.name}: ${e.message}`)}}
   halt();
-  {const z=await gespeichert();letzter=z||letzter;const n=anwenden(z,erst);if(n&&erst)hin.push({text:'Deine letzten Einstellungen für dieses Projekt sind wieder da.'})}
-  ordnen();$('#waehlen').disabled=$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length;const un=medien.filter(m=>m.unsicher).length;if(un)hin.push({text:(un===1?'Eine Datei hat':`${un} Dateien haben`)+' kein Aufnahmedatum. Dort wird keins eingeblendet. Du kannst es unten in der Liste eintragen.'});
+  {const z=gespeichert();letzter=z||letzter;const n=anwenden(z,erst);if(n&&erst)hin.push({text:'Deine letzten Einstellungen für dieses Projekt sind wieder da.'})}
+  ordnen();$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length;const un=medien.filter(m=>m.unsicher).length;if(un)hin.push({text:(un===1?'Eine Datei hat':`${un} Dateien haben`)+' kein Aufnahmedatum. Dort wird keins eingeblendet. Du kannst es unten in der Liste eintragen.'});
   st.textContent=`${medien.length} Bilder und Videos, ${lieder.length} ${lieder.length===1?'Song':'Songs'} gelesen.`;$('#hinweise').innerHTML=hin.map(h=>typeof h==='string'?{text:h,warn:1}:h).map(h=>`<p class="${h.warn?'warn':'leise'}" style="margin:8px 0 0">${esc(h.text)}</p>`).join('');
   bereit=true;speichernBald();
-  if(!medien.length||!lieder.length){$('#hinweise').innerHTML+='<p class="warn" style="margin:8px 0 0">Es fehlt noch '+(medien.length?'ein Song.':lieder.length?'mindestens ein Bild oder Video.':'ein Bild und ein Song.')+(TOUCH&&medien.length?' Du findest deine Musik unter „Meine Songs“.':' Füge die Dateien einfach hinzu.')+'</p>';entferntZeigen();return}
+  if(!medien.length||!lieder.length){$('#hinweise').innerHTML+='<p class="warn" style="margin:8px 0 0">Es fehlt noch '+(medien.length?'ein Song.':lieder.length?'mindestens ein Bild oder Video.':'ein Bild und ein Song.')+(medien.length?' Du findest deine Musik unter „Meine Songs“.':' Füge sie einfach hinzu.')+'</p>';return}
   $('#rest').hidden=false;liederZeigen();listeZeigen();$('#pos').value=0;planen()}
-$('#waehlen').onclick=async()=>{if(!window.showDirectoryPicker){$('#ersatz').click();return}
-  try{ordner=await showDirectoryPicker({mode:'readwrite',id:'diashow',startIn:'videos'})}catch(e){if(e.name==='AbortError')return;ordner=null;$('#ersatz').click();return}
-  dbTu('readwrite',o=>o.put(ordner,'ordner')).catch(()=>{});ordnerLaden()};
-const ordnerLaden=()=>arbeite('alt',async()=>{const d=[];for await(const h of ordner.values()){halt();if(h.kind==='file')d.push(await h.getFile())}$('#pname').value=ordner.name;await laden(d)});
-$('#dateien').onclick=()=>{const alt=$('#mehr'),n=alt.cloneNode();n.onchange=gewaehlt;alt.id='';felder.push(alt);alt.after(n);n.click()};const felder=[];let sicherU=null;$('#leeren').onclick=()=>{const b=$('#leeren'),ruhe=()=>{clearTimeout(sicherU);sicherU=null;b.textContent='Neues Projekt beginnen'};if(!sicherU){b.textContent=TOUCH?'Wirklich? Das bisherige Projekt wird entfernt':'Wirklich neu beginnen?';sicherU=setTimeout(ruhe,5000);return}ruhe();
+$('#dateien').onclick=()=>{const alt=$('#mehr'),n=alt.cloneNode();n.onchange=gewaehlt;alt.id='';felder.push(alt);alt.after(n);n.click()};const felder=[];let sicherU=null;$('#leeren').onclick=()=>{const b=$('#leeren'),ruhe=()=>{clearTimeout(sicherU);sicherU=null;b.textContent='Neues Projekt beginnen'};if(!sicherU){b.textContent='Wirklich? Das bisherige Projekt wird entfernt';sicherU=setTimeout(ruhe,5000);return}ruhe();
   if(lade){lade.stop=lade.neu=true;$('#abbrechen').disabled=true;$('#status').textContent='Breche ab …'}else neuBeginnen()};
 const gewaehlt=e=>nimm([...e.target.files]);
-async function nimm(d){if(!d.length)return;if(ordner){if(bereit)await speichernJetzt();leeren();ordner=null}
-  if(altOffen){altOffen=false;await dbLeer();localStorage.removeItem('diashow:frei');localStorage.removeItem('diashow:start')}
-  await arbeite('dazu',async()=>{let weg=[];if(TOUCH){const k=await alleSichern(d.filter(f=>!schon.has(marke(f))),(a,b)=>$('#status').textContent=`Übernehme Datei ${a} von ${b}`);d=k.aus;weg=k.weg}
-  if(d.length)await laden(d,true);
+async function nimm(d){if(!d.length)return;
+  if(altOffen)await kopienWeg();
+  await arbeite('dazu',async()=>{const k=await alleSichern(d.filter(f=>!schon.has(marke(f))),(a,b)=>$('#status').textContent=`Übernehme Datei ${a} von ${b}`);d=k.aus;const weg=k.weg;
+  if(d.length)await laden(d);
   if(weg.length)$('#hinweise').insertAdjacentHTML('beforeend',`<p class="warn" style="margin:8px 0 0">Nicht übernommen: ${esc(weg.join(', '))}. Liegt die Datei nur in iCloud, öffne sie einmal in der Fotos-App und füge sie dann erneut hinzu.</p>`)},d)}
 $('#mehr').onchange=gewaehlt;
-if(TOUCH){$('#songs').hidden=false;$('#waehlen').hidden=true;$('#dateien').className='haupt';$('#speichern').className='';$('#video').className='haupt';$('#status').textContent='Wähle zuerst Bilder und Videos aus der Mediathek, danach die Musik unter „Meine Songs“.'}
-$('#ersatz').onchange=e=>{ordner=null;const d=[...e.target.files].filter(f=>f.webkitRelativePath.split('/').length<=2);if(d.length){$('#pname').value=d[0].webkitRelativePath.split('/')[0]||'Diashow';laden(d)}};
+$('#status').textContent=START;
 $('#aus').onclick=()=>{const an=$('#aus').getAttribute('aria-pressed')!=='true';$('#aus').setAttribute('aria-pressed',an);$('#ausl').hidden=!an;stopp();videoWeg()};
 $('#ausd').oninput=()=>{$('#ausz').textContent=$('#ausd').value;stopp();videoWeg()};
 $('#aufl').onchange=()=>{[W,H,RATE]=AUFL[$('#aufl').value];stopp();if(plan)planen()};
 ['tempo','vdauer','modus','rand','dat'].forEach(k=>$('#'+k).addEventListener('input',()=>{stopp();neuMalen();planen();lieder.forEach(l=>{l.meldung='';l.vorschlag=null;l.frisch?.()})}));
 const rohname=()=>($('#pname').value.trim()||'Diashow').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'Diashow';
-$('#speichern').onclick=async()=>{const roh=rohname(),aus=$('#fertig');let name=roh+'.mlt';
-  if(plan.clips.some(c=>c.m.nur)){aus.className='warn';aus.textContent='Einige Bilder wurden nur im Speicher umgewandelt. Für Shotcut wähle den ganzen Ordner in Edge oder Chrome aus.';return}
-  try{for(let i=2;vorhanden.has(name);i++)name=`${roh}-${i}.mlt`;const x=projekt();
-    if(ordner){const h=await ordner.getFileHandle(name,{create:true}),w=await h.createWritable();await w.write(x);await w.close();aus.textContent=`„${name}“ liegt im Ordner. Öffne die Datei jetzt in Shotcut.`}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/xml'}));a.download=name;a.click();aus.textContent=`„${name}“ wurde heruntergeladen. Verschieb die Datei in den Ordner mit den Bildern, bevor du sie öffnest.`}
-    vorhanden.add(name);aus.className=''}catch(e){aus.className='warn';aus.textContent='Speichern hat nicht geklappt: '+e.message}};
-/* ---------- Song-Bibliothek (iPad): eigene Datenbank, damit ein neues Projekt sie nicht loescht ---------- */
+/* ---------- Shotcut-Datei: ZIP mit Projekt, Bildern, Videos und Songs. Ohne die Dateien daneben liesse sich das Projekt am PC nicht oeffnen ---------- */
+const CRC=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+let paket=null;function paketWeg(){$('#zfertig').hidden=true;if(paket)URL.revokeObjectURL(paket.url);paket=null}
+async function zipBauen(liste,lauf,melde){const ganz=liste.reduce((a,e)=>a+e.blob.size,0),enc=new TextEncoder(),teile=[],ende=[],weg=[];let pos=0,fertig=0,zahl=0;if(ganz>3.9e9)throw Error('Das Projekt ist größer als 4 GB. Nimm weniger Videos');
+  for(const e of liste){let c=0xFFFFFFFF;try{for(let p=0;p<e.blob.size;p+=4<<20){if(lauf.stop)throw Error('ABBRUCH');const u=new Uint8Array(await e.blob.slice(p,p+(4<<20)).arrayBuffer());for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^c>>>8;melde((fertig+p+u.length)/ganz);await pause()}}catch(x){if(x.message==='ABBRUCH')throw x;weg.push(e.titel);fertig+=e.blob.size;continue}
+    c=(c^0xFFFFFFFF)>>>0;fertig+=e.blob.size;zahl++;const n=enc.encode(e.name),z=new Date(e.zeit||Date.now()),jahr=Math.max(1980,z.getFullYear()),t=z.getHours()<<11|z.getMinutes()<<5|z.getSeconds()>>1,d=jahr-1980<<9|z.getMonth()+1<<5|z.getDate();
+    const kopf=(sig,l,mitte)=>{const u=new Uint8Array(l+n.length),v=new DataView(u.buffer);v.setUint32(0,sig,true);let o=4;if(mitte){v.setUint16(o,20,true);o+=2}for(const[w,b]of[[20,2],[0x800,2],[0,2],[t,2],[d,2],[c,4],[e.blob.size,4],[e.blob.size,4],[n.length,2]]){b===2?v.setUint16(o,w,true):v.setUint32(o,w,true);o+=b}if(mitte)v.setUint32(42,pos,true);u.set(n,l);return u};
+    ende.push(kopf(0x02014b50,46,true));const k=kopf(0x04034b50,30,false);teile.push(k,e.blob);pos+=k.length+e.blob.size}
+  const gr=ende.reduce((a,u)=>a+u.length,0),f=new DataView(new ArrayBuffer(22));f.setUint32(0,0x06054b50,true);f.setUint16(8,zahl,true);f.setUint16(10,zahl,true);f.setUint32(12,gr,true);f.setUint32(16,pos,true);return{teile:[...teile,...ende,f.buffer],zahl,weg}}
+$('#speichern').onclick=async()=>{stopp();paketWeg();const lauf=baut={},aus=$('#fertig'),sperre=[...document.querySelectorAll('main button,main input,main select')].filter(e=>e.id!=='vstopp'&&!e.disabled);sperre.forEach(e=>e.disabled=true);$('#vlauf').hidden=false;aus.className='';aus.textContent='';
+  const melde=p=>{$('#vbalken').value=p;$('#vtext').textContent=`Packe Shotcut-Datei: ${Math.round(p*100)} %`};melde(0);
+  try{const roh=rohname(),namen=new Map(),belegt=new Set([roh.toLowerCase()+'.mlt']),liste=[];
+    for(const x of [...plan.clips.map(c=>c.m),...plan.stuecke.map(s=>s.l)]){if(namen.has(x))continue;const g=(x.name.split('/').pop().normalize('NFC').replace(/[<>:"|?*%#\\\x00-\x1f]/g,'_').trim())||'Datei',i=g.lastIndexOf('.'),st=i>0?g.slice(0,i):g,en=i>0?g.slice(i):'';let n=g;for(let k=2;belegt.has(n.toLowerCase());k++)n=`${st}-${k}${en}`;belegt.add(n.toLowerCase());namen.set(x,n);liste.push({name:`${roh}/${n}`,titel:x.name,blob:x.datei,zeit:x.zeit||x.datei.lastModified})}
+    liste.unshift({name:`${roh}/${roh}.mlt`,titel:'Projekt',blob:new Blob([projekt(x=>namen.get(x))],{type:'application/xml'})});
+    const z=await zipBauen(liste,lauf,melde),f=new File(z.teile,roh+'-Shotcut.zip',{type:'application/zip'});paket={datei:f,url:URL.createObjectURL(f)};$('#zfertig').hidden=false;$('#zlink').href=paket.url;$('#zlink').download=f.name;$('#zteilen').hidden=!navigator.canShare?.({files:[f]});
+    aus.className=z.weg.length?'warn':'';aus.textContent=`„${f.name}“ ist fertig (${Math.max(1,Math.round(f.size/1e6))} MB). Darin liegen das Projekt und alle Bilder, Videos und Songs. Am PC: ZIP entpacken, dann „${roh}.mlt“ in Shotcut öffnen.`+(z.weg.length?` Nicht lesbar und deshalb nicht dabei: ${z.weg.join(', ')}.`:'')}
+  catch(e){aus.className=e.message==='ABBRUCH'?'':'warn';aus.textContent=e.message==='ABBRUCH'?'Abgebrochen.':'Die Shotcut-Datei ließ sich nicht erstellen: '+e.message+'.'}
+  finally{baut=null;$('#vlauf').hidden=true;sperre.forEach(e=>e.disabled=false)}};
+$('#zteilen').onclick=async()=>{try{await navigator.share({files:[paket.datei]})}catch(e){if(e.name!=='AbortError'){$('#fertig').className='warn';$('#fertig').textContent='Teilen ging nicht. Nutze „Shotcut-Datei herunterladen“.'}}};
+/* ---------- Song-Bibliothek: eigene Datenbank, damit ein neues Projekt sie nicht loescht ---------- */
 let bdb=null,bib=null,bwahl=new Set(),bstimme=null,bverw=false,blauf=null,bspiel=null,burl=null;
 const bAuf=()=>bdb||(bdb=new Promise((ok,nein)=>{const q=indexedDB.open('diashow-songs',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>ok(q.result);q.onerror=()=>{bdb=null;nein(q.error)}}));
 const bTu=async(art,f)=>{const d=await bAuf();return new Promise((ok,nein)=>{const t=d.transaction('d',art),q=f(t.objectStore('d'));t.oncomplete=()=>ok(q&&q.result);t.onabort=t.onerror=()=>nein(t.error||Error('Speicher voll'))})};
@@ -924,13 +919,10 @@ $('#bnimm').onclick=async()=>{const w=bib.filter(e=>bwahl.has(e.id));if(!w.lengt
 const wiederherstellen=()=>arbeite('alt',async()=>{altOffen=false;const l=await dbTu('readonly',o=>o.get('projekt')).catch(()=>null);if(!l?.length)return;localStorage.setItem('diashow:start','1');$('#status').textContent='Stelle dein letztes Projekt wieder her';
   const d=[],ks=new Set(['projekt']);for(const e of l){halt();try{const t=[];for(const k of e.keys){ks.add(k);const b=await dbTu('readonly',o=>o.get(k));if(!b)throw 0;t.push(b instanceof ArrayBuffer?new Blob([b]):b)}d.push(new File(t,e.name,{type:e.type,lastModified:e.zeit}))}catch(x){}}
   dbTu('readonly',o=>o.getAllKeys()).then(a=>a.filter(k=>!ks.has(k)).forEach(k=>dbTu('readwrite',o=>o.delete(k)))).catch(()=>{});
-  if(d.length)await laden(d,true);localStorage.removeItem('diashow:start')});
-// Knopf, um das letzte Projekt (iPad) oder den letzten Ordner (PC) zu laden
-async function weiterZeigen(){const b=$('#weiter');b.hidden=true;try{if(TOUCH){const l=await dbTu('readonly',o=>o.get('projekt'));if(!l?.length){altOffen=false;return}localStorage.removeItem('diashow:start');b.textContent='Letztes Projekt laden';b.onclick=wiederherstellen;b.hidden=false}
-  else if(window.showDirectoryPicker){const h=await dbTu('readonly',o=>o.get('ordner'));if(!h||ordner)return;b.textContent=`Weiter mit „${h.name}“`;b.hidden=false;
-    b.onclick=async()=>{try{if(await h.requestPermission({mode:'readwrite'})!=='granted')return;if(bereit){await speichernJetzt();leeren()}ordner=h;await ordnerLaden()}catch(e){b.hidden=true;$('#status').textContent='Der letzte Ordner ist nicht mehr da. Wähle ihn neu aus.'}}}}catch(e){}}
-(async()=>{try{if(!TOUCH){await weiterZeigen();return}
-  navigator.storage?.persist?.().catch(()=>{});const l=await dbTu('readonly',o=>o.get('projekt'));if(!l?.length||medien.length||lieder.length||lade)return;
+  if(d.length)await laden(d);localStorage.removeItem('diashow:start')});
+// Knopf, um das letzte Projekt nach einem Abbruch oder Absturz zu laden
+async function weiterZeigen(){const b=$('#weiter');b.hidden=true;try{const l=await dbTu('readonly',o=>o.get('projekt'));if(!l?.length){altOffen=false;return}localStorage.removeItem('diashow:start');b.onclick=wiederherstellen;b.hidden=false}catch(e){}}
+(async()=>{try{navigator.storage?.persist?.().catch(()=>{});const l=await dbTu('readonly',o=>o.get('projekt'));if(!l?.length||medien.length||lieder.length||lade)return;
   if(localStorage.getItem('diashow:start')){altOffen=true;await weiterZeigen();$('#leeren').hidden=false;$('#status').textContent='Lade dein letztes Projekt oder füge Dateien für ein neues hinzu. Das neue ersetzt dann das letzte.'}else await wiederherstellen()}catch(e){}})();
 </script>
 </body>
