@@ -64,14 +64,15 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .warn{color:var(--warn)}a{color:var(--eins)}
 #leiste{position:sticky;bottom:0;z-index:6;background:var(--karte);border:1px solid var(--linie);border-radius:10px;padding:14px 20px;margin-bottom:16px;box-shadow:0 -4px 18px #0002}
 #leiste input{flex:1 1 200px;min-width:0}
-#bib{width:min(860px,calc(100vw - 24px));height:min(900px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid var(--linie);border-radius:12px;background:var(--karte);color:var(--text);overflow:hidden}#bib[open]{display:flex;flex-direction:column}#bib::backdrop{background:#000a}
-#bib .kopf2,#bib .fuss{flex:none;padding:16px 20px;display:grid;gap:12px}#bib .kopf2{border-bottom:1px solid var(--linie)}#bib .fuss{border-top:1px solid var(--linie);padding-bottom:max(16px,env(safe-area-inset-bottom))}#bib h2{margin:0;flex:1}#bib p{margin:0}
+:is(#bib,#verb){width:min(860px,calc(100vw - 24px));height:min(900px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid var(--linie);border-radius:12px;background:var(--karte);color:var(--text);overflow:hidden}:is(#bib,#verb)[open]{display:flex;flex-direction:column}:is(#bib,#verb)::backdrop{background:#000a}
+:is(#bib,#verb) .kopf2,:is(#bib,#verb) .fuss{flex:none;padding:16px 20px;display:grid;gap:12px}:is(#bib,#verb) .kopf2{border-bottom:1px solid var(--linie)}:is(#bib,#verb) .fuss{border-top:1px solid var(--linie);padding-bottom:max(16px,env(safe-area-inset-bottom))}:is(#bib,#verb) h2{margin:0;flex:1}:is(#bib,#verb) p{margin:0}
 #bsuche{width:100%;font-size:16px}#bstimm{display:flex;gap:8px;overflow-x:auto;padding:3px}#bstimm button{flex:none;padding:6px 12px}
-#bliste{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px;min-height:0}.bsong{border-bottom:1px solid var(--linie);padding:10px 0}.bsong .z{display:flex;gap:12px;align-items:center}.bsong .n{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+:is(#bliste,#vliste){flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px;min-height:0}.bsong{border-bottom:1px solid var(--linie);padding:10px 0}.bsong .z{display:flex;gap:12px;align-items:center}.bsong .n{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .bsong .p{flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center}.bsong .p svg{width:18px;height:18px;fill:currentColor}.bsong .r{display:flex;gap:12px;align-items:center;padding:8px 0 0 58px}.bsong .t{flex:none;font-size:14px;color:var(--leise)}
 @media(min-width:700px){#bstimm{flex-wrap:wrap;max-height:142px;overflow:auto}}
-@media(max-width:560px){.bsong .z{flex-wrap:wrap}.bsong .n{flex-basis:calc(100% - 60px)}.bsong .k{margin-left:58px}#bib .kopf2,#bib .fuss{padding:12px 14px}#bliste{padding:0 14px}}
+@media(max-width:560px){.bsong .z{flex-wrap:wrap}.bsong .n{flex-basis:calc(100% - 60px)}.bsong .k{margin-left:58px}:is(#bib,#verb) .kopf2,:is(#bib,#verb) .fuss{padding:12px 14px}:is(#bliste,#vliste){padding:0 14px}}
 [hidden]{display:none!important}
+.ding.vding{grid-template-columns:44px 92px minmax(0,1fr) auto}#vname{flex:1 1 200px;min-width:0}#vfort{flex:1 1 100%}#vfort progress{flex:1 1 200px}@media(max-width:900px){.ding.vding>*:nth-child(n){grid-column:auto}}@media(max-width:480px){.ding.vding{grid-template-columns:36px 70px minmax(0,1fr) auto}}
 </style>
 </head>
 <body>
@@ -82,7 +83,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <main>
 <section>
 <h2>Dateien</h2>
-<div class="reihe"><button id="weiter" hidden>Letztes Projekt laden</button><button class="haupt" id="dateien">Bilder und Videos hinzufügen</button><button id="songs">Meine Songs</button><button id="abbrechen" hidden>Laden abbrechen</button><button id="leeren" hidden>Neues Projekt beginnen</button><span id="status" role="status" class="leise"></span></div>
+<div class="reihe"><button id="weiter" hidden>Letztes Projekt laden</button><button class="haupt" id="dateien">Bilder und Videos hinzufügen</button><button id="songs">Meine Songs</button><button id="verbauf">Videos verbinden</button><button id="abbrechen" hidden>Laden abbrechen</button><button id="leeren" hidden>Neues Projekt beginnen</button><span id="status" role="status" class="leise"></span></div>
 <input type="file" id="mehr" multiple hidden>
 <div id="hinweise"></div><p id="gesichert" class="leise" role="status" style="margin:8px 0 0"></p>
 </section>
@@ -110,8 +111,16 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Zieh ein Bild am Griff links nach oben oder unten, um es zu versetzen. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><p id="nachdatum" hidden><button>Wieder nach Datum sortieren</button></p><div class="liste" id="liste"></div></section>
 <div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="video">Video exportieren</button><button id="speichern">Shotcut-Datei erstellen</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><div id="zfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="zteilen">Shotcut-Datei sichern</button><a id="zlink">Shotcut-Datei herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
-<p class="leise" id="version">Version 21 vom 25.12.2026</p>
+<p class="leise" id="version">Version 22 vom 25.12.2026</p>
 </main>
+<dialog id="verb" aria-labelledby="vtitel"><div class="kopf2"><div class="reihe"><h2 id="vtitel">Videos verbinden</h2><button id="vzu">Schließen</button></div>
+<p class="leise">Macht aus mehreren fertigen Videos ein einziges. Zieh sie am Griff in die richtige Reihenfolge. Dein Diashow-Projekt bleibt unverändert.</p></div>
+<div id="vliste"></div>
+<div class="fuss"><p id="vinfo" class="leise" role="status"></p><div id="vfort" class="reihe" hidden><progress id="vfb" max="1" value="0"></progress><span id="vft" class="zahl"></span><button id="vfs">Abbrechen</button></div>
+<div id="vda" class="reihe" hidden><button class="haupt" id="vsich">Video sichern</button><a id="vlad">Video herunterladen</a></div>
+<div class="reihe"><label for="vname">Name</label><input id="vname" value="Diashow gesamt"></div>
+<div class="reihe"><button class="haupt" id="vlos" disabled>Verbinden</button><button id="vplus">Videos hinzufügen</button><button id="vleer" hidden>Liste leeren</button></div></div>
+<input type="file" id="vwahl" accept="video/*" multiple hidden></dialog>
 <dialog id="bib" aria-labelledby="btitel"><div class="kopf2"><div class="reihe"><h2 id="btitel">Meine Songs</h2><button id="bverw" aria-pressed="false">Verwalten</button><button id="bzu">Schließen</button></div>
 <input type="search" id="bsuche" placeholder="Suchen, zum Beispiel Strand oder Gitarre" aria-label="Songs suchen" autocomplete="off" autocorrect="off" spellcheck="false"><div id="bstimm" role="group" aria-label="Stimmung"></div></div>
 <div id="bliste"></div>
@@ -806,19 +815,19 @@ function ordnen(){if(!medien.some(m=>m.hand)){medien.forEach(m=>m.rang=null);med
   $('#nachdatum').hidden=!medien.some(m=>m.hand)}
 function versetzen(m,ziel){const i=medien.indexOf(m);if(ziel===i||ziel<0||ziel>=medien.length)return false;medien.splice(i,1);medien.splice(ziel,0,m);m.hand=true;medien.forEach((x,k)=>x.rang=k);ordnen();stopp();neuMalen();planen();return true}
 $('#nachdatum button').onclick=()=>{medien.forEach(m=>{m.hand=false;m.rang=null});ordnen();stopp();listeZeigen();neuMalen();planen()};
-function griffAn(g,d,m){let zieh=null;const l=$('#liste'),
+function griffAn(g,d,m,o){let zieh=null;const l=o?o.liste:$('#liste'),rolle=v=>o?l.scrollTop+=v:scrollBy(0,v),rand=()=>o?l.getBoundingClientRect():{top:0,bottom:unten()},platz=()=>(o?o.reihe():medien).indexOf(m),setz=(m,k)=>o?o.setz(m,k):versetzen(m,k),
     unten=()=>Math.min(innerHeight,$('#leiste').getBoundingClientRect().top>innerHeight*.4?$('#leiste').getBoundingClientRect().top:innerHeight),
     lage0=()=>{const b=d.getBoundingClientRect();return{oben:b.top-zieh.v,h:b.height}},
-    enger=()=>{const alt=d.getBoundingClientRect().top;l.classList.add('eng');scrollBy(0,d.getBoundingClientRect().top-alt);zieh.eng=true}, // schmale Zeilen, solange gezogen wird
+    enger=()=>{const alt=d.getBoundingClientRect().top;l.classList.add('eng');rolle(d.getBoundingClientRect().top-alt);zieh.eng=true}, // schmale Zeilen, solange gezogen wird
     leg=()=>{if(!zieh.eng)enger();const y=zieh.y,b0=lage0();zieh.v=y-b0.oben-b0.h/2;d.style.transform=`translateY(${zieh.v}px)`;let n=null;for(const e of l.children)if(e!==d){const b=e.getBoundingClientRect();if(y<b.top+b.height/2){n=e;break}}
       if(n!==zieh.n||!zieh.da){l.querySelectorAll('.davor,.danach').forEach(e=>e.classList.remove('davor','danach'));if(n)n.classList.add('davor');else{const e=l.lastElementChild===d?d.previousElementSibling:l.lastElementChild;e?.classList.add('danach')}zieh.n=n;zieh.da=true}},
-    roll=()=>{if(!zieh)return;const y=zieh.y,u=unten(),v=y<130?y-130:y>u-130?y-u+130:0;if(v){scrollBy(0,Math.max(-22,Math.min(22,v*.25)));leg()}zieh.raf=requestAnimationFrame(roll)},
-    ende=ok=>{if(!zieh)return;cancelAnimationFrame(zieh.raf);const n=zieh.n,da=zieh.da,y=zieh.y,auf=()=>{l.classList.remove('eng');if(da)scrollBy(0,d.getBoundingClientRect().top+30-y)};zieh=null;d.style.transform='';d.classList.remove('zieht');l.querySelectorAll('.davor,.danach').forEach(e=>e.classList.remove('davor','danach'));if(!ok||!da){auf();return}
-      const i=medien.indexOf(m);let k=n?[...l.children].indexOf(n):medien.length;if(k>i)k--;if(k!==i){l.insertBefore(d,n);auf();versetzen(m,k)}else auf()};
+    roll=()=>{if(!zieh)return;const y=zieh.y,{top:a,bottom:u}=rand(),z=Math.min(130,(u-a)*.25),v=y<a+z?y-a-z:y>u-z?y-u+z:0;if(v){rolle(Math.max(-22,Math.min(22,v*.25)));leg()}zieh.raf=requestAnimationFrame(roll)},
+    ende=ok=>{if(!zieh)return;cancelAnimationFrame(zieh.raf);const n=zieh.n,da=zieh.da,y=zieh.y,auf=()=>{l.classList.remove('eng');if(da)rolle(d.getBoundingClientRect().top+30-y)};zieh=null;d.style.transform='';d.classList.remove('zieht');l.querySelectorAll('.davor,.danach').forEach(e=>e.classList.remove('davor','danach'));if(!ok||!da){auf();return}
+      const i=platz();let k=n?[...l.children].indexOf(n):l.children.length;if(k>i)k--;if(k!==i){l.insertBefore(d,n);auf();setz(m,k)}else auf()};
   g.onpointerdown=e=>{if(e.button)return;e.preventDefault();g.setPointerCapture(e.pointerId);zieh={y0:e.clientY,y:e.clientY,v:0,n:null,da:false};d.classList.add('zieht')};
   g.onpointermove=e=>{if(!zieh)return;zieh.y=e.clientY;if(!zieh.da&&Math.abs(e.clientY-zieh.y0)<5)return;if(!zieh.raf)zieh.raf=requestAnimationFrame(roll);leg()};
   g.onpointerup=()=>ende(true);g.onpointercancel=()=>ende(false);g.oncontextmenu=e=>e.preventDefault();
-  g.onkeydown=e=>{const v=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!v)return;e.preventDefault();const i=medien.indexOf(m);if(versetzen(m,i+v)){l.insertBefore(d,v<0?d.previousElementSibling:d.nextElementSibling.nextElementSibling);g.focus()}}}
+  g.onkeydown=e=>{const v=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!v)return;e.preventDefault();const i=platz();if(setz(m,i+v)){l.insertBefore(d,v<0?d.previousElementSibling:d.nextElementSibling.nextElementSibling);g.focus()}}}
 /* ---------- Einstellungen je Projekt ---------- */
 const FELDER=['tempo','vdauer','modus','ton','rand','dat','aufl','ausd','pname'];
 const SPEICHER='diashow:frei';let letzter=null,bereit=false,uhrS=null;
@@ -963,6 +972,67 @@ $('#bverw').onclick=()=>{bverw=!bverw;$('#bverw').setAttribute('aria-pressed',bv
 $('#bordner').onclick=()=>bWahl('bfo');$('#beinzeln').onclick=()=>bWahl('bfe');$('#bstopp').onclick=()=>{if(blauf)blauf.stop=true};
 $('#bnimm').onclick=async()=>{const w=bib.filter(e=>bwahl.has(e.id));if(!w.length||lade)return;const d=[];for(const e of w)try{d.push(new File([await bBlob(e)],e.name,{type:e.type,lastModified:e.zeit}))}catch(x){}bwahl.clear();$('#bib').close();
   if(d.length)await nimm(d);else $('#status').textContent='Die Songs lassen sich nicht mehr lesen. Lies den Musikordner unter „Meine Songs“ neu ein.'};
+/* ---------- Videos verbinden: eigene Datenbank fuer Kopien und Ergebnis, damit wenig im Arbeitsspeicher liegt ---------- */
+let vdb=null,vl=[],vlauf=null,vda=null,vNr=0;
+const vAuf=()=>vdb||(vdb=new Promise((ok,nein)=>{const q=indexedDB.open('diashow-verbinden',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>ok(q.result);q.onerror=()=>{vdb=null;nein(q.error)}}));
+const vTu=async(art,f)=>{const d=await vAuf();return new Promise((ok,nein)=>{const t=d.transaction('d',art),q=f(t.objectStore('d'));t.oncomplete=()=>ok(q&&q.result);t.onabort=t.onerror=()=>nein(t.error||Error('Datenbank'))})};
+const vWeg=ks=>vTu('readwrite',o=>{ks.forEach(k=>o.delete(k))}).catch(()=>{}),istVoll=e=>/quota/i.test(e?.name+' '+e?.message);
+let vPlatte=true;
+async function ablegen(roh,keys){if(vPlatte){const k='v'+Date.now()+'-'+vNr++;try{await vTu('readwrite',o=>o.put(new Blob([roh]),k));const b=await vTu('readonly',o=>o.get(k));if(b?.size===roh.byteLength){await b.slice(0,16).arrayBuffer();keys.push(k);return b}}catch(e){if(istVoll(e))throw Error('Der Speicher auf dem Gerät reicht nicht')}vWeg([k]);vPlatte=false}return new Blob([roh])}
+const vStop=()=>{if(vlauf?.stop)throw Error('ABBRUCH')},vMelde=(p,t)=>{$('#vfb').value=p;$('#vft').textContent=t};
+async function vArbeit(fn){if(vlauf)return;const lauf=vlauf={stop:false},b=[...$('#verb').querySelectorAll('button,input')].filter(e=>e.id!=='vfs'&&!e.disabled);b.forEach(e=>e.disabled=true);$('#vliste').inert=true;$('#vfort').hidden=false;$('#vfs').disabled=false;let wach=null;try{wach=await navigator.wakeLock?.request('screen')}catch(e){}
+  try{await fn(lauf)}finally{vlauf=null;wach?.release?.().catch(()=>{});b.forEach(e=>e.disabled=false);$('#vliste').inert=false;$('#vfort').hidden=true}}
+function vFertigWeg(){$('#vda').hidden=true;if(vda){URL.revokeObjectURL(vda.url);vWeg(vda.keys);vda=null}}
+function vInfo(t,warn){const g=vl.reduce((a,v)=>a+v.dauer,0),mb=vl.reduce((a,v)=>a+v.datei.size,0)/1e6;$('#vinfo').className=warn?'warn':'leise';$('#vinfo').textContent=t||(vl.length?`${vl.length} ${vl.length===1?'Video':'Videos'}, zusammen ${mmss(g)} Minuten, ${Math.max(1,Math.round(mb))} MB`:'');$('#vlos').disabled=vl.length<2;$('#vleer').hidden=!vl.length}
+function vZeigen(){const l=$('#vliste'),y=l.scrollTop;l.innerHTML=vl.length?'':'<p style="padding:20px 0">Tippe auf „Videos hinzufügen“ und wähle deine fertigen Diashow-Videos aus. Du kannst mehrere auf einmal markieren.</p>';
+  for(const v of vl){const d=document.createElement('div'),n=esc(v.name);d.className='ding vding';d.innerHTML=`<button class="griff" aria-label="${n} verschieben, ziehen oder Pfeiltasten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="bild"></div><div class="name">${n}<div class="leise zahl">${mmss(v.dauer)}, ${v.b} × ${v.h}</div></div><button class="raus" aria-label="${n} aus der Liste nehmen">Entfernen</button>`;
+    d.querySelector('.bild').style.backgroundImage=`url(${v.mini})`;d.querySelector('.raus').onclick=()=>{vl=vl.filter(x=>x!==v);URL.revokeObjectURL(v.mini);vWeg(v.keys);vFertigWeg();vZeigen();vInfo()};
+    griffAn(d.querySelector('.griff'),d,v,{liste:l,reihe:()=>vl,setz:(v,k)=>{if(k<0||k>=vl.length)return false;vl.splice(vl.indexOf(v),1);vl.splice(k,0,v);vFertigWeg();vInfo();return true}});l.append(d)}l.scrollTop=y}
+async function vHinzu(fs){const weg=[];let voll='';vFertigWeg();
+  const z=fs.map(f=>f.lastModified),nah=Math.max(...z)-Math.min(...z)<60000;fs.sort((a,b)=>(nah?0:a.lastModified-b.lastModified)||a.name.localeCompare(b.name,'de',{numeric:true}));navigator.storage?.persist?.().catch(()=>{});
+  await vArbeit(async()=>{const ganz=fs.reduce((a,f)=>a+f.size,0)||1;let fertig=0,i=0;
+    for(const f of fs){i++;const keys=[],teile=[],T=16<<20;try{for(let p=0;p<f.size;p+=T){vStop();vMelde((fertig+p)/ganz,`Lese Video ${i} von ${fs.length}`);teile.push(await ablegen(await f.slice(p,p+T).arrayBuffer(),keys))}
+        const k=new File(teile,f.name,{type:f.type,lastModified:f.lastModified}),m=await liesVideo(k);if(!m)throw Error('Format');URL.revokeObjectURL(m.url);vl.push({name:f.name,datei:k,keys,dauer:m.dauer,mini:m.mini,b:m.b,h:m.h});vZeigen()}
+      catch(e){vWeg(keys);if(e.message==='ABBRUCH')break;if(/reicht nicht/.test(e.message)){voll=e.message+'. Es wurden nicht alle Videos übernommen.';break}weg.push(f.name)}fertig+=f.size}});
+  vZeigen();const t=voll||(weg.length?`Nicht lesbar: ${weg.join(', ')}. Liegt ein Video nur in iCloud, öffne es einmal in der Fotos-App.`:'');vInfo(t,!!t)}
+// Schreibt fortlaufend auf die Platte. Kleine Nachtraege am Dateianfang werden am Schluss eingesetzt
+function schreiber(keys){const teile=[],nach=[];let ende=0;return{strom:new WritableStream({async write(c){const u=c.data;let p=c.position,a=0;if(p<ende){a=Math.min(u.length,ende-p);nach.push([p,u.slice(0,a)]);p+=a}if(a<u.length){if(p!==ende)throw Error('Lücke in der Datei');const r=u.slice(a);teile.push({p,b:await ablegen(r.buffer,keys),n:r.length});ende=p+r.length}}}),
+  datei(){let l=teile;for(const[p,u]of nach)l=l.flatMap(t=>{const a=Math.max(p,t.p),z=Math.min(p+u.length,t.p+t.n);if(a>=z)return[t];return[{p:t.p,n:t.n,b:new Blob([t.b.slice(0,a-t.p),u.slice(a-p,z-p),t.b.slice(z-t.p)])}]});return l.map(t=>t.b)}}}
+const gleichC=(a,b)=>{const u=x=>{const d=x?.description;return d?new Uint8Array(d.buffer||d,d.byteOffset||0,d.byteLength):new Uint8Array()},p=u(a),q=u(b);return!!a&&!!b&&a.codec===b.codec&&a.codedWidth===b.codedWidth&&a.codedHeight===b.codedHeight&&a.sampleRate===b.sampleRate&&a.numberOfChannels===b.numberOfChannels&&p.length===q.length&&p.every((v,i)=>v===q[i])};
+async function verbinden(lauf){const MB=window.Mediabunny,keys=[],offen=[];let out=null;
+  try{const t=[];for(const v of vl){const e=new MB.Input({source:new MB.BlobSource(v.datei),formats:MB.ALL_FORMATS});offen.push(e);const vt=await e.getPrimaryVideoTrack(),at=await e.getPrimaryAudioTrack();if(!vt)throw Error(`„${v.name}“ enthält kein Bild`);const t0=await vt.getFirstTimestamp();t.push({v,vt,at,t0,d:await vt.computeDuration()-t0,vc:await vt.getDecoderConfig(),ac:at&&await at.getDecoderConfig()})}
+    const e=t[0],ganz=t.reduce((a,x)=>a+x.d,0),bildK=t.every(x=>x.vt.codec&&x.vt.codec===e.vt.codec&&x.vt.rotation===e.vt.rotation&&gleichC(x.vc,e.vc)),tonK=t.every(x=>x.at&&x.at.codec===e.at?.codec&&gleichC(x.ac,e.ac));
+    let ac=tonK?e.at.codec:null,vc=bildK?e.vt.codec:null;const B=e.vt.displayWidth&~1,H2=e.vt.displayHeight&~1,rate=Object.values(AUFL).find(a=>a[0]*a[1]>=B*H2*.9)?.[2]||35e6;
+    if(!ac)ac=await MB.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,bitrate:192000})?'aac':'pcm-s16';
+    if(!vc){if(!window.VideoEncoder)throw Error('Die Videos sind unterschiedlich aufgebaut, und dieser Browser kann sie nicht neu berechnen');for(const k of['avc','hevc'])if(!vc&&await MB.canEncodeVideo(k,{width:B,height:H2,bitrate:rate}))vc=k;if(!vc)throw Error('Dieses Gerät kann die Videos nicht neu berechnen')}
+    const mp4=!/^pcm/.test(ac),w=schreiber(keys),fmt={fastStart:false};out=new MB.Output({format:mp4?new MB.Mp4OutputFormat(fmt):new MB.MovOutputFormat(fmt),target:new MB.StreamTarget(w.strom,{chunked:true})});
+    const cv=bildK?null:document.createElement('canvas');let x=null;if(cv){cv.width=B;cv.height=H2;x=cv.getContext('2d',{alpha:false})}
+    const vq=bildK?new MB.EncodedVideoPacketSource(vc):new MB.CanvasSource(cv,{codec:vc,bitrate:rate,keyFrameInterval:2}),aq=tonK?new MB.EncodedAudioPacketSource(ac):new MB.AudioBufferSource(mp4?{codec:'aac',bitrate:192000}:{codec:'pcm-s16'});
+    out.addVideoTrack(vq,bildK?{rotation:e.vt.rotation}:{});out.addAudioTrack(aq);await out.start();
+    let ab=0,uhr=0,block=0,nr=0,probe=0,zuletzt=0,v1=true,a1=true;const T0=performance.now();
+    for(const c of t){nr++;
+      const bilder=async function*(){if(bildK){for await(const p of new MB.EncodedPacketSink(c.vt).packets())yield[p.timestamp-c.t0,()=>{const m=v1?{decoderConfig:c.vc}:undefined;v1=false;return vq.add(p.clone({timestamp:Math.max(0,ab+p.timestamp-c.t0)}),m)}]}
+        else{let n=0;for await(const q of new MB.VideoSampleSink(c.vt).samples()){const u=q.timestamp-c.t0;yield[u,async()=>{const k=Math.min(B/q.displayWidth,H2/q.displayHeight),bw=q.displayWidth*k,bh=q.displayHeight*k;x.fillStyle='#000';x.fillRect(0,0,B,H2);q.draw(x,(B-bw)/2,(H2-bh)/2,bw,bh);const d=q.duration||1/30;q.close();await vq.add(Math.max(0,ab+u),d,{keyFrame:!n++})}]}}};
+      const toene=async function*(){if(tonK){for await(const p of new MB.EncodedPacketSink(c.at).packets()){const u=p.timestamp-c.t0,f=ac==='aac'?(block=Math.max(block,p.duration||0)):p.duration||1024/48000;if(u>=c.d-.001)break;if(ab+u<uhr-f/2-1e-6)continue;if(ab+u>uhr+f)uhr=ab+u; // Tonbloecke lueckenlos aneinander, Abweichung hoechstens ein halber Block, summiert sich nicht
+            yield[u,()=>{const m=a1?{decoderConfig:c.ac}:undefined,z=uhr;a1=false;uhr+=f;return aq.add(p.clone({timestamp:z}),m)}]}}
+        else for(let u=0;u<c.d-1e-4;u+=20){const z=Math.min(c.d,u+20);yield[u,async()=>{const bis=Math.round((ab+z)*48000),o=new OfflineAudioContext(2,Math.max(1,bis-probe),48000);probe=bis;if(c.at)for await(const{buffer:b,timestamp:s}of new MB.AudioBufferSink(c.at).buffers(c.t0+u,c.t0+z)){const q=o.createBufferSource(),w=s-c.t0-u;q.buffer=b;q.connect(o.destination);q.start(Math.max(0,w),Math.max(0,-w))}await aq.add(await o.startRendering())}]}};
+      const I=[bilder(),toene()],k=[await I[0].next(),await I[1].next()];
+      while(!k[0].done||!k[1].done){if(lauf.stop)throw Error('ABBRUCH');const i=k[0].done?1:k[1].done?0:k[0].value[0]<=k[1].value[0]?0:1,u=k[i].value[0];await k[i].value[1]();k[i]=await I[i].next();
+        if(performance.now()-zuletzt>200){zuletzt=performance.now();const p=Math.min(1,(ab+u)/ganz),rest=p>.04?(zuletzt-T0)/p*(1-p)/1000:0;vMelde(p,`Video ${nr} von ${t.length}`+(rest>5?`, noch etwa ${rest>90?Math.round(rest/60)+' min':Math.round(rest)+' s'}`:''));await pause()}}
+      ab+=c.d}
+    vMelde(1,'Schließe Datei ab');await out.finalize();
+    const name=(($('#vname').value.trim()||'Diashow gesamt').replace(/[<>:"/|?*\\\x00-\x1f]/g,'_'))+(mp4?'.mp4':'.mov'),f=new File(w.datei(),name,{type:mp4?'video/mp4':'video/quicktime'});return{datei:f,url:URL.createObjectURL(f),keys,neu:!bildK,dauer:ab}}
+  catch(e){await out?.cancel?.().catch(()=>{});vWeg(keys);throw e}finally{offen.forEach(e=>e.dispose?.())}}
+$('#vlos').onclick=async()=>{vFertigWeg();let t='',warn=false;
+  await vArbeit(async lauf=>{try{vMelde(0,'Prüfe Videos');vda=await verbinden(lauf);t=`Fertig: ${mmss(vda.dauer)} Minuten, ${Math.max(1,Math.round(vda.datei.size/1e6))} MB.`+(vda.neu?' Die Videos waren unterschiedlich aufgebaut und wurden neu berechnet.':'')}catch(e){warn=e.message!=='ABBRUCH';t=warn?`Das Verbinden hat nicht geklappt: ${e.message}.`:'Abgebrochen.'}});
+  if(vda){$('#vda').hidden=false;$('#vlad').href=vda.url;$('#vlad').download=vda.datei.name;$('#vsich').hidden=!navigator.canShare?.({files:[vda.datei]});if(!$('#vsich').hidden)t+=' Tippe auf „Video sichern“.'}vInfo(t,warn)};
+$('#vfs').onclick=()=>{if(vlauf){vlauf.stop=true;$('#vfs').disabled=true;$('#vft').textContent='Breche ab …'}};
+$('#vsich').onclick=async()=>{try{await navigator.share({files:[vda.datei]})}catch(e){if(e.name!=='AbortError')vInfo('Teilen ging nicht. Nutze „Video herunterladen“.',true)}};
+$('#vplus').onclick=()=>{const alt=$('#vwahl'),n=alt.cloneNode();n.onchange=()=>{const d=[...n.files];if(d.length)vHinzu(d)};alt.id='';felder.push(alt);alt.after(n);n.click()};
+$('#vleer').onclick=()=>{vl.forEach(v=>URL.revokeObjectURL(v.mini));vl=[];vFertigWeg();vTu('readwrite',o=>o.clear()).catch(()=>{});vZeigen();vInfo()};
+$('#vname').oninput=()=>vFertigWeg();
+$('#verbauf').onclick=()=>{stopp();$('#verb').showModal();vZeigen();if(!vda)vInfo()};$('#vzu').onclick=()=>$('#verb').close();$('#verb').oncancel=e=>{if(vlauf)e.preventDefault()};
+vTu('readwrite',o=>o.clear()).catch(()=>{}); // Reste vom letzten Mal
 /* ---------- Beim Oeffnen: letztes Projekt ---------- */
 const wiederherstellen=()=>arbeite('alt',async()=>{altOffen=false;const l=await dbTu('readonly',o=>o.get('projekt')).catch(()=>null);if(!l?.length)return;localStorage.setItem('diashow:start','1');$('#status').textContent='Stelle dein letztes Projekt wieder her';
   const d=[],ks=new Set(['projekt']);for(const e of l){halt();try{const t=[];for(const k of e.keys){ks.add(k);const b=await dbTu('readonly',o=>o.get(k));if(!b)throw 0;t.push(b instanceof ArrayBuffer?new Blob([b]):b)}d.push(new File(t,e.name,{type:e.type,lastModified:e.zeit}))}catch(x){}}
