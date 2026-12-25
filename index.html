@@ -107,7 +107,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><div class="liste" id="liste"></div></section>
 <div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="video">Video exportieren</button><button id="speichern">Shotcut-Datei erstellen</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><div id="zfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="zteilen">Shotcut-Datei sichern</button><a id="zlink">Shotcut-Datei herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
-<p class="leise" id="version">Version 19 vom 25.12.2026</p>
+<p class="leise" id="version">Version 20 vom 25.12.2026</p>
 </main>
 <dialog id="bib" aria-labelledby="btitel"><div class="kopf2"><div class="reihe"><h2 id="btitel">Meine Songs</h2><button id="bverw" aria-pressed="false">Verwalten</button><button id="bzu">Schließen</button></div>
 <input type="search" id="bsuche" placeholder="Suchen, zum Beispiel Strand oder Gitarre" aria-label="Songs suchen" autocomplete="off" autocorrect="off" spellcheck="false"><div id="bstimm" role="group" aria-label="Stimmung"></div></div>
@@ -380,6 +380,8 @@ async function analyse(puffer,melde){
       const hit=(z,o)=>{let s=0;for(const v of b){const c=Math.round(v+o);let m=0;for(let k=-3;k<=3;k++)m=Math.max(m,fl[z][c+k]||0);s+=m}return s/b.length},hp=P/2;
       if(hit(6,hp)>1.35*hit(6,0)&&hit(5,0)>1.1*hit(5,hp)){b=b.map((v,i)=>((k0+i+H)*P)+hp).filter(v=>v<F);
         b=b.map(v=>{let m=0,q=v;for(let k=-3;k<=3;k++){const f=Math.round(v)+k;if((glatt[f]||0)>m){m=glatt[f];q=f}}return v+(q-v)*.3});if(b[0]-P>0&&hoer(Math.round(b[0]-P)))b.unshift(b[0]-P)}}}
+  /* Beginnt der Song sofort, kann der erste Schlag rechnerisch knapp vor dem Anfang liegen */
+  b=b.map(v=>v<0&&v>-.08*fps?0:v).filter((v,i,a)=>v>=0&&v<F-.5&&(!i||v>a[i-1]));if(b.length<8)return{beats:[]};
   /* Takt */
   const nb=b.length,spitze=z=>{const v=b.map(i=>{let m=0;for(let k=-3;k<=3;k++)m=Math.max(m,fl[z][Math.round(i)+k]||0);return m});const m=v.reduce((a,c)=>a+c,0)/nb,s=Math.sqrt(v.reduce((a,c)=>a+(c-m)**2,0)/nb)||1;return v.map(c=>(c-m)/s)};
   const bass=spitze(0),snare=spitze(3),hihat=spitze(5);
@@ -820,7 +822,7 @@ async function laden(dateien){
         if(a.beats.length<8)hin.push(`${f.name}: kein Takt gefunden.`);else lieder.push(Object.assign(a,{name:f.name,puffer:p,dauer:p.duration,erster:Math.min(e/p.sampleRate,a.beats[0]),an:true,datei:f,k:marke(f),erkannt:a.takt,auf:standard(a.takt),oft:1}))}
       else{const m=/\.(mp4|mov|m4v)$/i.test(f.name)?await liesVideo(f):await liesBild(f);if(!m){hin.push(`${f.name}: Der Browser kann diese Datei nicht lesen.`);continue}
         if(!m.zeit){m.ord=m.ord||lokal(new Date((quelle.get(f)?.von||f).lastModified));m.unsicher='Kein Aufnahmedatum gefunden. Es wird keins eingeblendet.'}m.name=quelle.get(f)?.pfad||f.name;m.datei=f;m.k=marke(quelle.get(f)?.von||f);m.an=!(m.art==='video'&&m.dauer<1);m.text=deutsch(m.zeit);medien.push(m)}
-    }catch(e){if(e.halt)throw e;hin.push(`${f.name}: ${e.message}`)}}
+    }catch(e){if(e.halt)throw e;const lied=MUSIK.test(f.name);if(lied){schon.delete(marke(f));await kopieWeg(f)}hin.push(lied?`${f.name}: Dieser Song ließ sich nicht auswerten und wurde nicht übernommen (${e.message}).`:`${f.name}: ${e.message}`)}}
   halt();
   {const z=gespeichert();letzter=z||letzter;const n=anwenden(z,erst);if(n&&erst)hin.push({text:'Deine letzten Einstellungen für dieses Projekt sind wieder da.'})}
   ordnen();$('#dateien').disabled=false;$('#leeren').hidden=!medien.length&&!lieder.length;const un=medien.filter(m=>m.unsicher).length;if(un)hin.push({text:(un===1?'Eine Datei hat':`${un} Dateien haben`)+' kein Aufnahmedatum. Dort wird keins eingeblendet. Du kannst es unten in der Liste eintragen.'});
