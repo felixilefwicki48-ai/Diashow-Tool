@@ -33,16 +33,12 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .lied b{overflow-wrap:anywhere}.lied.zu{padding:10px 0}.lied.zu>:not(.kopfz),.lied.zu .kopfz>:not(label):not(.klapp){display:none!important}.lied.zu b{font-weight:400;color:var(--leise)}.klapp{margin-left:auto}
 .lied canvas{width:100%;height:54px;display:block;margin:8px 0;border-radius:6px;background:var(--bg);cursor:pointer}.lied canvas.ganz{height:64px;touch-action:pan-y}.lied canvas.lupe{height:124px;margin-bottom:4px;cursor:grab;touch-action:pan-y}.legende{font-size:13px;margin:0 0 12px}
 .zahl{font-variant-numeric:tabular-nums}
-#buehne{container-type:inline-size;position:relative;background:var(--buehne);aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:8px}
-#buehne.dunkel::after{content:'';position:absolute;inset:0;background:#000;z-index:3}
-#buehne .lage{position:absolute;inset:0;overflow:hidden;background:var(--buehne);z-index:0}#buehne .lage.vorn{z-index:1}#datum{z-index:2}
-#buehne .hg{position:absolute;inset:-12%;background-size:100% 100%;filter:blur(60px)}
-#buehne img,#buehne video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#datum{position:absolute;left:4%;right:4%;bottom:4.4%;text-align:center;color:#e0e0e0;font-family:Verdana,sans-serif;font-weight:700;-webkit-text-stroke:.16em #000;paint-order:stroke fill;font-size:2.24cqw}
+#buehne{--r:1.7778;--hoch:min(50vh,640px);position:relative;background:var(--buehne);aspect-ratio:var(--r);width:min(100%,calc(var(--hoch)*var(--r)));margin:0 auto;overflow:hidden;border-radius:8px}
+#buehne video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#leinwand{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
 #vor{display:grid;gap:14px}#bilanz,#knapp{margin:0}
 #ende{border-top:1px solid var(--linie);margin-top:18px;padding-top:16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}#ausl{flex:1 1 100%;max-width:420px}
 @media(min-width:1000px){#oben{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,40%);gap:16px;align-items:start}#vorschau{grid-column:2;grid-row:1;position:sticky;top:12px}#links{grid-column:1;grid-row:1;min-width:0}}
-@media(min-width:600px) and (max-width:999px){#vorschau{position:sticky;top:0;z-index:5;padding:14px 20px}#vorschau h2{display:none}#vor{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}}
+@media(min-width:600px) and (max-width:999px){#vorschau{position:sticky;top:0;z-index:5;padding:14px 20px}#vorschau h2{display:none}#buehne{--hoch:max(260px,34vh)}#vor{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}}
 .beat{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;margin:12px 0}
 .feld{border:0;padding:0;margin:0;min-width:0}.feld>span,.feld>legend{display:block;font-size:14px;color:var(--leise);margin:0 0 4px;padding:0}
 .schlaege{display:flex;gap:6px}.schlaege button{min-width:42px;padding:7px 0;font-variant-numeric:tabular-nums}
@@ -64,13 +60,15 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 .warn{color:var(--warn)}a{color:var(--eins)}
 #leiste{position:sticky;bottom:0;z-index:6;background:var(--karte);border:1px solid var(--linie);border-radius:10px;padding:14px 20px;margin-bottom:16px;box-shadow:0 -4px 18px #0002}
 #leiste input{flex:1 1 200px;min-width:0}
-:is(#bib,#verb){width:min(860px,calc(100vw - 24px));height:min(900px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid var(--linie);border-radius:12px;background:var(--karte);color:var(--text);overflow:hidden}:is(#bib,#verb)[open]{display:flex;flex-direction:column}:is(#bib,#verb)::backdrop{background:#000a}
-:is(#bib,#verb) .kopf2,:is(#bib,#verb) .fuss{flex:none;padding:16px 20px;display:grid;gap:12px}:is(#bib,#verb) .kopf2{border-bottom:1px solid var(--linie)}:is(#bib,#verb) .fuss{border-top:1px solid var(--linie);padding-bottom:max(16px,env(safe-area-inset-bottom))}:is(#bib,#verb) h2{margin:0;flex:1}:is(#bib,#verb) p{margin:0}
+:is(#bib,#verb,#zoom){width:min(860px,calc(100vw - 24px));height:min(900px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid var(--linie);border-radius:12px;background:var(--karte);color:var(--text);overflow:hidden}:is(#bib,#verb,#zoom)[open]{display:flex;flex-direction:column}:is(#bib,#verb,#zoom)::backdrop{background:#000a}
+:is(#bib,#verb,#zoom) .kopf2,:is(#bib,#verb,#zoom) .fuss{flex:none;padding:16px 20px;display:grid;gap:12px}:is(#bib,#verb,#zoom) .kopf2{border-bottom:1px solid var(--linie)}:is(#bib,#verb,#zoom) .fuss{border-top:1px solid var(--linie);padding-bottom:max(16px,env(safe-area-inset-bottom))}:is(#bib,#verb,#zoom) h2{margin:0;flex:1}:is(#bib,#verb,#zoom) p{margin:0}
 #bsuche{width:100%;font-size:16px}#bstimm{display:flex;gap:8px;overflow-x:auto;padding:3px}#bstimm button{flex:none;padding:6px 12px}
 :is(#bliste,#vliste){flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px;min-height:0}.bsong{border-bottom:1px solid var(--linie);padding:10px 0}.bsong .z{display:flex;gap:12px;align-items:center}.bsong .n{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .bsong .p{flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center}.bsong .p svg{width:18px;height:18px;fill:currentColor}.bsong .r{display:flex;gap:12px;align-items:center;padding:8px 0 0 58px}.bsong .t{flex:none;font-size:14px;color:var(--leise)}
 @media(min-width:700px){#bstimm{flex-wrap:wrap;max-height:142px;overflow:auto}}
-@media(max-width:560px){.bsong .z{flex-wrap:wrap}.bsong .n{flex-basis:calc(100% - 60px)}.bsong .k{margin-left:58px}:is(#bib,#verb) .kopf2,:is(#bib,#verb) .fuss{padding:12px 14px}:is(#bliste,#vliste){padding:0 14px}}
+@media(max-width:560px){.bsong .z{flex-wrap:wrap}.bsong .n{flex-basis:calc(100% - 60px)}.bsong .k{margin-left:58px}:is(#bib,#verb,#zoom) .kopf2,:is(#bib,#verb,#zoom) .fuss{padding:12px 14px}:is(#bliste,#vliste){padding:0 14px}}
+#zbuehne{flex:1;min-height:0;margin:14px 20px;display:grid;place-items:center;overflow:hidden}#zbild{border-radius:6px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#zoom .fuss{gap:10px}#zoom .fuss label.reihe>:last-child{flex:1 1 180px;min-width:0}#ztitel{overflow-wrap:anywhere}
+.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}.zwei label>span{display:block;font-size:14px;color:var(--leise);margin-bottom:4px}.zwei select{width:100%}
 [hidden]{display:none!important}
 .ding.vding{grid-template-columns:44px 92px minmax(0,1fr) auto}#vname{flex:1 1 200px;min-width:0}#vfort{flex:1 1 100%}#vfort progress{flex:1 1 200px}@media(max-width:900px){.ding.vding>*:nth-child(n){grid-column:auto}}@media(max-width:480px){.ding.vding{grid-template-columns:36px 70px minmax(0,1fr) auto}}
 </style>
@@ -90,7 +88,7 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <div id="rest" hidden>
 <div id="oben">
 <section id="vorschau"><h2>Vorschau</h2>
-<div id="vor"><div id="buehne"><div class="lage"><div class="hg"></div><img alt="" hidden><video muted playsinline hidden></video></div><div class="lage"><div class="hg"></div><img alt="" hidden><video muted playsinline hidden></video></div><div id="datum"></div></div>
+<div id="vor"><div id="buehne"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><canvas id="leinwand" role="img" aria-label="Vorschau der Diashow"></canvas></div>
 <div><div class="reihe"><button id="spiel" class="haupt">Abspielen</button><span id="uhr" class="zahl">0:00</span></div>
 <p style="margin:12px 0 8px"><input type="range" id="pos" min="0" max="1" step=".001" value="0" aria-label="Position in der Diashow"></p>
 <p id="bilanz" class="leise"></p><p id="knapp" class="warn"></p></div></div></section>
@@ -102,16 +100,18 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <label><span>Videoausschnitte: etwa <b id="vz" class="zahl"></b> Sekunden</span><input type="range" id="vdauer" min="3" max="40" step="1" value="13"></label>
 <label><span>Musik</span><select id="modus"><option value="folge">Songs hintereinander, so viele wie nötig</option><option value="passend">Bilddauer anpassen, damit die Musik genau reicht</option></select></label>
 <label><span>Ton der Videos</span><select id="ton"><option value="-10">leise unter der Musik</option><option value="0">normal</option><option value="-70">stumm</option></select></label>
-<label><span>Rand bei nicht passenden Bildern</span><select id="rand"><option value="1">unscharfer Hintergrund</option><option value="0">schwarz</option></select></label>
+<label><span>Seitenverhältnis</span><select id="format"><option value="16:9" selected>16:9 Querformat (Fernseher, iPad quer)</option><option value="9:16">9:16 Hochformat (Handy, Story)</option><option value="1:1">1:1 quadratisch</option><option value="4:3">4:3 quer</option><option value="3:4">3:4 hoch</option><option value="3:2">3:2 quer</option><option value="2:3">2:3 hoch</option><option value="4:5">4:5 hoch</option><option value="21:9">21:9 Kinoformat</option></select></label>
+<label><span>Bilder, die nicht ins Format passen</span><select id="rand"><option value="1">ganz zeigen, Rand unscharf</option><option value="0">ganz zeigen, Rand schwarz</option><option value="2">Format füllen, Überstand abschneiden</option></select></label>
+<label><span>Zoom-Fahrten in Fotos</span><select id="fahrt"><option value="aus" selected>keine</option><option value="sanft">sanft, abwechselnd hinein und heraus</option><option value="stark">deutlich, abwechselnd hinein und heraus</option></select></label>
 <label><span>Datum</span><select id="dat"><option value="left">unten links</option><option value="center" selected>unten in der Mitte</option><option value="right">unten rechts</option><option value="0">nicht einblenden</option></select></label>
 <label><span>Auflösung</span><select id="aufl"><option value="sd">SD (1024 × 576)</option><option value="hd" selected>HD (1920 × 1080)</option><option value="k2">2K (2560 × 1440)</option><option value="k4">4K (3840 × 2160)</option></select></label>
 </div>
 <div id="ende"><button id="aus" aria-pressed="false">Song langsam ausfaden</button><span id="rest-ton" class="leise"></span><label id="ausl" hidden><span class="leise">über die letzten <b id="ausz" class="zahl">8</b> Sekunden</span><input type="range" id="ausd" min="3" max="20" step="1" value="8"></label></div></section>
 </div></div>
-<section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Zieh ein Bild am Griff links nach oben oder unten, um es zu versetzen. Den Text des Datums kannst du hier oder später in Shotcut ändern. Lieblingsbilder stehen doppelt so lange.</p><p id="nachdatum" hidden><button>Wieder nach Datum sortieren</button></p><div class="liste" id="liste"></div></section>
-<div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="video">Video exportieren</button><button id="speichern">Shotcut-Datei erstellen</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><div id="zfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="zteilen">Shotcut-Datei sichern</button><a id="zlink">Shotcut-Datei herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
+<section><h2>Bilder und Videos</h2><p class="leise">Die Reihenfolge folgt der Aufnahmezeit. Zieh ein Bild am Griff links nach oben oder unten, um es zu versetzen. Den Text des Datums kannst du direkt hier ändern. Lieblingsbilder stehen doppelt so lange. Mit „Ausschnitt und Zoom“ stellst du ein einzelnes Bild oder Video genau ein.</p><p id="nachdatum" hidden><button>Wieder nach Datum sortieren</button></p><div class="liste" id="liste"></div></section>
+<div id="leiste"><div class="reihe"><label for="pname">Projektname</label><input id="pname" value="Diashow"><button class="haupt" id="video">Video exportieren</button></div><div id="vlauf" class="reihe" style="margin-top:10px" hidden><progress id="vbalken" max="1" value="0" style="flex:1 1 200px"></progress><span id="vtext" class="zahl"></span><button id="vstopp">Abbrechen</button></div><p id="vhinweis" class="leise" style="margin:8px 0 0"></p><div id="vfertig" class="reihe" style="margin-top:10px" hidden><button class="haupt" id="teilen">Video sichern</button><a id="vlink">Video herunterladen</a></div><p id="fertig" role="status" style="margin:8px 0 0"></p></div>
 </div>
-<p class="leise" id="version">Version 24 vom 25.12.2026</p>
+<p class="leise" id="version">Version 25 vom 26.12.2026</p>
 </main>
 <dialog id="verb" aria-labelledby="vtitel"><div class="kopf2"><div class="reihe"><h2 id="vtitel">Videos verbinden</h2><button id="vzu">Schließen</button></div>
 <p class="leise">Macht aus mehreren fertigen Videos ein einziges. Zieh sie am Griff in die richtige Reihenfolge. Dein Diashow-Projekt bleibt unverändert.</p></div>
@@ -121,6 +121,15 @@ input[type=range]{padding:0;accent-color:var(--eins);width:100%}
 <div class="reihe"><label for="vname">Name</label><input id="vname" value="Diashow gesamt"></div>
 <div class="reihe"><button class="haupt" id="vlos" disabled>Verbinden</button><button id="vplus">Videos hinzufügen</button><button id="vleer" hidden>Liste leeren</button></div></div>
 <input type="file" id="vwahl" accept="video/*" multiple hidden></dialog>
+<dialog id="zoom" aria-labelledby="ztitel"><div class="kopf2"><div class="reihe"><h2 id="ztitel"></h2><button class="haupt" id="zfertig">Fertig</button></div></div>
+<div id="zbuehne"><canvas id="zbild" role="img" aria-label="Ausschnitt des Bildes"></canvas></div>
+<div class="fuss"><div id="zseiten" class="reihe" role="group" aria-label="Anfang oder Schluss einstellen" hidden><button id="za">Anfang</button><button id="ze">Schluss</button></div>
+<p id="zinfo" class="leise"></p>
+<label class="reihe"><span class="leise">Zoom <b id="zwert" class="zahl"></b></span><input type="range" id="zregler" min="0" max="2.585" step=".01"></label>
+<div class="zwei"><label><span>Bewegung</span><select id="zart"><option value="auto"></option><option value="fest">fester Ausschnitt</option><option value="fahrt">eigene Zoom-Fahrt</option></select></label>
+<label><span>Ins Format einpassen</span><select id="zfuell"><option value="">wie alle</option><option value="0">ganz zeigen</option><option value="1">Format füllen</option></select></label>
+<label id="zverlauf" hidden><span>Verlauf</span><select id="zweich"><option value="1">weich anfahren und abbremsen</option><option value="0">gleichmäßig</option></select></label></div>
+<div class="reihe"><button id="zspiel">Fahrt ansehen</button><button id="ztausch" hidden>Richtung umkehren</button><button id="znull">Zurücksetzen</button></div></div></dialog>
 <dialog id="bib" aria-labelledby="btitel"><div class="kopf2"><div class="reihe"><h2 id="btitel">Meine Songs</h2><button id="bverw" aria-pressed="false">Verwalten</button><button id="bzu">Schließen</button></div>
 <input type="search" id="bsuche" placeholder="Suchen, zum Beispiel Strand oder Gitarre" aria-label="Songs suchen" autocomplete="off" autocorrect="off" spellcheck="false"><div id="bstimm" role="group" aria-label="Stimmung"></div></div>
 <div id="bliste"></div>
@@ -200,6 +209,11 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
 'use strict';
 const $=q=>document.querySelector(q),FPS=30,AUFL={sd:[1024,576,3e6],hd:[1920,1080,8e6],k2:[2560,1440,16e6],k4:[3840,2160,35e6]};
 let W=1920,H=1080,RATE=8e6;
+/* Seitenverhaeltnis: die kurze Seite kommt aus der Aufloesung, die lange waechst hoechstens bis 16:9 */
+function masse(){const s=AUFL[$('#aufl').value],[a,b]=$('#format').value.split(':').map(Number),mass=u=>{const r=Math.max(a,b)/Math.min(a,b);let k=u[1],l=k*r;if(l>u[0]){l=u[0];k=l/r}l=Math.round(l/2)*2;k=Math.round(k/2)*2;return a>=b?[l,k]:[k,l]};
+  [W,H]=mass(s);RATE=Math.round(s[2]*Math.max(.5,W*H/(s[0]*s[1])));$('#buehne').style.setProperty('--r',W/H);
+  for(const o of $('#aufl').options){const[w,h]=mass(AUFL[o.value]);o.textContent=`${{sd:'SD',hd:'HD',k2:'2K',k4:'4K'}[o.value]} (${w} × ${h})`}}
+masse();
 let medien=[],lieder=[],plan=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -497,87 +511,86 @@ function planen(){
   if($('#modus').value==='passend'){const a=lieder.filter(l=>l.an).length;let best=null;
     for(let x=1.2;x<=9;x+=.1){const q=rechne(x);if(q&&!q.wieder&&q.stuecke.length<=a)best=q;}
     p=best||rechne(1.2)}else p=rechne(s);
-  if(p)vonHand(p);plan=p;$('#tempo').disabled=$('#modus').value==='passend';$('#tz').textContent=(p?p.bildSek:s).toFixed(1).replace('.',',');$('#vz').textContent=$('#vdauer').value;
-  $('#spiel').disabled=$('#speichern').disabled=$('#video').disabled=!p;
+  if(p){vonHand(p);let k=0;for(const c of p.clips)c.nr=c.m.art==='bild'?k++:0}plan=p;$('#tempo').disabled=$('#modus').value==='passend';$('#tz').textContent=(p?p.bildSek:s).toFixed(1).replace('.',',');$('#vz').textContent=$('#vdauer').value;
+  $('#spiel').disabled=$('#video').disabled=!p;
   if(!p){schnitteMerken();$('#bilanz').textContent='Es fehlt noch Musik oder mindestens ein Bild.';return}
   const nb=p.clips.filter(c=>c.m.art==='bild').length,nv=p.clips.length-nb;
   $('#bilanz').innerHTML=`<b class="zahl">${mmss(p.laenge/FPS)}</b> Minuten, ${nb} ${nb===1?'Bild':'Bilder'}, ${nv} ${nv===1?'Video':'Videos'}, ${p.stuecke.length} ${p.stuecke.length===1?'Song':'Songs'}`;
   {const zu=nb>50;$('#vhinweis').textContent=zu?`Du hast ${nb} Bilder ausgewählt. Ich empfehle höchstens 50, sonst kann der Speicher knapp werden.`:'Lass die App während des Exports im Vordergrund. Bis etwa 50 Bilder pro Video sind sinnvoll.';$('#vhinweis').className=zu?'warn':'leise'}
   $('#video').disabled=!!baut;if(!baut)videoWeg();
   {const l=p.stuecke[p.stuecke.length-1],r=songEnde(l.l)-(l.ab+l.bis-l.von)/FPS;$('#rest-ton').textContent=r>5?`Der letzte Song wäre noch ${mmss(r)} Minuten länger und wird am Ende ausgeblendet.`:'Der letzte Song passt gut zur Länge.'}
-  if(W>1920&&!($('#vhinweis').className==='warn')){$('#vhinweis').textContent=`${W>3000?'4K':'2K'} braucht auf dem iPad viel Speicher und Zeit. Wenn der Export abbricht, nimm HD.`;$('#vhinweis').className='warn'}
+  if($('#aufl').value[0]==='k'&&!($('#vhinweis').className==='warn')){$('#vhinweis').textContent=`${$('#aufl').value==='k4'?'4K':'2K'} braucht auf dem iPad viel Speicher und Zeit. Wenn der Export abbricht, nimm HD.`;$('#vhinweis').className='warn'}
   $('#knapp').textContent=p.wieder?'Die Musik reicht nicht. Sie beginnt am Ende von vorn. Füge Songs hinzu oder verkürze die Bilddauer.':'';
   schnitteMerken();if(!laeuft)zeige(+$('#pos').value*p.laenge/FPS)}
 
 /* Ausblenden in Sekunden: am Ende der Diashow auf Wunsch lang, zwischen Songs kurz */
 const ausSek=i=>{const s=plan.stuecke[i],n=(s.bis-s.von)/FPS;return i===plan.stuecke.length-1&&$('#aus').getAttribute('aria-pressed')==='true'?Math.min(+$('#ausd').value,n*.8):Math.min(1.5,n*.5)};
 
-/* ---------- Shotcut-Projekt ---------- */
-const tc=n=>{const s=n/FPS;return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+(s%60).toFixed(3).padStart(6,'0')};
-function projekt(N){
-  const P=(k,v)=>`<property name="${k}">${esc(v)}</property>\n`,ton=+$('#ton').value,rand=$('#rand').value==='1',ort=$('#dat').value,mitDatum=ort!=='0',E=plan.laenge;
-  const filt=(sv,na,a,b,o)=>`<filter in="${tc(a)}" out="${tc(b)}">\n`+P('mlt_service',sv)+P('shotcut:filter',na)+o.map(x=>P(...x)).join('')+'</filter>\n';
-  const blende=(a,b,fi,fo,sv,na,lo,hi)=>{const n=b-a,al=sv==='brightness'?[['alpha',1]]:[];return(fi?filt(sv,'fadeIn'+na,a,b,[['level',`${tc(0)}=${lo};${tc(fi-1)}=${hi}`],['shotcut:animIn',tc(fi)],...al]):'')+(fo?filt(sv,'fadeOut'+na,a,b,[['level',`${tc(n-fo+1)}=${hi};${tc(n)}=${lo}`],['shotcut:animOut',tc(fo)],...al]):'')};
-  const datum=(a,b,t)=>mitDatum&&t?filt('dynamictext','dynamicText',a,b,[['argument',t.replace(/#/g,'\\#')],['geometry','4% 90.8% 92% 4.8% 1'],['family','Verdana'],['size',100],['weight',700],['style','normal'],['fgcolour','#ffe0e0e0'],['bgcolour','#00000000'],['olcolour','#ff000000'],['outline',5],['pad',0],['halign',ort],['valign','middle'],['opacity',1],['shotcut:usePointSize',0]]):'';
-  const unscharf=(m,a,b)=>{const q=Math.min(W/m.b,H/m.h),w=m.b*q,h=m.h*q;if(!rand||(w>W-6&&h>H-6))return'';const p=v=>v.toFixed(4)+'%',ww=w<W-6?w-2:w,hh=h<H-6?h-2:h;
-    return filt('pillar_echo','blur_pad',a,b,[['rect',`${p((W-ww)/2/W*100)} ${p((H-hh)/2/H*100)} ${p(ww/W*100)} ${p(hh/H*100)} 1`],['blur',10]])};
-  let pr='',v='';
-  plan.clips.forEach((c,i)=>{const n=c.bis-c.von,m=c.m,letzt=i===plan.clips.length-1;
-    if(m.art==='bild'){const L=FPS*600;pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',N(m))+P('ttl',1)+P('aspect_ratio',1)+P('mlt_service','qimage')+P('seekable',1)+P('shotcut:caption',N(m))+unscharf(m,0,n-1)+datum(0,n-1,m.text)+blende(0,n-1,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';v+=`<entry producer="clip${i}" in="${tc(0)}" out="${tc(n-1)}"/>\n`}
-    else{const L=Math.floor(m.dauer*FPS)-1,a=Math.max(0,Math.min(Math.round(start(m,n/FPS)*FPS),L-n)),b=Math.min(a+n-1,L-1),g=m.stumm?-70:ton;
-      pr+=`<producer id="clip${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',N(m))+P('mlt_service','avformat')+P('seekable',1)+P('shotcut:skipConvert',1)+P('shotcut:caption',N(m))+unscharf(m,a,b)+datum(a,b,m.text)+filt('volume','audioGain',a,b,[['window',75],['max_gain','20dB'],['level',g]])+blende(a,b,10,letzt?30:10,'volume','Volume',-60,0)+blende(a,b,i||c.von?0:15,letzt?45:0,'brightness','Brightness',0,1)+'</producer>\n';
-      v+=`<entry producer="clip${i}" in="${tc(a)}" out="${tc(b)}"/>\n`}});
-  let mu='';plan.stuecke.forEach((s,i)=>{const L=Math.floor(s.l.dauer*FPS)-1,n=s.bis-s.von,a=s.ab,b=Math.min(a+n-1,L-1);
-    pr+=`<producer id="musik${i}" in="${tc(0)}" out="${tc(L-1)}">\n`+P('length',tc(L))+P('eof','pause')+P('resource',N(s.l))+P('mlt_service','avformat')+P('seekable',1)+P('video_index',-1)+P('shotcut:caption',N(s.l))+blende(a,b,i?4:s.l.start!=null?2:0,0,'volume','Volume',-60,0)+(()=>{const m=b-a,o=Math.round(ausSek(i)*FPS),p=(q,v)=>`${tc(Math.round(m-o*(1-q)))}=${v}`;return filt('volume','fadeOutVolume',a,b,[['level',o>60?[p(0,0),p(.5,-6),p(.75,-12),p(.9,-20),p(1,-60)].join(';'):[p(0,0),p(1,-60)].join(';')],['shotcut:animOut',tc(o)]])})()+'</producer>\n';
-    mu+=`<entry producer="musik${i}" in="${tc(a)}" out="${tc(b)}"/>\n`+(b-a+1<n?`<blank length="${tc(n-(b-a+1))}"/>\n`:'')});
-  let mk='',j=0;for(const s of plan.stuecke){for(let i=0;i<=s.l.beats.length-1;i+=.5){if(!darf(s.l,i)&&!plan.clips.some(c=>(c.vers||c.schub)&&c.stueck===s&&c.auto+c.vers===i))continue;const f=Math.round(schlag(s.l,i)*FPS)-s.ab+s.von;if(f<s.von||f>=s.bis)continue;const nr=nrVon(s.l,i)+(i%1?'+':''),eins=nr==='1';
-    mk+=`<properties name="${j++}">\n`+P('text',nr)+P('start',tc(f))+P('end',tc(f))+P('color',eins?'#008080':'#A05A00')+'</properties>\n'}}
-  const tr=(a,b,o)=>'<transition>\n'+P('a_track',a)+P('b_track',b)+o.map(x=>P(...x)).join('')+'</transition>\n',mix=b=>tr(0,b,[['mlt_service','mix'],['always_active',1],['sum',1]]);
-  return`<?xml version="1.0" standalone="no"?>
-<mlt LC_NUMERIC="C" version="7.22.0" title="Shotcut" producer="main_bin">
-<profile description="${W}x${H} 30 fps" width="${W}" height="${H}" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="30" frame_rate_den="1" colorspace="709"/>
-<playlist id="main_bin">
-${P('xml_retain',1)}</playlist>
-<producer id="black" in="${tc(0)}" out="${tc(E-1)}">
-${P('length',tc(E))}${P('eof','pause')}${P('resource',0)}${P('aspect_ratio',1)}${P('mlt_service','color')}${P('mlt_image_format','rgba')}${P('set.test_audio',0)}</producer>
-<playlist id="background">
-<entry producer="black" in="${tc(0)}" out="${tc(E-1)}"/>
-</playlist>
-${pr}<playlist id="playlist0">
-${P('shotcut:video',1)}${P('shotcut:name','Bilder und Videos')}${plan.clips[0].von?`<blank length="${tc(plan.clips[0].von)}"/>\n`:''}${v}</playlist>
-<playlist id="playlist1">
-${P('shotcut:audio',1)}${P('shotcut:name','Musik')}${mu}</playlist>
-<tractor id="tractor0" title="Shotcut" global_feed="1" in="${tc(0)}" out="${tc(E-1)}">
-${P('shotcut',1)}${P('shotcut:projectAudioChannels',2)}${P('shotcut:projectFolder',0)}<properties name="shotcut:markers">
-${mk}</properties>
-<track producer="background"/>
-<track producer="playlist0"/>
-<track producer="playlist1" hide="video"/>
-${mix(1)}${tr(0,1,[['version','0.1'],['mlt_service','frei0r.cairoblend'],['threads',0],['disable',1]])}${mix(2)}</tractor>
-</mlt>
-`}
 const start=(m,n)=>m.ab==null?Math.max(0,(m.dauer-n)/2):Math.min(m.ab,Math.max(0,m.dauer-n-.1));
 
+/* ---------- Gemeinsame Zeichenlogik: Vorschau, Feinschliff und Export zeichnen mit genau diesen Funktionen. Alle Masse in Pixeln des fertigen Videos (W x H) ---------- */
+const MITTE=()=>({z:1,x:.5,y:.45}),FAHRT={sanft:1.12,stark:1.25};
+// Ausschnitt {z,x,y}: z = Vergroesserung, x und y = Punkt im Bild (0 bis 1), der in der Mitte stehen soll
+const fuellt=m=>m.fuell??($('#rand').value==='2');
+function kasten(m,b,h,s){const f=(fuellt(m)?Math.max:Math.min)(W/b,H/h)*s.z,w=b*f,k=h*f,ort=(g,n,p)=>g<=n+.01?(n-g)/2:Math.max(n-g,Math.min(0,n/2-p*g));return[ort(w,W,s.x),ort(k,H,s.y),w,k]}
+// Anfang und Ende der Zoom-Fahrt. Ohne eigene Einstellung gilt die Automatik fuer Fotos: abwechselnd hinein und heraus
+function fahrt(m,nr=0){const z=m.zoom;if(z)return z.art==='fahrt'?{a:z.a,e:z.e,weich:z.weich}:{a:z.a,e:z.a};
+  const v=m.art==='bild'&&FAHRT[$('#fahrt').value];if(!v)return{a:MITTE(),e:MITTE()};
+  const nah={z:v,x:[.5,.4,.6][nr%3],y:.47};return nr%2?{a:nah,e:MITTE(),weich:true}:{a:MITTE(),e:nah,weich:true}}
+const steht=f=>f.a.z===f.e.z&&f.a.x===f.e.x&&f.a.y===f.e.y;
+// Lage des Bildes zum Zeitpunkt p (0 bis 1). Der Zoom waechst gleichmaessig fuers Auge, das Bild bleibt dabei immer im Rahmen
+function lageBei(m,b,h,f,p){const A=kasten(m,b,h,f.a);if(steht(f))return A;const E=kasten(m,b,h,f.e);p=Math.max(0,Math.min(1,p));if(f.weich)p=p*p*(3-2*p);
+  const r=E[2]/A[2],q=Math.abs(r-1)<1e-4?p:(r**p-1)/(r-1);return A.map((v,i)=>v+(E[i]-v)*q)}
+function weich(q){ // stark unscharfer Hintergrund ohne ctx.filter (fehlt in Safari)
+  const g=Math.sqrt(5184/(W*H)),w=Math.max(12,Math.round(W*g)),h=Math.max(12,Math.round(H*g)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(q,0,0,w,h);const im=x.getImageData(0,0,w,h);let a=Float32Array.from(im.data);
+  const zug=(n,m,ds,dl,R)=>{const b=new Float32Array(a.length);for(let l=0;l<m;l++)for(let k=0;k<3;k++){let s=0;const p=i=>a[(l*dl+Math.max(0,Math.min(n-1,i))*ds)*4+k];for(let i=-R;i<=R;i++)s+=p(i);for(let i=0;i<n;i++){b[(l*dl+i*ds)*4+k]=s/(2*R+1);s+=p(i+R+1)-p(i-R)}}a=b};
+  for(let i=0;i<3;i++){zug(w,h,1,w,5);zug(h,w,w,1,4)}
+  for(let i=0;i<w*h;i++){for(let k=0;k<3;k++)im.data[i*4+k]=a[i*4+k];im.data[i*4+3]=255}x.putImageData(im,0,0);return c}
+// Hintergrund je Bild merken. Er ist winzig und wird beim Zeichnen vergroessert
+function hinten(m,q){if($('#rand').value==='0')return null;const k=W+'x'+H;if(m.hg?.k!==k)m.hg={k,c:weich(q)};return m.hg.c}
+// q: Quelle fuer den Hintergrund, setz(x,y,w,h) zeichnet das eigentliche Bild
+function malBild(x,m,b,h,f,p,q,setz){const[l,o,w,k]=lageBei(m,b,h,f,p);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  if(w<W-1||k<H-1){const g=(w<W-6||k<H-6)&&hinten(m,q);if(g)x.drawImage(g,-W*.02,-H*.02,W*1.04,H*1.04);else{x.fillStyle='#000';x.fillRect(0,0,W,H)}}
+  setz(l,o,w,k)}
+function malDatum(x,t){const o=$('#dat').value,k=Math.min(W,H),p=o==='left'?W*.04:o==='right'?W*.96:W/2,y=H-k*.068;if(!t||o==='0')return;x.save();let g=43*k/1080;const satz=()=>x.font=`700 ${g}px Verdana, "DejaVu Sans", sans-serif`;satz();const br=x.measureText(t).width;if(br>W*.92){g*=W*.92/br;satz()}x.textAlign=o;x.textBaseline='middle';x.lineJoin='round';x.lineWidth=g*5/43;x.strokeStyle='#000';x.fillStyle='#e0e0e0';x.strokeText(t,p,y);x.fillText(t,p,y);x.restore()}
+// Helligkeit am Anfang und Ende der Diashow, n in Videobildern
+const hell=n=>{const an=plan.clips[0].von,N=plan.laenge;return Math.max(0,Math.min(1,an?(n<an?0:1):n/15,(N-1-n)/45))};
+const dunkler=(x,h)=>{if(h<1){x.fillStyle=`rgba(0,0,0,${1-h})`;x.fillRect(0,0,W,H)}};
+const anteil=(c,n)=>(n-c.von)/Math.max(1,c.bis-c.von-1);
+
 /* ---------- Vorschau ---------- */
-let ctx=null,laeuft=null,quellen=[],aktuell=null;
+let ctx=null,laeuft=null,quellen=[],aktuell=null,zeigt=0;
 const audio=()=>ctx||(ctx=new AudioContext());
-const lagen=[...document.querySelectorAll('.lage')].map(d=>({d,hg:d.querySelector('.hg'),im:d.querySelector('img'),vi:d.querySelector('video'),c:null}));
+const lagen=[...document.querySelectorAll('#buehne video')].map(vi=>({vi,c:null,da:false}));
 const videoZeit=(c,t)=>start(c.m,(c.bis-c.von)/FPS)+Math.max(0,t-c.von/FPS);
-function fuelle(l,c,t){l.c=c;l.hg.style.backgroundImage=$('#rand').value==='1'?`url(${c.m.mini})`:'none';l.im.hidden=c.m.art!=='bild';l.vi.hidden=c.m.art!=='video';l.vi.pause();
-  if(c.m.art==='bild'){if(l.im.src!==c.m.mini)l.im.src=c.m.mini;l.im.decode?.().catch(()=>{})}
-  else{if(l.vi.src!==c.m.url){l.vi.poster=c.m.mini;l.vi.src=c.m.url;l.vi.load()}l.vi.currentTime=videoZeit(c,t)}}
+// Scharfe Fotos fuer die Vorschau: nur die letzten vier bleiben im Speicher, bis dahin springt das Vorschaubild ein
+const scharf=new Map();
+function holScharf(m){if(m.art!=='bild'||scharf.has(m))return;const e={b:null};scharf.set(m,e);kleinBild(m.datei,1440).then(b=>{if(scharf.get(m)!==e){b?.close();return}e.b=b;if(b&&aktuell?.m===m&&!laeuft)malVorschau(zeigt)});
+  while(scharf.size>4){const[k,v]=scharf.entries().next().value;scharf.delete(k);v.b?.close()}}
+function miniVon(m){if(!m.mb&&m.mini){m.mb=new Image();m.mb.onload=()=>{if(aktuell?.m===m)malVorschau(zeigt)};m.mb.src=m.mini}return m.mb?.complete&&m.mb.naturalWidth?m.mb:null}
+function fuelle(l,c,t){l.c=c;l.vi.pause();miniVon(c.m);
+  if(c.m.art==='bild'){scharf.has(c.m)&&scharf.set(c.m,(e=>(scharf.delete(c.m),e))(scharf.get(c.m)));holScharf(c.m);return}
+  if(l.vi.src!==c.m.url){l.da=false;l.vi.src=c.m.url;l.vi.load()}l.vi.currentTime=videoZeit(c,t)}
+lagen.forEach(l=>['seeked','loadeddata'].forEach(n=>l.vi.addEventListener(n,()=>{if(l.vi.readyState>=2&&!l.vi.seeking)l.da=true;if(!laeuft&&aktuell&&l.c===aktuell)malVorschau(zeigt)})));
+function malVorschau(t){const c=aktuell,cv=$('#leinwand');if(!c||!plan)return;zeigt=t;
+  const br=Math.min(1440/Math.max(1,H/W),Math.max(320,cv.clientWidth*Math.min(2,devicePixelRatio||1))),w=Math.round(br),h=Math.round(br*H/W);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const x=cv.getContext('2d',{alpha:false}),m=c.m,l=lagen.find(l=>l.c===c),mini=miniVon(m);x.setTransform(w/W,0,0,h/H,0,0);let q=null,b=m.b,k=m.h;
+  if(m.art==='bild'){q=scharf.get(m)?.b||mini;if(q){b=q.naturalWidth||q.width;k=q.naturalHeight||q.height}}
+  else{const v=l?.vi;if(v&&v.readyState>=2&&!v.seeking)l.da=true;if(v&&l.da&&v.videoWidth){q=v;b=v.videoWidth;k=v.videoHeight}else q=mini}
+  if(!q){x.fillStyle='#000';x.fillRect(0,0,W,H);return}
+  malBild(x,m,b,k,fahrt(m,c.nr),anteil(c,t*FPS),mini||q,(...o)=>x.drawImage(q,...o));malDatum(x,m.text);if(laeuft)dunkler(x,hell(t*FPS))}
 function zeige(t){if(!plan)return;const f=t*FPS+.01,i=Math.max(0,plan.clips.findIndex(c=>f<c.bis)),c=f>=plan.laenge?plan.clips[plan.clips.length-1]:plan.clips[i];
-  $('#buehne').classList.toggle('dunkel',!!laeuft&&f<plan.clips[0].von);
   $('#uhr').textContent=mmss(t)+' / '+mmss(plan.laenge/FPS);
-  if(aktuell!==c){let v=lagen.find(l=>l.c===c);if(!v){v=lagen.find(l=>!l.d.classList.contains('vorn'))||lagen[0];fuelle(v,c,t)}
-    const h=lagen.find(l=>l!==v);v.d.classList.add('vorn');h.d.classList.remove('vorn');h.vi.pause();aktuell=c;
-    $('#datum').textContent=$('#dat').value!=='0'?c.m.text:'';$('#datum').style.textAlign=$('#dat').value;
+  if(aktuell!==c){let v=lagen.find(l=>l.c===c);if(!v){v=lagen.find(l=>!l.c||l.c!==aktuell)||lagen[0];fuelle(v,c,t)}
+    const h=lagen.find(l=>l!==v);h.vi.pause();aktuell=c;
     if(c.m.art==='video'&&laeuft)v.vi.play().catch(()=>{});
     const n=plan.clips[plan.clips.indexOf(c)+1];if(n)setTimeout(()=>{if(aktuell===c&&plan.clips.includes(n))fuelle(h,n,n.von/FPS)},60)}
-  if(c.m.art==='video'&&!laeuft){const v=lagen.find(l=>l.c===c);if(v)v.vi.currentTime=videoZeit(c,t)}
+  if(c.m.art==='video'&&!laeuft){const v=lagen.find(l=>l.c===c);if(v){v.vi.currentTime=videoZeit(c,t);
+    if(v.vi.readyState<2&&!v.weckt){v.weckt=true;v.vi.play().catch(()=>{}).then(()=>{v.weckt=false;if(!laeuft){v.vi.pause();if(v.c===c&&aktuell===c)v.vi.currentTime=videoZeit(c,zeigt)}})}}} // Safari laedt erst nach play()
+  malVorschau(t);
   const st=plan.stuecke.find(s=>f<s.bis)||plan.stuecke[plan.stuecke.length-1];st.l.zt=t-(st.von-st.ab)/FPS;st.l.lupe?.()}
 const neuMalen=()=>{aktuell=null;lagen.forEach(l=>l.c=null)};
-function stopp(){quellen.forEach(q=>{try{q.stop()}catch(e){}});quellen=[];if(laeuft)cancelAnimationFrame(laeuft.raf);laeuft=null;lagen.forEach(l=>l.vi.pause());$('#spiel').textContent='Abspielen';document.querySelectorAll('.hoer').forEach(b=>b.textContent='Mit Klick anhören');document.querySelectorAll('.horch').forEach(b=>b.textContent='Ab hier anhören')}
+function stopp(){quellen.forEach(q=>{try{q.stop()}catch(e){}});quellen=[];const lief=laeuft;if(laeuft)cancelAnimationFrame(laeuft.raf);laeuft=null;lagen.forEach(l=>l.vi.pause());if(lief&&plan&&aktuell)malVorschau(zeigt);$('#spiel').textContent='Abspielen';document.querySelectorAll('.hoer').forEach(b=>b.textContent='Mit Klick anhören');document.querySelectorAll('.horch').forEach(b=>b.textContent='Ab hier anhören')}
 $('#spiel').onclick=()=>{if(laeuft){stopp();return}spielen(+$('#pos').value*plan.laenge/FPS)};
 let lfd=0;
 async function spielen(t0){stopp();const nr=++lfd,a=audio();await a.resume();if(nr!==lfd||!plan)return;if(t0>plan.laenge/FPS-.5)t0=0;t0=Math.max(0,t0);const jetzt=a.currentTime+.08;
@@ -612,14 +625,7 @@ async function hoeren(l,kn,ohne){const war=kn.textContent==='Anhalten';stopp();i
 
 /* ---------- Fertiges Video ---------- */
 let baut=null,fertigVideo=null;
-function videoWeg(){paketWeg();if(fertigVideo?.url)URL.revokeObjectURL(fertigVideo.url);fertigVideo=null;$('#vfertig').hidden=true}
-function weich(q){ // stark unscharfer Hintergrund ohne ctx.filter (fehlt in Safari)
-  const w=96,h=54,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(q,0,0,w,h);const im=x.getImageData(0,0,w,h);let a=Float32Array.from(im.data);
-  const zug=(n,m,ds,dl,R)=>{const b=new Float32Array(a.length);for(let l=0;l<m;l++)for(let k=0;k<3;k++){let s=0;const p=i=>a[(l*dl+Math.max(0,Math.min(n-1,i))*ds)*4+k];for(let i=-R;i<=R;i++)s+=p(i);for(let i=0;i<n;i++){b[(l*dl+i*ds)*4+k]=s/(2*R+1);s+=p(i+R+1)-p(i-R)}}a=b};
-  for(let i=0;i<3;i++){zug(w,h,1,w,5);zug(h,w,w,1,4)}
-  for(let i=0;i<w*h;i++){for(let k=0;k<3;k++)im.data[i*4+k]=a[i*4+k];im.data[i*4+3]=255}x.putImageData(im,0,0);return c}
-function malDatum(x,t){const o=$('#dat').value,q=H/1080,p=o==='left'?W*.04:o==='right'?W*.96:W/2;if(!t||o==='0')return;x.save();x.font=`700 ${43*q}px Verdana, "DejaVu Sans", sans-serif`;x.textAlign=o;x.textBaseline='middle';x.lineJoin='round';x.lineWidth=5*q;x.strokeStyle='#000';x.fillStyle='#e0e0e0';x.strokeText(t,p,H*.932);x.fillText(t,p,H*.932);x.restore()}
-function rahmen(x,q,b,h){x.fillStyle='#000';x.fillRect(0,0,W,H);const f=Math.min(W/b,H/h),w=b*f,k=h*f;if($('#rand').value==='1'&&(w<W-6||k<H-6)){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(weich(q),-W*.02,-H*.02,W*1.04,H*1.04)}return[(W-w)/2,(H-k)/2,w,k]}
+function videoWeg(){if(fertigVideo?.url)URL.revokeObjectURL(fertigVideo.url);fertigVideo=null;$('#vfertig').hidden=true}
 async function clipTon(MB,c){const m=c.m,g=m.stumm?-70:+$('#ton').value,d=(c.bis-c.von)/FPS,s=start(m,d);if(g<=-70)return null;
   let e;try{e=new MB.Input({source:new MB.BlobSource(m.datei),formats:MB.ALL_FORMATS});const t=await e.getPrimaryAudioTrack();if(!t)return null;let aus=null;
     if(await t.canDecode()){for await(const{buffer:b,timestamp:z}of new MB.AudioBufferSink(t).buffers(s,s+d)){aus=aus||new AudioBuffer({length:Math.ceil(d*b.sampleRate)+1,numberOfChannels:Math.min(2,b.numberOfChannels),sampleRate:b.sampleRate});
@@ -637,30 +643,30 @@ async function tonStueck(MB,a,b,cache){ // mischt Sekunde a bis b
   return o.startRendering()}
 async function videoBauen(lauf,melde){
   if(!window.VideoEncoder)throw Error('Dieser Browser kann keine Videos erstellen. Auf dem iPad brauchst du mindestens iPadOS 16.4');
-  const MB=window.Mediabunny,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{alpha:false}),bs=document.createElement('canvas');bs.width=W;bs.height=H;const bx=bs.getContext('2d',{alpha:false});
+  const MB=window.Mediabunny,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{alpha:false}),bs=document.createElement('canvas'),bx=bs.getContext('2d',{alpha:false});bs.width=W;bs.height=H;
   let vc=null;for(const k of['avc','hevc'])if(!vc&&await MB.canEncodeVideo(k,{width:W,height:H,bitrate:RATE}))vc=k;if(!vc)throw Error(`Dieses Gerät kann kein Video mit ${W} × ${H} erstellen. Wähle eine kleinere Auflösung`);
   const aac=await MB.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,bitrate:192000}),end=aac?'.mp4':'.mov';
   const name=rohname()+'-Video'+end,ziel=new MB.BufferTarget();
   const fmt={fastStart:'in-memory'},out=new MB.Output({format:aac?new MB.Mp4OutputFormat(fmt):new MB.MovOutputFormat(fmt),target:ziel});
   const vq=new MB.CanvasSource(cv,{codec:vc,bitrate:RATE,keyFrameInterval:2}),aq=new MB.AudioBufferSource(aac?{codec:'aac',bitrate:192000}:{codec:'pcm-s16'});out.addVideoTrack(vq,{frameRate:FPS});out.addAudioTrack(aq);
   const stop=()=>{if(lauf.stop)throw Error('ABBRUCH')},N=plan.laenge,cache=new Map();let tonBis=0,zuletzt=0;
-  const bild=async(n,erst)=>{const an=plan.clips[0].von,h=Math.min(1,an?(n<an?0:1):n/15,(N-1-n)/45);if(h<1){x.fillStyle=`rgba(0,0,0,${1-Math.max(0,h)})`;x.fillRect(0,0,W,H)}
+  const bild=async(n,erst)=>{dunkler(x,hell(n));
     while(tonBis<N/FPS&&tonBis<=n/FPS+.5){const e=Math.min(N/FPS,tonBis+20);await aq.add(await tonStueck(MB,tonBis,e,cache));tonBis=e;stop()}
     await vq.add(n/FPS,1/FPS,{keyFrame:erst});if(performance.now()-zuletzt>200){zuletzt=performance.now();melde(n/N);await pause();stop()}};
   try{await out.start();
     for(let i=0;i<plan.clips[0].von;i++){x.fillStyle='#000';x.fillRect(0,0,W,H);await bild(i,i===0)}
-    for(const c of plan.clips){stop();const n=c.bis-c.von,m=c.m;
-      if(m.art==='bild'){let k=await kleinBild(m.datei,W);if(!k){k=await fetch(m.mini).then(q=>q.blob()).then(b=>kleinBild(b,W)).catch(()=>null);if(k)lauf.klein=(lauf.klein||[]).concat(m.name)}if(!k)throw Error(m.name+' ließ sich nicht lesen');const[a,b,w,h]=rahmen(bx,k,k.width,k.height);bx.imageSmoothingQuality='high';bx.drawImage(k,a,b,w,h);malDatum(bx,m.text);k.close();
-        for(let i=0;i<n;i++){x.drawImage(bs,0,0);await bild(c.von+i,i===0)}}
-      else{const s=start(m,n/FPS),e=new MB.Input({source:new MB.BlobSource(m.datei),formats:MB.ALL_FORMATS});let ort=null,i=0;
-        const mal=async(q,b,h,setz)=>{if(!ort){ort=rahmen(bx,setz(null),b,h)}x.drawImage(bs,0,0);setz(ort);malDatum(x,m.text);await bild(c.von+i,i===0);i++};
+    for(const c of plan.clips){stop();const n=c.bis-c.von,m=c.m,f=fahrt(m,c.nr);if(!miniVon(m)&&m.mb)await m.mb.decode().catch(()=>{});
+      if(m.art==='bild'){const gr=[f.a,f.e].map(s=>kasten(m,m.b,m.h,s)),max=Math.min(4096,Math.ceil(Math.max(...gr.map(g=>Math.max(g[2],g[3])))));let k=await kleinBild(m.datei,max);if(!k){k=await fetch(m.mini).then(q=>q.blob()).then(b=>kleinBild(b,max)).catch(()=>null);if(k)lauf.klein=(lauf.klein||[]).concat(m.name)}if(!k)throw Error(m.name+' ließ sich nicht lesen');const mal=(z,p)=>{malBild(z,m,k.width,k.height,f,p,miniVon(m)||k,(...o)=>z.drawImage(k,...o));malDatum(z,m.text)},fest=steht(f);if(fest)mal(bx,0);
+        try{for(let i=0;i<n;i++){if(fest)x.drawImage(bs,0,0);else mal(x,anteil(c,c.von+i));await bild(c.von+i,i===0)}}finally{k.close()}}
+      else{const s=start(m,n/FPS),e=new MB.Input({source:new MB.BlobSource(m.datei),formats:MB.ALL_FORMATS});let i=0;
+        const mal=async(b,h,setz)=>{malBild(x,m,b,h,f,anteil(c,c.von+i),miniVon(m)||(hinten(m,setz(null)),null),(...o)=>setz(o));malDatum(x,m.text);await bild(c.von+i,i===0);i++};
         try{const t=await e.getPrimaryVideoTrack().catch(()=>null);
           if(t&&await t.canDecode()){const S=await eben(t),t0=sichtbar(t,(await new MB.EncodedPacketSink(t).getFirstPacket({metadataOnly:true})).timestamp,1e9,S).anf,zeiten=Array.from({length:n},(_,k)=>t0+s+k/FPS);let alt=null;
             for await(const p of new MB.VideoSampleSink(t).samplesAtTimestamps(zeiten)){const q=p||alt;if(!q){x.fillStyle='#000';x.fillRect(0,0,W,H);await bild(c.von+i,i===0);i++;continue}
-              if(p&&alt&&alt!==p)alt.close();alt=q;await mal(q,q.displayWidth,q.displayHeight,o=>{if(!o){const k=document.createElement('canvas');k.width=192;k.height=108;q.draw(k.getContext('2d'),0,0,192,108);return k}q.draw(x,...o)});if(lauf.stop)break}
+              if(p&&alt&&alt!==p)alt.close();alt=q;await mal(q.displayWidth,q.displayHeight,o=>{if(!o){const k=document.createElement('canvas');k.width=192;k.height=108;q.draw(k.getContext('2d'),0,0,192,108);return k}q.draw(x,...o)});if(lauf.stop)break}
             alt?.close();stop()}
           else{const v=await holVideo(m.url).catch(()=>{throw Error(m.name+' ließ sich nicht lesen')});
-            for(let k=0;k<n;k++){await springe(v,s+(k+.5)/FPS);await mal(v,v.videoWidth,v.videoHeight,o=>o?x.drawImage(v,...o):v)}v.removeAttribute('src');v.load();v.remove()}
+            for(let k=0;k<n;k++){await springe(v,s+(k+.5)/FPS);await mal(v.videoWidth,v.videoHeight,o=>o?x.drawImage(v,...o):v)}v.removeAttribute('src');v.load();v.remove()}
           while(i<n){await bild(c.von+i,false);i++}
         }finally{e.dispose?.()}}}
     melde(1);await out.finalize()}
@@ -804,7 +810,8 @@ function liederZeigen(){const z=$('#lieder');z.innerHTML=lieder.length?'':'<p cl
   z.append(d);l.frisch()})}
 function listeZeigen(){const z=$('#liste');z.innerHTML='';medien.forEach(m=>{const d=document.createElement('div');d.className='ding'+(m.an?'':' aus');
   d.innerHTML=`<button class="griff" aria-label="${esc(m.name)} verschieben, ziehen oder Pfeiltasten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input type="checkbox" aria-label="${esc(m.name)} verwenden" ${m.an?'checked':''}><button class="bild" aria-label="${esc(m.name)} in der Vorschau zeigen"></button><div class="name">${esc(m.name)}${m.unsicher?`<div class="leise">${esc(m.unsicher)}</div>`:''}</div>
-  <input type="datetime-local" step="1" aria-label="Aufnahmezeit"><input type="text" aria-label="Text für das Datum"><div class="reihe">${m.art==='video'?`<label>ab <input type="number" class="ab" min="0" step="1" max="${Math.floor(m.dauer)}"> s</label><label><input type="checkbox" class="st"> stumm</label><span class="leise">von ${mmss(m.dauer)}</span>`:`<button class="stern" aria-pressed="${!!m.stern}" aria-label="${esc(m.name)} als Lieblingsbild länger zeigen">${m.stern?'★ Lieblingsbild':'☆ Länger zeigen'}</button>`}</div>`;
+  <input type="datetime-local" step="1" aria-label="Aufnahmezeit"><input type="text" aria-label="Text für das Datum"><div class="reihe">${m.art==='video'?`<label>ab <input type="number" class="ab" min="0" step="1" max="${Math.floor(m.dauer)}"> s</label><label><input type="checkbox" class="st"> stumm</label><span class="leise">von ${mmss(m.dauer)}</span>`:`<button class="stern" aria-pressed="${!!m.stern}" aria-label="${esc(m.name)} als Lieblingsbild länger zeigen">${m.stern?'★ Lieblingsbild':'☆ Länger zeigen'}</button>`}<button class="zkn"></button></div>`;
+  {const b=d.querySelector('.zkn');m.knopf=()=>{const an=!!m.zoom||m.fuell!=null;b.textContent=an?'Ausschnitt und Zoom ✓':'Ausschnitt und Zoom';b.setAttribute('aria-label',`Ausschnitt und Zoom für ${m.name}${an?', eigene Einstellung':''}`)};m.knopf();b.onclick=()=>zoomAuf(m)}
   d.querySelector('.bild').style.backgroundImage=`url(${m.mini})`;const[c,,]=d.querySelectorAll('input');c.onchange=()=>{m.an=c.checked;d.classList.toggle('aus',!m.an);planen()};
   const z1=d.querySelector('[type=datetime-local]'),tx=d.querySelector('[type=text]');z1.value=m.zeit||'';tx.value=m.text;
   z1.onchange=()=>{if(!z1.value)return;m.zeit=z1.value;m.text=deutsch(m.zeit);m.unsicher='';m.hand=false;m.rang=null;ordnen();listeZeigen();neuMalen();planen()};tx.oninput=()=>{m.text=tx.value;planen()};
@@ -833,7 +840,7 @@ function griffAn(g,d,m,o){let zieh=null;const l=o?o.liste:$('#liste'),rolle=v=>o
   g.onpointerup=()=>ende(true);g.onpointercancel=()=>ende(false);g.oncontextmenu=e=>e.preventDefault();
   g.onkeydown=e=>{const v=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!v)return;e.preventDefault();const i=platz();if(setz(m,i+v)){l.insertBefore(d,v<0?d.previousElementSibling:d.nextElementSibling.nextElementSibling);g.focus()}}}
 /* ---------- Einstellungen je Projekt ---------- */
-const FELDER=['tempo','vdauer','modus','ton','rand','dat','aufl','ausd','pname'];
+const FELDER=['tempo','vdauer','modus','ton','rand','dat','aufl','format','fahrt','ausd','pname'];
 const SPEICHER='diashow:frei';let letzter=null,bereit=false,uhrS=null;
 function tempoSetzen(l,k){const o=l.urbeats||(l.urbeats=l.beats,l.urphase=l.phase,l.urbpm=l.bpm,l.beats);l.faktor=k;l.bpm=l.urbpm*k;
   l.beats=k===2?o.flatMap((b,i)=>i+1<o.length?[b,(b+o[i+1])/2]:[b]):k===.5?o.filter((_,i)=>i%2===l.urphase%2):o;l.phase=(k===2?l.urphase*2:k===.5?0:l.urphase)%zyklus(l)}
@@ -842,7 +849,7 @@ function halbSetzen(l,an){const p=l.phase;l.grund=l.grund||l.urbeats||l.beats;l.
 function zustand(){const da=new Set([...medien,...lieder].map(e=>e.k)),g={};FELDER.forEach(i=>g[i]=$('#'+i).value);g.aus=$('#aus').getAttribute('aria-pressed')==='true';
   const rest=n=>(letzter?.[n]||[]).filter(e=>!da.has(e.k)).slice(0,600);
   return{version:1,stand:Date.now(),allgemein:g,lieder:[...lieder.map(l=>({k:l.k,an:l.an,takt:l.takt,auf:l.auf,oft:l.oft,fest:!!l.fest,tempo:l.faktor||1,halb:!!l.halb,eins:l.beats[l.phase],fein:l.fein||0,bild:l.bild||null,laut:l.lautF||1,start:l.start??null,ende:l.stopp??null,schub:l.schub||[],passt:l.sicher>=9})),...rest('lieder')],
-    medien:[...medien.map(m=>({k:m.k,an:m.an,zeit:m.zeit||null,text:m.text||'',stern:!!m.stern,rang:m.rang??null,hand:!!m.hand,versatz:m.vers||0,ab:m.ab??null,stumm:!!m.stumm})),...rest('medien')]}}
+    medien:[...medien.map(m=>({k:m.k,an:m.an,zeit:m.zeit||null,text:m.text||'',stern:!!m.stern,rang:m.rang??null,hand:!!m.hand,versatz:m.vers||0,ab:m.ab??null,stumm:!!m.stumm,fuell:m.fuell??null,zoom:m.zoom||null})),...rest('medien')]}}
 function speichernLokal(){if(!bereit||!medien.length&&!lieder.length)return null;const z=zustand();try{localStorage.setItem(SPEICHER,JSON.stringify(z))}catch(e){}return z}
 function speichernJetzt(){clearTimeout(uhrS);if(speichernLokal())$('#gesichert').textContent=`Einstellungen gespeichert um ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}.`}
 function speichernBald(){if(!bereit)return;speichernLokal();clearTimeout(uhrS);uhrS=setTimeout(speichernJetzt,900)}
@@ -851,7 +858,7 @@ addEventListener('pagehide',speichernLokal);document.addEventListener('visibilit
 function gespeichert(){try{const z=JSON.parse(localStorage.getItem(SPEICHER));return z&&z.version===1&&Array.isArray(z.lieder)&&Array.isArray(z.medien)?z:null}catch(e){return null}}
 function anwenden(z,erst){if(!z)return 0;let n=0;const zahl=(v,a,b,s)=>typeof v==='number'&&v>=a&&v<=b?v:s;
   if(erst&&z.allgemein){for(const i of FELDER){const v=z.allgemein[i],e=$('#'+i);if(v==null||e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))continue;e.value=v}
-    [W,H,RATE]=AUFL[$('#aufl').value];$('#aus').setAttribute('aria-pressed',!!z.allgemein.aus);$('#ausl').hidden=!z.allgemein.aus;$('#ausz').textContent=$('#ausd').value}
+    masse();$('#aus').setAttribute('aria-pressed',!!z.allgemein.aus);$('#ausl').hidden=!z.allgemein.aus;$('#ausz').textContent=$('#ausd').value}
   const lk=new Map(z.lieder.map((e,i)=>[e.k,{...e,i}])),mk=new Map(z.medien.map(e=>[e.k,e]));
   lieder.forEach((l,i)=>{if(l.geladen)l.rang=i});
   for(const l of lieder){const e=lk.get(l.k);if(l.geladen)continue;l.geladen=true;if(!e)continue;n++;l.an=e.an!==false;if(ZAEHL[e.takt])l.takt=e.takt;l.oft=[1,2,4].includes(e.oft)?e.oft:1;l.fest=typeof e.fest==='boolean'?e.fest:l.oft>1;
@@ -859,11 +866,12 @@ function anwenden(z,erst){if(!z)return 0;let n=0;const zahl=(v,a,b,s)=>typeof v=
     if(typeof e.eins==='number'){let k=0;l.beats.forEach((b,i)=>{if(Math.abs(b-e.eins)<Math.abs(l.beats[k]-e.eins))k=i});l.phase=k%zyklus(l)}else l.phase%=zyklus(l);
     l.fein=Math.round(zahl(e.fein,-10,10,0));l.bild=zahl(e.bild,1.5,12,null);l.lautF=[1,.7,.5].includes(e.laut)?e.laut:1;l.start=zahl(e.start,0,l.dauer,null);l.stopp=zahl(e.ende,0,l.dauer,null);if(erlaubt(l).length<2)l.start=l.stopp=null;l.schub=(Array.isArray(e.schub)?e.schub:[]).filter(x=>x&&zahl(x.b,0,l.dauer,-1)>=0&&zahl(x.n,-64,64,0)).map(x=>({b:x.b,n:Math.round(x.n*2)/2})).filter(x=>x.n);if(e.passt)l.sicher=9;l.rang=e.i+(erst?0:1e5)}
   lieder.sort((a,b)=>(a.rang??1e6)-(b.rang??1e6));
-  for(const m of medien){if(m.geladen)continue;m.geladen=true;const e=mk.get(m.k);if(!e)continue;n++;m.an=e.an!==false;if(e.zeit&&/^\d{4}-\d\d-\d\dT/.test(e.zeit)){m.zeit=e.zeit;m.unsicher=''}m.text=String(e.text??m.text);if(erst&&typeof e.rang==='number'){m.rang=e.rang;m.hand=!!e.hand}m.stern=!!e.stern;m.vers=Math.round(zahl(e.versatz,-64,64,0)*2)/2;m.stumm=!!e.stumm;if(typeof e.ab==='number')m.ab=e.ab}
+  for(const m of medien){if(m.geladen)continue;m.geladen=true;const e=mk.get(m.k);if(!e)continue;n++;m.an=e.an!==false;if(e.zeit&&/^\d{4}-\d\d-\d\dT/.test(e.zeit)){m.zeit=e.zeit;m.unsicher=''}m.text=String(e.text??m.text);if(erst&&typeof e.rang==='number'){m.rang=e.rang;m.hand=!!e.hand}m.stern=!!e.stern;m.vers=Math.round(zahl(e.versatz,-64,64,0)*2)/2;m.stumm=!!e.stumm;if(typeof e.ab==='number')m.ab=e.ab;if(typeof e.fuell==='boolean')m.fuell=e.fuell;
+    if(e.zoom&&['fest','fahrt'].includes(e.zoom.art)){const s=v=>({z:zahl(v?.z,1,6,1),x:zahl(v?.x,0,1,.5),y:zahl(v?.y,0,1,.5)});m.zoom={art:e.zoom.art,a:s(e.zoom.a)};if(e.zoom.art==='fahrt'){m.zoom.e=s(e.zoom.e);m.zoom.weich=e.zoom.weich!==false}}}
   return n}
 
 const schon=new Set(),marke=f=>f.name+'|'+f.size;
-function leeren(){bereit=false;clearTimeout(uhrS);letzter=null;stopp();$('#gesichert').textContent='';medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];plan=null;neuMalen();schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg()}
+function leeren(){bereit=false;scharf.forEach(e=>e.b?.close());scharf.clear();clearTimeout(uhrS);letzter=null;stopp();$('#gesichert').textContent='';medien.forEach(m=>{URL.revokeObjectURL(m.mini);if(m.url)URL.revokeObjectURL(m.url)});medien=[];lieder=[];plan=null;neuMalen();schon.clear();$('#rest').hidden=true;$('#leeren').hidden=true;$('#hinweise').innerHTML='';$('#status').textContent='';videoWeg()}
 const START='Füge zuerst Bilder und Videos hinzu, danach die Musik unter „Meine Songs“.';
 // Neues Projekt: nur die Kopien in der App werden geloescht, die Song-Bibliothek bleibt
 const kopienWeg=async()=>{altOffen=false;await dbLeer();localStorage.removeItem(SPEICHER);localStorage.removeItem('diashow:start')};
@@ -901,28 +909,51 @@ $('#mehr').onchange=gewaehlt;
 $('#status').textContent=START;
 $('#aus').onclick=()=>{const an=$('#aus').getAttribute('aria-pressed')!=='true';$('#aus').setAttribute('aria-pressed',an);$('#ausl').hidden=!an;stopp();videoWeg()};
 $('#ausd').oninput=()=>{$('#ausz').textContent=$('#ausd').value;stopp();videoWeg()};
-$('#aufl').onchange=()=>{[W,H,RATE]=AUFL[$('#aufl').value];stopp();if(plan)planen()};
-['tempo','vdauer','modus','rand','dat'].forEach(k=>$('#'+k).addEventListener('input',()=>{stopp();neuMalen();planen();lieder.forEach(l=>{l.meldung='';l.vorschlag=null;l.frisch?.()})}));
+$('#aufl').onchange=$('#format').onchange=()=>{masse();stopp();neuMalen();if(plan)planen()};
+['tempo','vdauer','modus','rand','dat','fahrt'].forEach(k=>$('#'+k).addEventListener('input',()=>{stopp();neuMalen();planen();lieder.forEach(l=>{l.meldung='';l.vorschlag=null;l.frisch?.()})}));
 const rohname=()=>($('#pname').value.trim()||'Diashow').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'Diashow';
-/* ---------- Shotcut-Datei: ZIP mit Projekt, Bildern, Videos und Songs. Ohne die Dateien daneben liesse sich das Projekt am PC nicht oeffnen ---------- */
-const CRC=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
-let paket=null;function paketWeg(){$('#zfertig').hidden=true;if(paket)URL.revokeObjectURL(paket.url);paket=null}
-async function zipBauen(liste,lauf,melde){const ganz=liste.reduce((a,e)=>a+e.blob.size,0),enc=new TextEncoder(),teile=[],ende=[],weg=[];let pos=0,fertig=0,zahl=0;if(ganz>3.9e9)throw Error('Das Projekt ist größer als 4 GB. Nimm weniger Videos');
-  for(const e of liste){let c=0xFFFFFFFF;try{for(let p=0;p<e.blob.size;p+=4<<20){if(lauf.stop)throw Error('ABBRUCH');const u=new Uint8Array(await e.blob.slice(p,p+(4<<20)).arrayBuffer());for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^c>>>8;melde((fertig+p+u.length)/ganz);await pause()}}catch(x){if(x.message==='ABBRUCH')throw x;weg.push(e.titel);fertig+=e.blob.size;continue}
-    c=(c^0xFFFFFFFF)>>>0;fertig+=e.blob.size;zahl++;const n=enc.encode(e.name),z=new Date(e.zeit||Date.now()),jahr=Math.max(1980,z.getFullYear()),t=z.getHours()<<11|z.getMinutes()<<5|z.getSeconds()>>1,d=jahr-1980<<9|z.getMonth()+1<<5|z.getDate();
-    const kopf=(sig,l,mitte)=>{const u=new Uint8Array(l+n.length),v=new DataView(u.buffer);v.setUint32(0,sig,true);let o=4;if(mitte){v.setUint16(o,20,true);o+=2}for(const[w,b]of[[20,2],[0x800,2],[0,2],[t,2],[d,2],[c,4],[e.blob.size,4],[e.blob.size,4],[n.length,2]]){b===2?v.setUint16(o,w,true):v.setUint32(o,w,true);o+=b}if(mitte)v.setUint32(42,pos,true);u.set(n,l);return u};
-    ende.push(kopf(0x02014b50,46,true));const k=kopf(0x04034b50,30,false);teile.push(k,e.blob);pos+=k.length+e.blob.size}
-  const gr=ende.reduce((a,u)=>a+u.length,0),f=new DataView(new ArrayBuffer(22));f.setUint32(0,0x06054b50,true);f.setUint16(8,zahl,true);f.setUint16(10,zahl,true);f.setUint32(12,gr,true);f.setUint32(16,pos,true);return{teile:[...teile,...ende,f.buffer],zahl,weg}}
-$('#speichern').onclick=async()=>{stopp();paketWeg();const lauf=baut={},aus=$('#fertig'),sperre=[...document.querySelectorAll('main button,main input,main select')].filter(e=>e.id!=='vstopp'&&!e.disabled);sperre.forEach(e=>e.disabled=true);$('#vlauf').hidden=false;aus.className='';aus.textContent='';
-  const melde=p=>{$('#vbalken').value=p;$('#vtext').textContent=`Packe Shotcut-Datei: ${Math.round(p*100)} %`};melde(0);
-  try{const roh=rohname(),namen=new Map(),belegt=new Set([roh.toLowerCase()+'.mlt']),liste=[];
-    for(const x of [...plan.clips.map(c=>c.m),...plan.stuecke.map(s=>s.l)]){if(namen.has(x))continue;const g=(x.name.split('/').pop().normalize('NFC').replace(/[<>:"|?*%#\\\x00-\x1f]/g,'_').trim())||'Datei',i=g.lastIndexOf('.'),st=i>0?g.slice(0,i):g,en=i>0?g.slice(i):'';let n=g;for(let k=2;belegt.has(n.toLowerCase());k++)n=`${st}-${k}${en}`;belegt.add(n.toLowerCase());namen.set(x,n);liste.push({name:`${roh}/${n}`,titel:x.name,blob:x.datei,zeit:x.zeit||x.datei.lastModified})}
-    liste.unshift({name:`${roh}/${roh}.mlt`,titel:'Projekt',blob:new Blob([projekt(x=>namen.get(x))],{type:'application/xml'})});
-    const z=await zipBauen(liste,lauf,melde),f=new File(z.teile,roh+'-Shotcut.zip',{type:'application/zip'});paket={datei:f,url:URL.createObjectURL(f)};$('#zfertig').hidden=false;$('#zlink').href=paket.url;$('#zlink').download=f.name;$('#zteilen').hidden=!navigator.canShare?.({files:[f]});
-    aus.className=z.weg.length?'warn':'';aus.textContent=`„${f.name}“ ist fertig (${Math.max(1,Math.round(f.size/1e6))} MB). Darin liegen das Projekt und alle Bilder, Videos und Songs. Am PC: ZIP entpacken, dann „${roh}.mlt“ in Shotcut öffnen.`+(z.weg.length?` Nicht lesbar und deshalb nicht dabei: ${z.weg.join(', ')}.`:'')}
-  catch(e){aus.className=e.message==='ABBRUCH'?'':'warn';aus.textContent=e.message==='ABBRUCH'?'Abgebrochen.':'Die Shotcut-Datei ließ sich nicht erstellen: '+e.message+'.'}
-  finally{baut=null;$('#vlauf').hidden=true;sperre.forEach(e=>e.disabled=false)}};
-$('#zteilen').onclick=async()=>{try{await navigator.share({files:[paket.datei]})}catch(e){if(e.name!=='AbortError'){$('#fertig').className='warn';$('#fertig').textContent='Teilen ging nicht. Nutze „Shotcut-Datei herunterladen“.'}}};
+/* ---------- Ausschnitt und Zoom-Fahrt fuer ein einzelnes Bild oder Video ---------- */
+let zf=null;
+const zNr=m=>plan?.clips.find(c=>c.m===m)?.nr||0,zDauer=m=>{const c=plan?.clips.find(c=>c.m===m);return c?(c.bis-c.von)/FPS:3.6};
+async function videoBild(m){let q=null;const MB=window.Mediabunny,leer=(b,h)=>{const g=Math.min(1,1600/Math.max(b,h)),c=document.createElement('canvas');c.width=Math.round(b*g);c.height=Math.round(h*g);return c},z=start(m,zDauer(m));
+  try{q=new MB.Input({source:new MB.BlobSource(m.datei),formats:MB.ALL_FORMATS});const t=await q.getPrimaryVideoTrack();if(t&&await t.canDecode()){const S=await eben(t),g=sichtbar(t,(await new MB.EncodedPacketSink(t).getFirstPacket({metadataOnly:true})).timestamp,1e9,S),p=await new MB.VideoSampleSink(t).getSample(g.anf+z);if(p){const c=leer(p.displayWidth,p.displayHeight);p.draw(c.getContext('2d'),0,0,c.width,c.height);p.close();return c}}}catch(e){}finally{q?.dispose?.()}
+  try{const v=await holVideo(m.url);await springe(v,z);const c=leer(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0,c.width,c.height);v.remove();return c}catch(e){return null}}
+async function zoomAuf(m){stopp();const mein=zf={m,seite:'a',q:null,spielt:0};$('#ztitel').textContent=m.name.split('/').pop();$('#zoom').showModal();zStand();
+  const q=await(m.art==='bild'?kleinBild(m.datei,2400):videoBild(m));if(zf!==mein){q?.close?.();return}zf.q=q;zMalen()}
+const zJetzt=()=>{const f=fahrt(zf.m,zNr(zf.m));return zf.seite==='e'?f.e:f.a};
+function zMalen(p){if(!zf)return;const m=zf.m,cv=$('#zbild'),r=$('#zbuehne').getBoundingClientRect(),g=Math.min(r.width/W,r.height/H),d=Math.min(2,devicePixelRatio||1);if(g<=0)return;cv.style.width=W*g+'px';cv.style.height=H*g+'px';const w=Math.round(W*g*d),h=Math.round(H*g*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const x=cv.getContext('2d',{alpha:false}),mini=miniVon(m),q=zf.q||mini;x.setTransform(w/W,0,0,h/H,0,0);x.fillStyle='#000';x.fillRect(0,0,W,H);if(!q){m.mb?.addEventListener('load',()=>zMalen(),{once:true});return}
+  const s=zJetzt(),f=p==null?{a:s,e:s}:fahrt(m,zNr(m));malBild(x,m,q.naturalWidth||q.width,q.naturalHeight||q.height,f,p||0,mini||q,(...o)=>x.drawImage(q,...o));malDatum(x,m.text)}
+function zStand(){const m=zf.m,z=m.zoom,art=z?z.art:'auto',fahr=art==='fahrt';$('#zart').value=art;$('#zfuell').value=m.fuell==null?'':m.fuell?'1':'0';
+  $('#zart').options[0].textContent=m.art==='video'?'keine Bewegung (Standard)':FAHRT[$('#fahrt').value]?'automatisch wie alle Fotos':'keine Bewegung wie alle Fotos';
+  $('#zseiten').hidden=!fahr;$('#zverlauf').hidden=!fahr;$('#zspiel').hidden=steht(fahrt(m,zNr(m)));$('#ztausch').hidden=!fahr;if(!fahr)zf.seite='a';$('#za').setAttribute('aria-pressed',zf.seite==='a');$('#ze').setAttribute('aria-pressed',zf.seite==='e');if(fahr)$('#zweich').value=z.weich?'1':'0';
+  const s=zJetzt();$('#zregler').value=Math.log2(s.z);$('#zwert').textContent=s.z.toFixed(2).replace('.',',')+'-fach';$('#znull').disabled=!z&&m.fuell==null;
+  $('#zinfo').textContent=fahr?`Du stellst gerade den ${zf.seite==='a'?'Anfang':'Schluss'} der Fahrt ein. Verschieben mit einem Finger, zoomen mit zwei.`:'Verschieben mit einem Finger, zoomen mit zwei.';zMalen()}
+const zHalt=()=>{if(zf?.spielt){cancelAnimationFrame(zf.spielt);zf.spielt=0;$('#zspiel').textContent='Fahrt ansehen'}};
+// Aus der Automatik wird beim ersten Anfassen eine eigene Einstellung
+function zSetz(neu){zHalt();const m=zf.m;if(!m.zoom){const f=fahrt(m,zNr(m));m.zoom=steht(f)?{art:'fest',a:{...f.a}}:{art:'fahrt',a:{...f.a},e:{...f.e},weich:true}}
+  const s=m.zoom[zf.seite],q=zf.q||miniVon(m),b=q?.naturalWidth||q?.width||m.b,h=q?.naturalHeight||q?.height||m.h;Object.assign(s,neu);s.z=Math.max(1,Math.min(6,s.z));const[l,o,w,k]=kasten(m,b,h,s);s.x=w<=W+.01?.5:(W/2-l)/w;s.y=k<=H+.01?.5:(H/2-o)/k;zStand();speichernBald()}
+{const cv=$('#zbild'),fin=new Map();let vor=null;
+  const lage=()=>{const p=[...fin.values()],r=cv.getBoundingClientRect(),x=p.reduce((a,e)=>a+e.x,0)/p.length,y=p.reduce((a,e)=>a+e.y,0)/p.length;return{x:(x-r.left)/r.width*W,y:(y-r.top)/r.height*H,d:p.length>1?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0}},
+    // faktor um den Punkt (px,py) zoomen und danach um dx,dy schieben
+    ruck=(px,py,dx,dy,fak)=>{const m=zf.m,q=zf.q||miniVon(m),b=q?.naturalWidth||q?.width||m.b,h=q?.naturalHeight||q?.height||m.h,s=zJetzt(),z=Math.max(1,Math.min(6,s.z*fak)),[l,o,w,k]=kasten(m,b,h,s),g=z/s.z,l2=px-(px-l)*g+dx,o2=py-(py-o)*g+dy;zSetz({z,x:(W/2-l2)/(w*g),y:(H/2-o2)/(k*g)})};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);if(fin.size>1)return;fin.set(e.pointerId,{x:e.clientX,y:e.clientY});vor=lage();zHalt()};
+  cv.onpointermove=e=>{if(!fin.has(e.pointerId)||!zf)return;fin.set(e.pointerId,{x:e.clientX,y:e.clientY});const n=lage();ruck(vor.x,vor.y,n.x-vor.x,n.y-vor.y,vor.d&&n.d?n.d/vor.d:1);vor=n};
+  cv.onpointerup=cv.onpointercancel=e=>{fin.delete(e.pointerId);vor=fin.size?lage():null};
+  cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect();ruck((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H,0,0,2**(-e.deltaY/400))};
+  $('#zoom').addEventListener('close',()=>{fin.clear();vor=null})}
+$('#zregler').oninput=e=>zSetz({z:2**+e.target.value});
+$('#zart').onchange=e=>{zHalt();const m=zf.m,v=e.target.value,s={...zJetzt()};if(v==='auto')m.zoom=null;else if(v==='fest')m.zoom={art:'fest',a:s};else{const f=fahrt(m,zNr(m));m.zoom=steht(f)?{art:'fahrt',a:{...f.a},e:{...f.a,z:Math.min(6,f.a.z*1.25)},weich:true}:{art:'fahrt',a:{...f.a},e:{...f.e},weich:true};zf.seite=steht(f)?'e':'a'}zStand();speichernBald()};
+$('#zfuell').onchange=e=>{zHalt();zf.m.fuell=e.target.value===''?null:e.target.value==='1';zStand();speichernBald()};
+$('#zweich').onchange=e=>{zHalt();zf.m.zoom.weich=e.target.value==='1';speichernBald()};
+$('#za').onclick=()=>{zHalt();zf.seite='a';zStand()};$('#ze').onclick=()=>{zHalt();zf.seite='e';zStand()};
+$('#ztausch').onclick=()=>{zHalt();const z=zf.m.zoom;[z.a,z.e]=[z.e,z.a];zStand();speichernBald()};
+$('#znull').onclick=()=>{zHalt();zf.m.zoom=null;zf.m.fuell=null;zStand();speichernBald()};
+$('#zspiel').onclick=()=>{if(zf.spielt){zHalt();zMalen();return}const t0=performance.now(),d=zDauer(zf.m)*1000,lauf=()=>{const p=(performance.now()-t0)/d;if(p>=1.15){zHalt();zMalen();return}zMalen(Math.min(1,p));zf.spielt=requestAnimationFrame(lauf)};$('#zspiel').textContent='Anhalten';zf.spielt=requestAnimationFrame(lauf)};
+$('#zfertig').onclick=()=>$('#zoom').close();
+$('#zoom').addEventListener('close',()=>{if(!zf)return;zHalt();const{m,q}=zf;zf=null;q?.close?.();m.knopf?.();speichernBald();neuMalen();planen();const k=plan?.clips.find(c=>c.m===m);if(k){$('#pos').value=(k.von+1)/plan.laenge;zeige((k.von+1)/FPS)}});
+addEventListener('resize',()=>{if(zf&&!zf.spielt)zMalen();else if(!zf&&!laeuft&&aktuell)malVorschau(zeigt)});
+
 /* ---------- Song-Bibliothek: eigene Datenbank, damit ein neues Projekt sie nicht loescht ---------- */
 let bdb=null,bib=null,bwahl=new Set(),bstimme=null,bverw=false,blauf=null,bspiel=null,burl=null;
 const bAuf=()=>bdb||(bdb=new Promise((ok,nein)=>{const q=indexedDB.open('diashow-songs',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>ok(q.result);q.onerror=()=>{bdb=null;nein(q.error)}}));
